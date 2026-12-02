@@ -87,9 +87,6 @@ let annotationKey = null;
 let annotationStroke = null;
 let inlineAnnotationFigure = null;
 let inlineAnnotationErase = false;
-let modalZoom = 1;
-const MIN_MODAL_ZOOM = 0.5;
-const MAX_MODAL_ZOOM = 4;
 
 const timerTotalSeconds = () => state.paper === 'p4' ? 75*60 : state.paper === 'p6' ? 60*60 : 45*60;
 
@@ -439,17 +436,13 @@ function renderMCQ(items, q) {
     const previewCropStyle = hasPreviewCrop
       ? ` style="--preview-aspect-ratio:${aspectRatio};--preview-position:${position}"`
       : '';
-    diagram = `<figure class="paper-scan image-annotatable${hasPreviewCrop ? ' paper-scan-cropped' : ''}"${previewCropStyle}><button type="button" class="paper-image-open" data-annotation-key="p2:${escapeHTML(q.id)}" title="Enlarge original question ${q.originalNumber}"><img src="${escapeHTML(q.sourceImage)}" alt="Question ${q.originalNumber}, original Cambridge examination wording, answer choices and diagrams, page ${q.sourcePage}"></button><figcaption>${escapeHTML(q.sourcePaper)} · page ${q.sourcePage} · Question ${q.originalNumber}</figcaption></figure>`;
+    diagram = `<figure class="paper-scan image-annotatable${hasPreviewCrop ? ' paper-scan-cropped' : ''}"${previewCropStyle}><div class="paper-image-open" data-annotation-key="p2:${escapeHTML(q.id)}"><img src="${escapeHTML(q.sourceImage)}" alt="Question ${q.originalNumber}, original Cambridge examination wording, answer choices and diagrams, page ${q.sourcePage}"></div><figcaption>${escapeHTML(q.sourcePaper)} · page ${q.sourcePage} · Question ${q.originalNumber}</figcaption></figure>`;
   } else if (q.visual) {
     diagram = visualFor(q.visual);
   }
   $('question-visual').hidden = !diagram;
   $('question-visual').innerHTML = diagram;
   requestAnimationFrame(refreshPageInkCanvas);
-  const zoom = $('question-visual').querySelector('.paper-image-open');
-  if (zoom) zoom.addEventListener('click', () => {
-    openImageZoom(q);
-  });
 
 
   const choices = $('answer-list');
@@ -622,9 +615,9 @@ function renderTheory(items, t) {
   const screenshot = imgSrc ? `
     <div class="part-flow-heading">1. Question screenshot · ${escapeHTML(label)}</div>
     <figure class="paper-scan image-annotatable subpart-original">
-      <button type="button" class="paper-image-open" data-annotation-key="${state.paper}:${escapeHTML(t.id)}:${escapeHTML(part.label)}:qp" title="Enlarge original ${escapeHTML(label)} question">
+      <div class="paper-image-open" data-annotation-key="${state.paper}:${escapeHTML(t.id)}:${escapeHTML(part.label)}:qp">
         <img src="${escapeHTML(imgSrc)}" alt="Only the original Cambridge question ${escapeHTML(label)} and any relevant shared setup" loading="eager">
-      </button>
+      </div>
       <figcaption>${escapeHTML(t.sourcePaper)} · ${escapeHTML(label)} · Use the floating pencil to annotate this page</figcaption>
       
     </figure>` : `<div class="part-flow-heading">1. Question ${escapeHTML(label)}</div><p>${escapeHTML(rawPrompt)}</p>`;
@@ -642,12 +635,6 @@ function renderTheory(items, t) {
       <div class="subpart-mark-row"></div>
     </div>`;
   target.appendChild(node);
-  if (imgSrc) {
-    node.querySelector('.subpart-original .paper-image-open').addEventListener('click',e=>{
-      openFigureZoom(imgSrc,label,'qp',0,false,`${state.paper}:${t.id}:${part.label}:qp`);
-    });
-
-  }
   node.querySelector('#theory-current-answer').addEventListener('input',e=>{
     const current = state.theoryAnswers[key] || {};
     state.theoryAnswers[key] = { ...current, text:e.target.value, shown:Boolean(current.shown), awarded:current.awarded||0 };
@@ -665,13 +652,10 @@ function renderTheory(items, t) {
       const markSrc = part.markSchemeScreenshot;
       shot.innerHTML = `<div class="part-ms-head">Official MS screenshot · ${escapeHTML(label)} only</div>
         <figure class="paper-scan image-annotatable subpart-mark-image">
-          <button type="button" class="paper-image-open" data-annotation-key="${state.paper}:${escapeHTML(t.id)}:${escapeHTML(part.label)}:ms" title="Enlarge mark scheme for ${escapeHTML(label)}"><img src="${escapeHTML(markSrc)}" loading="lazy" alt="Official Cambridge mark scheme for ${escapeHTML(label)}; no other subquestions"></button>
+          <div class="paper-image-open" data-annotation-key="${state.paper}:${escapeHTML(t.id)}:${escapeHTML(part.label)}:ms"><img src="${escapeHTML(markSrc)}" loading="lazy" alt="Official Cambridge mark scheme for ${escapeHTML(label)}; no other subquestions"></div>
           <figcaption>Published mark scheme · ${escapeHTML(label)} · Use the floating pencil to annotate this page</figcaption>
           
         </figure>`;
-      shot.querySelector('.paper-image-open').addEventListener('click',e=>{
-        openFigureZoom(markSrc,label,'ms',0,false,`${state.paper}:${t.id}:${part.label}:ms`);
-      });
 
     } else {
       shot.innerHTML = `<p class="subpart-ms-unavailable">Official MS screenshot is not bundled for this subquestion. The written guidance above is provided for practice; use the Original MS link to check the published scheme where available.</p>`;
@@ -784,45 +768,6 @@ function renderSourceLinks(targetId, item) {
   }
 }
 
-function openImageZoom(q) {
-  openFigureZoom(q.sourceImage, q.originalNumber, 'qp', 0, false, `p2:${q.id}`);
-}
-function openFigureZoom(src, number, kind='qp', index=0, annotate=false, exactKey=null) {
-  annotationKey = exactKey || `${state.paper}:${structuredId()}:${kind}:${index}`;
-  modalZoom = 1;
-  const img=$('paper-image-full');
-  img.alt=`Full-screen ${kind==='ms'?'mark scheme':'question'} ${number}, image preview`;
-  $('paper-image-modal').hidden=false;
-  document.body.classList.add('image-modal-open');
-  $('paper-modal-label').textContent=`${kind==='ms'?'Mark scheme':'Question'} ${number} · Full-screen view`;
-  img.src=src;
-  updateModalZoom();
-  $('paper-image-close').focus();
-}
-function closeImageZoom() {
-  $('paper-image-modal').hidden=true;
-  document.body.classList.remove('image-modal-open');
-  requestAnimationFrame(refreshPageInkCanvas);
-}
-function updateModalZoom() {
-  if ($('paper-image-modal').hidden) return;
-  const img=$('paper-image-full');
-  const surface=$('paper-image-surface');
-  const viewport=document.querySelector('.paper-modal-content');
-  $('image-zoom-value').textContent=`${Math.round(modalZoom*100)}%`;
-  $('image-zoom-out').disabled=modalZoom<=MIN_MODAL_ZOOM;
-  $('image-zoom-in').disabled=modalZoom>=MAX_MODAL_ZOOM;
-  if (!img.complete || !img.naturalWidth || !viewport.clientWidth) return;
-  const fitWidth=Math.min(img.naturalWidth, Math.max(220,viewport.clientWidth-28));
-  const displayWidth=Math.max(110,Math.round(fitWidth*modalZoom));
-  surface.style.width=`${displayWidth}px`;
-  surface.style.maxWidth='none';
-  img.style.width='100%';
-  img.style.maxWidth='none';
-  img.style.height='auto';
-  viewport.style.justifyContent=displayWidth>viewport.clientWidth?'flex-start':'center';
-
-}
 // Whole-page annotations overlay the existing content without catching pointer events.
 // Drawing starts only outside interactive controls. Once drawing begins, pointer capture
 // keeps a stroke from clicking any buttons it passes across.
@@ -940,9 +885,7 @@ function clearPageInk(){
 function isPageInteractiveTarget(target){
   const node=target?.nodeType===1?target:target?.parentElement;
   if(!node)return false;
-  if(node.closest('#page-annotation-dock,#sidebar,#sidebar-backdrop,#mobile-library,.paper-image-modal,.modal'))return true;
-  // Question pictures are drawable, but the image itself remains clickable for zoom.
-  if(node.closest('.paper-image-open'))return false;
+  if(node.closest('#page-annotation-dock,#sidebar,#sidebar-backdrop,#mobile-library,.modal'))return true;
   return !!node.closest('button,a,input,textarea,select,label,summary,[role="button"],[contenteditable="true"],.question-nav,.image-zoom-tools');
 }
 function setupPageAnnotations(){
@@ -1199,11 +1142,6 @@ function initEvents() {
   $('size-plus').addEventListener('click', () => { state.size = Math.min(1.6, Math.round((state.size + 0.1) * 10) / 10); save(); render(); });
   $('size-minus').addEventListener('click', () => { state.size = Math.max(0.8, Math.round((state.size - 0.1) * 10) / 10); save(); render(); });
   $('sound-toggle').addEventListener('click', () => { state.sound = !state.sound; save(); render(); });
-  $('paper-image-close').addEventListener('click', closeImageZoom);
-  $('paper-image-full').addEventListener('load', updateModalZoom);
-  $('image-zoom-in').addEventListener('click',()=>{modalZoom=Math.min(MAX_MODAL_ZOOM,Math.round((modalZoom+0.25)*100)/100);updateModalZoom();});
-  $('image-zoom-out').addEventListener('click',()=>{modalZoom=Math.max(MIN_MODAL_ZOOM,Math.round((modalZoom-0.25)*100)/100);updateModalZoom();});
-  $('image-zoom-reset').addEventListener('click',()=>{modalZoom=1;updateModalZoom();});
   $('export-progress').addEventListener('click', exportProgress);
   $('restore-progress').addEventListener('click', ()=>$('restore-progress-file').click());
   $('restore-progress-file').addEventListener('change', async e=>{
@@ -1228,12 +1166,11 @@ function initEvents() {
   });
   $('reset-progress').addEventListener('click',()=>resetProgress(false));
   $('reset-all-progress').addEventListener('click',()=>resetProgress(true));
-  $('paper-image-modal').addEventListener('click', e => { if (e.target.id === 'paper-image-modal') closeImageZoom(); });
   $('formula-open').addEventListener('click', openFormulas);
   $('formula-close').addEventListener('click', closeFormulas);
   document.querySelector('[data-dismiss="equations"]').addEventListener('click', closeFormulas);
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { if (!$('equation-modal').hidden) closeFormulas(); if (!$('paper-image-modal').hidden) closeImageZoom(); closeSidebarOverlay(); }
+    if (e.key === 'Escape') { if (!$('equation-modal').hidden) closeFormulas(); closeSidebarOverlay(); }
     if (e.target.closest('input,textarea,select,button,[contenteditable]')) return;
     if (e.key === 'ArrowRight') changePosition(1);
     if (e.key === 'ArrowLeft') changePosition(-1);
@@ -1296,7 +1233,7 @@ function initEvents() {
   const finishPad = () => { if (activeStroke) { activeStroke = null; save(); } };
   canvas.addEventListener('pointerup', finishPad);
   canvas.addEventListener('pointercancel', finishPad);
-  window.addEventListener('resize', () => { if (state.padOpen) setupPad(); updateModalZoom(); render(); });
+  window.addEventListener('resize', () => { if (state.padOpen) setupPad(); render(); });
 }
 
 function exportProgress(){
