@@ -1,0 +1,1752 @@
+{
+  "MJ26-23-01": {
+    "number": 1,
+    "file": "assets/explanations/p2_001.svg",
+    "heading": "Use a ruler for length",
+    "fact": "Length ≈ 2 cm",
+    "kind": "measure"
+  },
+  "MJ26-23-02": {
+    "number": 2,
+    "file": "assets/explanations/p2_002.svg",
+    "heading": "Acceleration from gradient",
+    "fact": "a = Δv / Δt",
+    "kind": "slope"
+  },
+  "MJ26-23-03": {
+    "number": 3,
+    "file": "assets/explanations/p2_003.svg",
+    "heading": "A gravitational field produces weight",
+    "fact": "W = mg",
+    "kind": "massweight"
+  },
+  "MJ26-23-04": {
+    "number": 4,
+    "file": "assets/explanations/p2_004.svg",
+    "heading": "Extension produces a restoring force",
+    "fact": "F = kx = 2.0 N upward",
+    "kind": "spring"
+  },
+  "MJ26-23-05": {
+    "number": 5,
+    "file": "assets/explanations/p2_005.svg",
+    "heading": "Moments balance about the pivot",
+    "fact": "Σ clockwise = Σ anticlockwise",
+    "kind": "moments"
+  },
+  "MJ26-23-06": {
+    "number": 6,
+    "file": "assets/explanations/p2_006.svg",
+    "heading": "Braking changes momentum",
+    "fact": "F = Δp / Δt",
+    "kind": "braking"
+  },
+  "MJ26-23-07": {
+    "number": 7,
+    "file": "assets/explanations/p2_007.svg",
+    "heading": "Kinetic energy depends on speed²",
+    "fact": "Eₖ = ½mv²",
+    "kind": "energy_kinetic"
+  },
+  "MJ26-23-08": {
+    "number": 8,
+    "file": "assets/explanations/p2_008.svg",
+    "heading": "Work against gravity depends on height",
+    "fact": "W = mgh",
+    "kind": "hill"
+  },
+  "MJ26-23-09": {
+    "number": 9,
+    "file": "assets/explanations/p2_009.svg",
+    "heading": "Liquid pressure increases with depth",
+    "fact": "p = ρgh",
+    "kind": "pressure"
+  },
+  "MJ26-23-10": {
+    "number": 10,
+    "file": "assets/explanations/p2_010.svg",
+    "heading": "Compression increases collisions",
+    "fact": "T constant: pV = constant",
+    "kind": "compression"
+  },
+  "MJ26-23-11": {
+    "number": 11,
+    "file": "assets/explanations/p2_011.svg",
+    "heading": "Wall collisions change particle momentum",
+    "fact": "Force comes from Δp / Δt",
+    "kind": "gas"
+  },
+  "MJ26-23-12": {
+    "number": 12,
+    "file": "assets/explanations/p2_012.svg",
+    "heading": "Inverse pressure–volume relationship",
+    "fact": "p ∝ 1/V",
+    "kind": "curves"
+  },
+  "MJ26-23-13": {
+    "number": 13,
+    "file": "assets/explanations/p2_013.svg",
+    "heading": "Liquids expand when heated",
+    "fact": "ρ = m / V",
+    "kind": "expansion"
+  },
+  "MJ26-23-14": {
+    "number": 14,
+    "file": "assets/explanations/p2_014.svg",
+    "heading": "Warm fluid rises; cool fluid sinks",
+    "fact": "Density difference drives flow",
+    "kind": "convection"
+  },
+  "MJ26-23-15": {
+    "number": 15,
+    "file": "assets/explanations/p2_015.svg",
+    "heading": "Radiation crosses empty space",
+    "fact": "No medium needed",
+    "kind": "sunheat"
+  },
+  "MJ26-23-16": {
+    "number": 16,
+    "file": "assets/explanations/p2_016.svg",
+    "heading": "Shiny foil is a poor IR emitter",
+    "fact": "Slower cooling → upper curve",
+    "kind": "cooling"
+  },
+  "MJ26-23-17": {
+    "number": 17,
+    "file": "assets/explanations/p2_017.svg",
+    "heading": "Transverse oscillations",
+    "fact": "λ: repeat distance",
+    "kind": "wave"
+  },
+  "MJ26-23-18": {
+    "number": 18,
+    "file": "assets/explanations/p2_018.svg",
+    "heading": "Ultrasound has a short wavelength",
+    "fact": "Higher f → smaller λ",
+    "kind": "ultrasound"
+  },
+  "MJ26-23-19": {
+    "number": 19,
+    "file": "assets/explanations/p2_019.svg",
+    "heading": "Measure angles from the normal",
+    "fact": "n = sin i / sin r",
+    "kind": "refraction"
+  },
+  "MJ26-23-20": {
+    "number": 20,
+    "file": "assets/explanations/p2_020.svg",
+    "heading": "Divergent rays give a virtual image",
+    "fact": "Trace rays backward",
+    "kind": "virtual_lens"
+  },
+  "MJ26-23-21": {
+    "number": 21,
+    "file": "assets/explanations/p2_021.svg",
+    "heading": "One colour means one wavelength",
+    "fact": "Monochromatic beam",
+    "kind": "monochrome"
+  },
+  "MJ26-23-22": {
+    "number": 22,
+    "file": "assets/explanations/p2_022.svg",
+    "heading": "Infrared lies beyond visible red",
+    "fact": "Longer λ than red",
+    "kind": "spectrum"
+  },
+  "MJ26-23-23": {
+    "number": 23,
+    "file": "assets/explanations/p2_023.svg",
+    "heading": "Microwaves carry satellite TV",
+    "fact": "EM radiation through atmosphere",
+    "kind": "satellite"
+  },
+  "MJ26-23-24": {
+    "number": 24,
+    "file": "assets/explanations/p2_024.svg",
+    "heading": "Quieter sound: weaker compressions",
+    "fact": "Pressure variation decreases",
+    "kind": "rarefaction"
+  },
+  "MJ26-23-25": {
+    "number": 25,
+    "file": "assets/explanations/p2_025.svg",
+    "heading": "Outside a magnet, B goes N → S",
+    "fact": "Magnetic field lines",
+    "kind": "magnet"
+  },
+  "MJ26-23-26": {
+    "number": 26,
+    "file": "assets/explanations/p2_026.svg",
+    "heading": "Positive balloon and negative rod",
+    "fact": "Electron transfer causes charging",
+    "kind": "charges"
+  },
+  "MJ26-23-27": {
+    "number": 27,
+    "file": "assets/explanations/p2_027.svg",
+    "heading": "Kilowatt-hour measures energy",
+    "fact": "1 kWh = 3.6 × 10⁶ J",
+    "kind": "energy_meter"
+  },
+  "MJ26-23-28": {
+    "number": 28,
+    "file": "assets/explanations/p2_028.svg",
+    "heading": "Diode conducts one way",
+    "fact": "Forward bias permits current",
+    "kind": "diode"
+  },
+  "MJ26-23-29": {
+    "number": 29,
+    "file": "assets/explanations/p2_029.svg",
+    "heading": "Parallel resistance is reduced",
+    "fact": "1/R = 1/R₁ + 1/R₂",
+    "kind": "parallel"
+  },
+  "MJ26-23-30": {
+    "number": 30,
+    "file": "assets/explanations/p2_030.svg",
+    "heading": "Many loads draw large current",
+    "fact": "Excess current heats wires",
+    "kind": "overload"
+  },
+  "MJ26-23-31": {
+    "number": 31,
+    "file": "assets/explanations/p2_031.svg",
+    "heading": "Current magnetises relay coil",
+    "fact": "Coil → armature → contacts",
+    "kind": "relay"
+  },
+  "MJ26-23-32": {
+    "number": 32,
+    "file": "assets/explanations/p2_032.svg",
+    "heading": "Electron force reverses direction",
+    "fact": "Negative charge: reverse rule",
+    "kind": "electron"
+  },
+  "MJ26-23-33": {
+    "number": 33,
+    "file": "assets/explanations/p2_033.svg",
+    "heading": "Ideal transformer ratios",
+    "fact": "Vₛ/Vₚ = Nₛ/Nₚ",
+    "kind": "transformer"
+  },
+  "MJ26-23-34": {
+    "number": 34,
+    "file": "assets/explanations/p2_034.svg",
+    "heading": "Fusion combines light nuclei",
+    "fact": "²H + ³H → ⁴He + n",
+    "kind": "nuclear"
+  },
+  "MJ26-23-35": {
+    "number": 35,
+    "file": "assets/explanations/p2_035.svg",
+    "heading": "Detector pulses go to a counter",
+    "fact": "Measure counts per minute",
+    "kind": "detector"
+  },
+  "MJ26-23-36": {
+    "number": 36,
+    "file": "assets/explanations/p2_036.svg",
+    "heading": "Charged particles bend differently",
+    "fact": "α + ; β − ; γ neutral",
+    "kind": "plates"
+  },
+  "MJ26-23-37": {
+    "number": 37,
+    "file": "assets/explanations/p2_037.svg",
+    "heading": "Subtract background to find half-life",
+    "fact": "Source count halves",
+    "kind": "decay"
+  },
+  "MJ26-23-38": {
+    "number": 38,
+    "file": "assets/explanations/p2_038.svg",
+    "heading": "Reduce exposure to radiation",
+    "fact": "Time · distance · shielding",
+    "kind": "shield"
+  },
+  "MJ26-23-39": {
+    "number": 39,
+    "file": "assets/explanations/p2_039.svg",
+    "heading": "Geostationary orbit: 24 h",
+    "fact": "height = orbital radius − Rₑ",
+    "kind": "satellite"
+  },
+  "MJ26-23-40": {
+    "number": 40,
+    "file": "assets/explanations/p2_040.svg",
+    "heading": "The Sun is powered by fusion",
+    "fact": "Hydrogen → helium + energy",
+    "kind": "sunfusion"
+  },
+  "MJ26-22-01": {
+    "number": 41,
+    "file": "assets/explanations/p2_041.svg",
+    "heading": "Measure cylinder length and diameter",
+    "fact": "V = πr²h",
+    "kind": "cylinder"
+  },
+  "MJ26-22-02": {
+    "number": 42,
+    "file": "assets/explanations/p2_042.svg",
+    "heading": "Straight slope means constant a",
+    "fact": "a = gradient",
+    "kind": "speedgraph"
+  },
+  "MJ26-22-03": {
+    "number": 43,
+    "file": "assets/explanations/p2_043.svg",
+    "heading": "Newton and kilonewton: force units",
+    "fact": "1 kN = 1000 N",
+    "kind": "massweight"
+  },
+  "MJ26-22-04": {
+    "number": 44,
+    "file": "assets/explanations/p2_044.svg",
+    "heading": "Zero force and zero moment",
+    "fact": "ΣF = 0; ΣM = 0",
+    "kind": "equilibrium"
+  },
+  "MJ26-22-05": {
+    "number": 45,
+    "file": "assets/explanations/p2_045.svg",
+    "heading": "Use moment arms about a pivot",
+    "fact": "F × perpendicular distance",
+    "kind": "moments"
+  },
+  "MJ26-22-06": {
+    "number": 46,
+    "file": "assets/explanations/p2_046.svg",
+    "heading": "Newton’s second law",
+    "fact": "a = F/m = 4.0 m/s²",
+    "kind": "force"
+  },
+  "MJ26-22-07": {
+    "number": 47,
+    "file": "assets/explanations/p2_047.svg",
+    "heading": "Some potential energy becomes heat",
+    "fact": "E wasted = mgh − ½mv²",
+    "kind": "hill"
+  },
+  "MJ26-22-08": {
+    "number": 48,
+    "file": "assets/explanations/p2_048.svg",
+    "heading": "Geothermal heat comes from Earth",
+    "fact": "Not powered by the Sun",
+    "kind": "geothermal"
+  },
+  "MJ26-22-09": {
+    "number": 49,
+    "file": "assets/explanations/p2_049.svg",
+    "heading": "Hydrostatic pressure below sea surface",
+    "fact": "p = ρgh",
+    "kind": "pressurewhale"
+  },
+  "MJ26-22-10": {
+    "number": 50,
+    "file": "assets/explanations/p2_050.svg",
+    "heading": "Gas particles are farther apart",
+    "fact": "Higher T → higher mean speed",
+    "kind": "gascomparison"
+  },
+  "MJ26-22-11": {
+    "number": 51,
+    "file": "assets/explanations/p2_051.svg",
+    "heading": "Gas in a sealed syringe",
+    "fact": "Smaller V → larger p",
+    "kind": "compression"
+  },
+  "MJ26-22-12": {
+    "number": 52,
+    "file": "assets/explanations/p2_052.svg",
+    "heading": "Boyle’s law: pV fixed",
+    "fact": "p versus V is a curve",
+    "kind": "curves"
+  },
+  "MJ26-22-13": {
+    "number": 53,
+    "file": "assets/explanations/p2_053.svg",
+    "heading": "Heating water raises temperature",
+    "fact": "E = mcΔT",
+    "kind": "thermal"
+  },
+  "MJ26-22-14": {
+    "number": 54,
+    "file": "assets/explanations/p2_054.svg",
+    "heading": "Evaporation is at the surface",
+    "fact": "Energetic particles escape",
+    "kind": "evaporation"
+  },
+  "MJ26-22-15": {
+    "number": 55,
+    "file": "assets/explanations/p2_055.svg",
+    "heading": "Boiling and evaporation differ",
+    "fact": "Boiling occurs throughout liquid",
+    "kind": "boilingvs"
+  },
+  "MJ26-22-16": {
+    "number": 56,
+    "file": "assets/explanations/p2_056.svg",
+    "heading": "Hot black surfaces emit strongly",
+    "fact": "Increase T to increase emission",
+    "kind": "thermalradiation"
+  },
+  "MJ26-22-17": {
+    "number": 57,
+    "file": "assets/explanations/p2_057.svg",
+    "heading": "Time period to wavelength",
+    "fact": "λ = vT",
+    "kind": "wave"
+  },
+  "MJ26-22-18": {
+    "number": 58,
+    "file": "assets/explanations/p2_058.svg",
+    "heading": "Slower light has shorter λ",
+    "fact": "f stays the same",
+    "kind": "refraction"
+  },
+  "MJ26-22-19": {
+    "number": 59,
+    "file": "assets/explanations/p2_059.svg",
+    "heading": "Plane mirror makes virtual image",
+    "fact": "Upright · same size",
+    "kind": "planemirror"
+  },
+  "MJ26-22-20": {
+    "number": 60,
+    "file": "assets/explanations/p2_060.svg",
+    "heading": "Equal angles measured to normal",
+    "fact": "i = r",
+    "kind": "reflection"
+  },
+  "MJ26-22-21": {
+    "number": 61,
+    "file": "assets/explanations/p2_061.svg",
+    "heading": "Diverging lens corrects myopia",
+    "fact": "Move focus back onto retina",
+    "kind": "vision"
+  },
+  "MJ26-22-22": {
+    "number": 62,
+    "file": "assets/explanations/p2_062.svg",
+    "heading": "Digital signal has two states",
+    "fact": "Binary: 0 and 1",
+    "kind": "digital"
+  },
+  "MJ26-22-23": {
+    "number": 63,
+    "file": "assets/explanations/p2_063.svg",
+    "heading": "Loudness depends on amplitude",
+    "fact": "Pitch depends on frequency",
+    "kind": "sound"
+  },
+  "MJ26-22-24": {
+    "number": 64,
+    "file": "assets/explanations/p2_064.svg",
+    "heading": "Low pressure in rarefaction",
+    "fact": "Particles farther apart",
+    "kind": "rarefaction"
+  },
+  "MJ26-22-25": {
+    "number": 65,
+    "file": "assets/explanations/p2_065.svg",
+    "heading": "N → S around bar magnet",
+    "fact": "Field is continuous",
+    "kind": "magnet"
+  },
+  "MJ26-22-26": {
+    "number": 66,
+    "file": "assets/explanations/p2_066.svg",
+    "heading": "Switchable electromagnet",
+    "fact": "Current ON/OFF controls magnet",
+    "kind": "relay"
+  },
+  "MJ26-22-27": {
+    "number": 67,
+    "file": "assets/explanations/p2_067.svg",
+    "heading": "Filament lamp resistance rises",
+    "fact": "I–V slope gets smaller",
+    "kind": "lamp_iv"
+  },
+  "MJ26-22-28": {
+    "number": 68,
+    "file": "assets/explanations/p2_068.svg",
+    "heading": "Power and energy in a resistor",
+    "fact": "E = IVt",
+    "kind": "energy_meter"
+  },
+  "MJ26-22-29": {
+    "number": 69,
+    "file": "assets/explanations/p2_069.svg",
+    "heading": "Resistors in parallel",
+    "fact": "1/R = 1/40 + 1/Rᵧ",
+    "kind": "parallel"
+  },
+  "MJ26-22-30": {
+    "number": 70,
+    "file": "assets/explanations/p2_070.svg",
+    "heading": "Avoid overloading extension leads",
+    "fact": "More appliances → more current",
+    "kind": "overload"
+  },
+  "MJ26-22-31": {
+    "number": 71,
+    "file": "assets/explanations/p2_071.svg",
+    "heading": "Current into page: clockwise field",
+    "fact": "Right-hand grip rule",
+    "kind": "wirefield"
+  },
+  "MJ26-22-32": {
+    "number": 72,
+    "file": "assets/explanations/p2_072.svg",
+    "heading": "Electron deflects in magnetic field",
+    "fact": "Force opposite positive charge",
+    "kind": "electron"
+  },
+  "MJ26-22-33": {
+    "number": 73,
+    "file": "assets/explanations/p2_073.svg",
+    "heading": "Ideal transformer conserves power",
+    "fact": "VₚIₚ = VₛIₛ",
+    "kind": "transformer"
+  },
+  "MJ26-22-34": {
+    "number": 74,
+    "file": "assets/explanations/p2_074.svg",
+    "heading": "Negative ion has extra electrons",
+    "fact": "electrons > protons",
+    "kind": "ion"
+  },
+  "MJ26-22-35": {
+    "number": 75,
+    "file": "assets/explanations/p2_075.svg",
+    "heading": "Charges moving between plates",
+    "fact": "α bends to − ; β to +",
+    "kind": "plates"
+  },
+  "MJ26-22-36": {
+    "number": 76,
+    "file": "assets/explanations/p2_076.svg",
+    "heading": "Alpha decay: mass number −4",
+    "fact": "Atomic number decreases by 2",
+    "kind": "nuclear"
+  },
+  "MJ26-22-37": {
+    "number": 77,
+    "file": "assets/explanations/p2_077.svg",
+    "heading": "Half-life with background correction",
+    "fact": "source = total − background",
+    "kind": "decay"
+  },
+  "MJ26-22-38": {
+    "number": 78,
+    "file": "assets/explanations/p2_078.svg",
+    "heading": "Lead shielding attenuates radiation",
+    "fact": "Absorption lowers dose",
+    "kind": "shield"
+  },
+  "MJ26-22-39": {
+    "number": 79,
+    "file": "assets/explanations/p2_079.svg",
+    "heading": "Moon completes an orbit",
+    "fact": "T = 2πr / v",
+    "kind": "orbit"
+  },
+  "MJ26-22-40": {
+    "number": 80,
+    "file": "assets/explanations/p2_080.svg",
+    "heading": "Light-years measure distance",
+    "fact": "4.3 ly ≈ 4.1 × 10¹³ km",
+    "kind": "space"
+  },
+  "MJ26-21-01": {
+    "number": 81,
+    "file": "assets/explanations/p2_081.svg",
+    "heading": "Use a stopwatch for time",
+    "fact": "Time is measured in seconds",
+    "kind": "stopwatch"
+  },
+  "MJ26-21-02": {
+    "number": 82,
+    "file": "assets/explanations/p2_082.svg",
+    "heading": "Mass from momentum and energy",
+    "fact": "m = p² / (2Eₖ)",
+    "kind": "impulse"
+  },
+  "MJ26-21-03": {
+    "number": 83,
+    "file": "assets/explanations/p2_083.svg",
+    "heading": "Speed after constant acceleration",
+    "fact": "v = u + at",
+    "kind": "speedgraph"
+  },
+  "MJ26-21-04": {
+    "number": 84,
+    "file": "assets/explanations/p2_084.svg",
+    "heading": "Mass unchanged; weight depends on g",
+    "fact": "W = mg",
+    "kind": "massweight"
+  },
+  "MJ26-21-05": {
+    "number": 85,
+    "file": "assets/explanations/p2_085.svg",
+    "heading": "Drag force opposes motion",
+    "fact": "Air resistance points backward",
+    "kind": "drag"
+  },
+  "MJ26-21-06": {
+    "number": 86,
+    "file": "assets/explanations/p2_086.svg",
+    "heading": "Principle of moments",
+    "fact": "Px = Qy + R(y+z)",
+    "kind": "moments"
+  },
+  "MJ26-21-07": {
+    "number": 87,
+    "file": "assets/explanations/p2_087.svg",
+    "heading": "Impulse is change in momentum",
+    "fact": "Δp = m(v − u)",
+    "kind": "impulse"
+  },
+  "MJ26-21-08": {
+    "number": 88,
+    "file": "assets/explanations/p2_088.svg",
+    "heading": "Energy sources linked to the Sun",
+    "fact": "Wind and fossils: solar origin",
+    "kind": "sunheat"
+  },
+  "MJ26-21-09": {
+    "number": 89,
+    "file": "assets/explanations/p2_089.svg",
+    "heading": "Pressure increases with depth",
+    "fact": "p = ρgh",
+    "kind": "pressure"
+  },
+  "MJ26-21-10": {
+    "number": 90,
+    "file": "assets/explanations/p2_090.svg",
+    "heading": "Gas particles are widely spaced",
+    "fact": "Random motion in all directions",
+    "kind": "gas"
+  },
+  "MJ26-21-11": {
+    "number": 91,
+    "file": "assets/explanations/p2_091.svg",
+    "heading": "Higher T and lower V give higher p",
+    "fact": "pV/T = constant",
+    "kind": "compression"
+  },
+  "MJ26-21-12": {
+    "number": 92,
+    "file": "assets/explanations/p2_092.svg",
+    "heading": "Gas at constant temperature",
+    "fact": "p₁V₁ = p₂V₂",
+    "kind": "boyle"
+  },
+  "MJ26-21-13": {
+    "number": 93,
+    "file": "assets/explanations/p2_093.svg",
+    "heading": "Internal energy rises with T",
+    "fact": "Particles gain kinetic energy",
+    "kind": "thermal"
+  },
+  "MJ26-21-14": {
+    "number": 94,
+    "file": "assets/explanations/p2_094.svg",
+    "heading": "Metal conducts away energy faster",
+    "fact": "Metal feels colder than plastic",
+    "kind": "conduction"
+  },
+  "MJ26-21-15": {
+    "number": 95,
+    "file": "assets/explanations/p2_095.svg",
+    "heading": "Conduction, convection, radiation",
+    "fact": "Different transfer mechanisms",
+    "kind": "transfermodes"
+  },
+  "MJ26-21-16": {
+    "number": 96,
+    "file": "assets/explanations/p2_096.svg",
+    "heading": "Radiation transfers through vacuum",
+    "fact": "No material particles needed",
+    "kind": "sunheat"
+  },
+  "MJ26-21-17": {
+    "number": 97,
+    "file": "assets/explanations/p2_097.svg",
+    "heading": "Waves transfer energy",
+    "fact": "Medium particles oscillate",
+    "kind": "wave"
+  },
+  "MJ26-21-18": {
+    "number": 98,
+    "file": "assets/explanations/p2_098.svg",
+    "heading": "Sound spreads through a gap",
+    "fact": "Strong when λ ≈ opening width",
+    "kind": "diffraction"
+  },
+  "MJ26-21-19": {
+    "number": 99,
+    "file": "assets/explanations/p2_099.svg",
+    "heading": "Slowing in glass bends light",
+    "fact": "n = c/v",
+    "kind": "refraction"
+  },
+  "MJ26-21-20": {
+    "number": 100,
+    "file": "assets/explanations/p2_100.svg",
+    "heading": "Converging lens: virtual image",
+    "fact": "Backward extensions intersect",
+    "kind": "virtual_lens"
+  },
+  "MJ26-21-21": {
+    "number": 101,
+    "file": "assets/explanations/p2_101.svg",
+    "heading": "One colour means one wavelength",
+    "fact": "Red is a colour in the visible spectrum, and has the longest visible…",
+    "kind": "monochrome"
+  },
+  "MJ26-21-22": {
+    "number": 102,
+    "file": "assets/explanations/p2_102.svg",
+    "heading": "Place colours in the spectrum",
+    "fact": "All colours of light travel at the same speed in vacuum, but their…",
+    "kind": "spectrum"
+  },
+  "MJ26-21-23": {
+    "number": 103,
+    "file": "assets/explanations/p2_103.svg",
+    "heading": "Waves spread after gaps",
+    "fact": "A person produces continuously varying (analogue) sound; this can be…",
+    "kind": "diffraction"
+  },
+  "MJ26-21-24": {
+    "number": 104,
+    "file": "assets/explanations/p2_104.svg",
+    "heading": "Sound uses compressions",
+    "fact": "The speed of sound in ordinary air is roughly 330–340 m/s, so the closest…",
+    "kind": "sound"
+  },
+  "MJ26-21-25": {
+    "number": 105,
+    "file": "assets/explanations/p2_105.svg",
+    "heading": "Field lines show magnetic effect",
+    "fact": "Induced magnetism occurs when a material in a magnetic field becomes…",
+    "kind": "magnet"
+  },
+  "MJ26-21-26": {
+    "number": 106,
+    "file": "assets/explanations/p2_106.svg",
+    "heading": "Field lines show magnetic effect",
+    "fact": "A moving charge produces a magnetic field as well as an electric field,…",
+    "kind": "magnet"
+  },
+  "MJ26-21-27": {
+    "number": 107,
+    "file": "assets/explanations/p2_107.svg",
+    "heading": "Relate power, energy and time",
+    "fact": "Power P = energy/time and V = energy/charge, so Q = Pt/V = (1.0 × 10⁻⁴ ×…",
+    "kind": "energy_meter"
+  },
+  "MJ26-21-28": {
+    "number": 108,
+    "file": "assets/explanations/p2_108.svg",
+    "heading": "Lamp resistance changes",
+    "fact": "Ohm’s law V = IR rearranges to I = V/R.",
+    "kind": "lamp_iv"
+  },
+  "MJ26-21-29": {
+    "number": 109,
+    "file": "assets/explanations/p2_109.svg",
+    "heading": "Parallel branches share voltage",
+    "fact": "An LED passes current mainly in the forward direction.",
+    "kind": "parallel"
+  },
+  "MJ26-21-30": {
+    "number": 110,
+    "file": "assets/explanations/p2_110.svg",
+    "heading": "Too much current is unsafe",
+    "fact": "The 3 Ω and 6 Ω resistors are parallel, so each has the same voltage.",
+    "kind": "overload"
+  },
+  "MJ26-21-31": {
+    "number": 111,
+    "file": "assets/explanations/p2_111.svg",
+    "heading": "Complete circuit for current",
+    "fact": "An NTC thermistor decreases in resistance when it gets hotter.",
+    "kind": "circuit"
+  },
+  "MJ26-21-32": {
+    "number": 112,
+    "file": "assets/explanations/p2_112.svg",
+    "heading": "Field lines show magnetic effect",
+    "fact": "For a long straight wire, magnetic field strength decreases with…",
+    "kind": "magnet"
+  },
+  "MJ26-21-33": {
+    "number": 113,
+    "file": "assets/explanations/p2_113.svg",
+    "heading": "Transformer ratios connect V and turns",
+    "fact": "A simple d.c.",
+    "kind": "transformer"
+  },
+  "MJ26-21-34": {
+    "number": 114,
+    "file": "assets/explanations/p2_114.svg",
+    "heading": "Ions have unequal charges",
+    "fact": "Most alpha particles pass through because atoms are mostly empty space.",
+    "kind": "ion"
+  },
+  "MJ26-21-35": {
+    "number": 115,
+    "file": "assets/explanations/p2_115.svg",
+    "heading": "Atomic changes in nuclei",
+    "fact": "Nuclear fission is the splitting of a heavy nucleus into two smaller…",
+    "kind": "nuclear"
+  },
+  "MJ26-21-36": {
+    "number": 116,
+    "file": "assets/explanations/p2_116.svg",
+    "heading": "Use the idea of half-life",
+    "fact": "The beta particles are negatively charged.",
+    "kind": "decay"
+  },
+  "MJ26-21-37": {
+    "number": 117,
+    "file": "assets/explanations/p2_117.svg",
+    "heading": "Shielding reduces exposure",
+    "fact": "Radon-222 becomes polonium-218, reducing mass number by 4 and atomic…",
+    "kind": "shield"
+  },
+  "MJ26-21-38": {
+    "number": 118,
+    "file": "assets/explanations/p2_118.svg",
+    "heading": "Detectors record radiation",
+    "fact": "Keep exposure time short, maintain distance, and avoid contamination.",
+    "kind": "detector"
+  },
+  "MJ26-21-39": {
+    "number": 119,
+    "file": "assets/explanations/p2_119.svg",
+    "heading": "Use electromagnetic waves in space",
+    "fact": "Orbital speed ≈ circumference/period = 2π(5.8 × 10¹⁰ m)/(88 × 24 × 3600 s)…",
+    "kind": "satellite"
+  },
+  "MJ26-21-40": {
+    "number": 120,
+    "file": "assets/explanations/p2_120.svg",
+    "heading": "Space distances are very large",
+    "fact": "The Sun is a moderate-mass star.",
+    "kind": "space"
+  },
+  "FM26-22-01": {
+    "number": 121,
+    "file": "assets/explanations/p2_121.svg",
+    "heading": "Measure time with a stopwatch",
+    "fact": "Submerging an irregular object displaces water.",
+    "kind": "stopwatch"
+  },
+  "FM26-22-02": {
+    "number": 122,
+    "file": "assets/explanations/p2_122.svg",
+    "heading": "Drag opposes motion",
+    "fact": "The balance reads the equivalent of 0.091 kg.",
+    "kind": "drag"
+  },
+  "FM26-22-03": {
+    "number": 123,
+    "file": "assets/explanations/p2_123.svg",
+    "heading": "Use the graph relationship",
+    "fact": "Total distance = 300 + 300 = 600 m.",
+    "kind": "speedgraph"
+  },
+  "FM26-22-04": {
+    "number": 124,
+    "file": "assets/explanations/p2_124.svg",
+    "heading": "Find the gradient correctly",
+    "fact": "Acceleration is the gradient: (12 − 4) ÷ 2 = 4.0 m/s².",
+    "kind": "slope"
+  },
+  "FM26-22-05": {
+    "number": 125,
+    "file": "assets/explanations/p2_125.svg",
+    "heading": "Mass and weight are different",
+    "fact": "Weight is the force exerted by gravity on a mass; W = mg.",
+    "kind": "massweight"
+  },
+  "FM26-22-06": {
+    "number": 126,
+    "file": "assets/explanations/p2_126.svg",
+    "heading": "Drag opposes motion",
+    "fact": "Newton’s second law gives F = ma.",
+    "kind": "drag"
+  },
+  "FM26-22-07": {
+    "number": 127,
+    "file": "assets/explanations/p2_127.svg",
+    "heading": "Impulse is a momentum change",
+    "fact": "Newton’s second law in momentum form is resultant force = change in…",
+    "kind": "impulse"
+  },
+  "FM26-22-08": {
+    "number": 128,
+    "file": "assets/explanations/p2_128.svg",
+    "heading": "Gravitational potential energy",
+    "fact": "The published mark scheme selects D.",
+    "kind": "hill"
+  },
+  "FM26-22-09": {
+    "number": 129,
+    "file": "assets/explanations/p2_129.svg",
+    "heading": "Spring force and extension",
+    "fact": "Pressure due to a column of liquid at depth h is p = ρgh.",
+    "kind": "spring"
+  },
+  "FM26-22-10": {
+    "number": 130,
+    "file": "assets/explanations/p2_130.svg",
+    "heading": "Reducing volume raises pressure",
+    "fact": "Air flows out because its pressure inside the tyre is greater than…",
+    "kind": "compression"
+  },
+  "FM26-22-11": {
+    "number": 131,
+    "file": "assets/explanations/p2_131.svg",
+    "heading": "Pressure–volume inverse relation",
+    "fact": "At constant temperature, pV is constant, so pressure p is proportional to…",
+    "kind": "boyle"
+  },
+  "FM26-22-12": {
+    "number": 132,
+    "file": "assets/explanations/p2_132.svg",
+    "heading": "Boiling occurs throughout",
+    "fact": "For 1.0 kg the energy increase from 40 °C to 80 °C is 12 kJ.",
+    "kind": "boiling"
+  },
+  "FM26-22-13": {
+    "number": 133,
+    "file": "assets/explanations/p2_133.svg",
+    "heading": "Heating changes internal energy",
+    "fact": "At a fixed pressure, energy absorbed during melting or boiling changes…",
+    "kind": "thermal"
+  },
+  "FM26-22-14": {
+    "number": 134,
+    "file": "assets/explanations/p2_134.svg",
+    "heading": "Heating causes expansion",
+    "fact": "Higher-energy molecules escape the liquid surface, reducing the average…",
+    "kind": "expansion"
+  },
+  "FM26-22-15": {
+    "number": 135,
+    "file": "assets/explanations/p2_135.svg",
+    "heading": "Infrared is thermal radiation",
+    "fact": "The lid reduces convection and evaporation, while shiny white sides are…",
+    "kind": "thermalradiation"
+  },
+  "FM26-22-16": {
+    "number": 136,
+    "file": "assets/explanations/p2_136.svg",
+    "heading": "Compare transfer methods",
+    "fact": "The kettle is heated by conduction, hot water circulates by convection,…",
+    "kind": "transfermodes"
+  },
+  "FM26-22-17": {
+    "number": 137,
+    "file": "assets/explanations/p2_137.svg",
+    "heading": "Use the wave model",
+    "fact": "Amplitude is the maximum displacement from equilibrium (S in the diagram).",
+    "kind": "wave"
+  },
+  "FM26-22-18": {
+    "number": 138,
+    "file": "assets/explanations/p2_138.svg",
+    "heading": "Light bends when speed changes",
+    "fact": "A plane mirror forms an upright virtual image of the same size as the object.",
+    "kind": "refraction"
+  },
+  "FM26-22-19": {
+    "number": 139,
+    "file": "assets/explanations/p2_139.svg",
+    "heading": "Use principal rays at a lens",
+    "fact": "For light passing from air into glass, n = speed in air / speed in glass =…",
+    "kind": "lens"
+  },
+  "FM26-22-20": {
+    "number": 140,
+    "file": "assets/explanations/p2_140.svg",
+    "heading": "Mirror images are virtual",
+    "fact": "Use n = sin(i)/sin(r) = sin(32.0°)/sin(21.1°) ≈ 1.47.",
+    "kind": "planemirror"
+  },
+  "FM26-22-21": {
+    "number": 141,
+    "file": "assets/explanations/p2_141.svg",
+    "heading": "Lenses focus images",
+    "fact": "A real image occurs where refracted rays actually converge; it can be…",
+    "kind": "vision"
+  },
+  "FM26-22-22": {
+    "number": 142,
+    "file": "assets/explanations/p2_142.svg",
+    "heading": "Use electromagnetic waves in space",
+    "fact": "Security scanners use short-wavelength X-rays, intruder alarms often use…",
+    "kind": "satellite"
+  },
+  "FM26-22-23": {
+    "number": 143,
+    "file": "assets/explanations/p2_143.svg",
+    "heading": "Sound uses compressions",
+    "fact": "Sound in air is longitudinal.",
+    "kind": "sound"
+  },
+  "FM26-22-24": {
+    "number": 144,
+    "file": "assets/explanations/p2_144.svg",
+    "heading": "Longitudinal waves have rarefactions",
+    "fact": "The lowest pitch has the lowest frequency, giving the fewest cycles across…",
+    "kind": "rarefaction"
+  },
+  "FM26-22-25": {
+    "number": 145,
+    "file": "assets/explanations/p2_145.svg",
+    "heading": "Field lines show magnetic effect",
+    "fact": "An unmagnetised soft-iron bar is attracted to either pole by induced…",
+    "kind": "magnet"
+  },
+  "FM26-22-26": {
+    "number": 146,
+    "file": "assets/explanations/p2_146.svg",
+    "heading": "Relate power, energy and time",
+    "fact": "Electromotive force (e.m.f.) is the energy supplied by the source per unit…",
+    "kind": "energy_meter"
+  },
+  "FM26-22-27": {
+    "number": 147,
+    "file": "assets/explanations/p2_147.svg",
+    "heading": "Lamp resistance changes",
+    "fact": "For a metal wire kept at constant temperature, resistance is constant;…",
+    "kind": "lamp_iv"
+  },
+  "FM26-22-28": {
+    "number": 148,
+    "file": "assets/explanations/p2_148.svg",
+    "heading": "A diode conducts one way",
+    "fact": "Only circuit C places both diodes in the conducting direction for the cell…",
+    "kind": "diode"
+  },
+  "FM26-22-29": {
+    "number": 149,
+    "file": "assets/explanations/p2_149.svg",
+    "heading": "Parallel branches share voltage",
+    "fact": "Series resistors carry the same current.",
+    "kind": "parallel"
+  },
+  "FM26-22-30": {
+    "number": 150,
+    "file": "assets/explanations/p2_150.svg",
+    "heading": "Negative charges reverse direction",
+    "fact": "Use Fleming’s right-hand rule for a conductor cutting a magnetic field.",
+    "kind": "electron"
+  },
+  "FM26-22-31": {
+    "number": 151,
+    "file": "assets/explanations/p2_151.svg",
+    "heading": "A relay uses an electromagnet",
+    "fact": "Increasing rotational speed increases the frequency and maximum induced…",
+    "kind": "relay"
+  },
+  "FM26-22-32": {
+    "number": 152,
+    "file": "assets/explanations/p2_152.svg",
+    "heading": "A relay uses an electromagnet",
+    "fact": "Applying Fleming’s left-hand rule to the magnetic field and conventional…",
+    "kind": "relay"
+  },
+  "FM26-22-33": {
+    "number": 153,
+    "file": "assets/explanations/p2_153.svg",
+    "heading": "Negative charges reverse direction",
+    "fact": "Turns ratio = 10 000/2000 = 5.",
+    "kind": "electron"
+  },
+  "FM26-22-34": {
+    "number": 154,
+    "file": "assets/explanations/p2_154.svg",
+    "heading": "Ions have unequal charges",
+    "fact": "Most alpha particles pass straight through gold foil because an atom is…",
+    "kind": "ion"
+  },
+  "FM26-22-35": {
+    "number": 155,
+    "file": "assets/explanations/p2_155.svg",
+    "heading": "Atomic changes in nuclei",
+    "fact": "The lower number (atomic number) is 11, which equals the number of protons…",
+    "kind": "nuclear"
+  },
+  "FM26-22-36": {
+    "number": 156,
+    "file": "assets/explanations/p2_156.svg",
+    "heading": "Shielding reduces exposure",
+    "fact": "To calculate count rate due to the source alone, subtract the separately…",
+    "kind": "shield"
+  },
+  "FM26-22-37": {
+    "number": 157,
+    "file": "assets/explanations/p2_157.svg",
+    "heading": "Detectors record radiation",
+    "fact": "A magnetic field can bend moving charged particles into a circular path.",
+    "kind": "detector"
+  },
+  "FM26-22-38": {
+    "number": 158,
+    "file": "assets/explanations/p2_158.svg",
+    "heading": "Ions have unequal charges",
+    "fact": "Both proton number and total nucleon number must be conserved: 1+235 =…",
+    "kind": "ion"
+  },
+  "FM26-22-39": {
+    "number": 159,
+    "file": "assets/explanations/p2_159.svg",
+    "heading": "Orbital motion around Earth",
+    "fact": "Orbital radius = 36 000 + 6400 = 42 400 km.",
+    "kind": "orbit"
+  },
+  "FM26-22-40": {
+    "number": 160,
+    "file": "assets/explanations/p2_160.svg",
+    "heading": "Orbital motion around Earth",
+    "fact": "The Sun releases most of its energy through nuclear fusion, in which…",
+    "kind": "orbit"
+  },
+  "MJ25-21-01": {
+    "number": 161,
+    "file": "assets/explanations/p2_161.svg",
+    "heading": "Use the graph relationship",
+    "fact": "The gradient of a speed–time graph is acceleration.",
+    "kind": "speedgraph"
+  },
+  "MJ25-21-02": {
+    "number": 162,
+    "file": "assets/explanations/p2_162.svg",
+    "heading": "Drag opposes motion",
+    "fact": "The horizontal resultant is 60 − 40 = 20 kN to the right.",
+    "kind": "drag"
+  },
+  "MJ25-21-03": {
+    "number": 163,
+    "file": "assets/explanations/p2_163.svg",
+    "heading": "Impulse is a momentum change",
+    "fact": "The metal blocks have identical dimensions, so their volumes are equal.",
+    "kind": "impulse"
+  },
+  "MJ25-21-04": {
+    "number": 164,
+    "file": "assets/explanations/p2_164.svg",
+    "heading": "Read the scale carefully",
+    "fact": "Density = mass / volume.",
+    "kind": "measure"
+  },
+  "MJ25-21-05": {
+    "number": 165,
+    "file": "assets/explanations/p2_165.svg",
+    "heading": "Spring force and extension",
+    "fact": "The load increases from 2.0 N to 7.0 N (change 5.0 N), while length…",
+    "kind": "spring"
+  },
+  "MJ25-21-06": {
+    "number": 166,
+    "file": "assets/explanations/p2_166.svg",
+    "heading": "Equilibrium means zero resultant",
+    "fact": "For complete equilibrium, both resultant force and resultant moment must…",
+    "kind": "equilibrium"
+  },
+  "MJ25-21-07": {
+    "number": 167,
+    "file": "assets/explanations/p2_167.svg",
+    "heading": "Impulse is a momentum change",
+    "fact": "The momentum relation is F = Δp / Δt, not Δp × Δt.",
+    "kind": "impulse"
+  },
+  "MJ25-21-08": {
+    "number": 168,
+    "file": "assets/explanations/p2_168.svg",
+    "heading": "Use Newton’s laws",
+    "fact": "Newton’s second law gives a = F / m.",
+    "kind": "force"
+  },
+  "MJ25-21-09": {
+    "number": 169,
+    "file": "assets/explanations/p2_169.svg",
+    "heading": "Spring force and extension",
+    "fact": "Pressure = force / contact area.",
+    "kind": "spring"
+  },
+  "MJ25-21-10": {
+    "number": 170,
+    "file": "assets/explanations/p2_170.svg",
+    "heading": "Reducing volume raises pressure",
+    "fact": "Gas particles are, on average, much further apart than particles in a liquid.",
+    "kind": "compression"
+  },
+  "MJ25-21-11": {
+    "number": 171,
+    "file": "assets/explanations/p2_171.svg",
+    "heading": "Pressure–volume inverse relation",
+    "fact": "For a fixed mass of gas at constant temperature, p₁V₁ = p₂V₂.",
+    "kind": "boyle"
+  },
+  "MJ25-21-12": {
+    "number": 172,
+    "file": "assets/explanations/p2_172.svg",
+    "heading": "Boiling occurs throughout",
+    "fact": "Specific heat capacity is the energy needed to raise the temperature of 1…",
+    "kind": "boiling"
+  },
+  "MJ25-21-13": {
+    "number": 173,
+    "file": "assets/explanations/p2_173.svg",
+    "heading": "Heating changes internal energy",
+    "fact": "During evaporation, more-energetic water molecules escape from the surface.",
+    "kind": "thermal"
+  },
+  "MJ25-21-14": {
+    "number": 174,
+    "file": "assets/explanations/p2_174.svg",
+    "heading": "Reducing volume raises pressure",
+    "fact": "A fixed-volume gas becomes hotter and its molecules move faster.",
+    "kind": "compression"
+  },
+  "MJ25-21-15": {
+    "number": 175,
+    "file": "assets/explanations/p2_175.svg",
+    "heading": "Infrared is thermal radiation",
+    "fact": "Copper is a better thermal conductor than wood, so it transfers thermal…",
+    "kind": "thermalradiation"
+  },
+  "MJ25-21-16": {
+    "number": 176,
+    "file": "assets/explanations/p2_176.svg",
+    "heading": "Compare transfer methods",
+    "fact": "Dull black surfaces absorb infrared radiation more efficiently than white…",
+    "kind": "transfermodes"
+  },
+  "MJ25-21-17": {
+    "number": 177,
+    "file": "assets/explanations/p2_177.svg",
+    "heading": "Analogue signal varies smoothly",
+    "fact": "In a transverse wave, displacement is perpendicular to wave travel.",
+    "kind": "analog"
+  },
+  "MJ25-21-18": {
+    "number": 178,
+    "file": "assets/explanations/p2_178.svg",
+    "heading": "Prisms disperse light",
+    "fact": "With the object closer to a converging lens than its focal length, it…",
+    "kind": "prism"
+  },
+  "MJ25-21-19": {
+    "number": 179,
+    "file": "assets/explanations/p2_179.svg",
+    "heading": "Angles are equal at reflection",
+    "fact": "At each mirror, angle of incidence equals angle of reflection.",
+    "kind": "reflection"
+  },
+  "MJ25-21-20": {
+    "number": 180,
+    "file": "assets/explanations/p2_180.svg",
+    "heading": "Light bends when speed changes",
+    "fact": "Refractive index n = speed in air / speed in material.",
+    "kind": "refraction"
+  },
+  "MJ25-21-21": {
+    "number": 181,
+    "file": "assets/explanations/p2_181.svg",
+    "heading": "Use principal rays at a lens",
+    "fact": "White light splitting into its component colours is called dispersion.",
+    "kind": "lens"
+  },
+  "MJ25-21-22": {
+    "number": 182,
+    "file": "assets/explanations/p2_182.svg",
+    "heading": "One colour means one wavelength",
+    "fact": "Communications satellites are commonly geostationary, remaining above the…",
+    "kind": "monochrome"
+  },
+  "MJ25-21-23": {
+    "number": 183,
+    "file": "assets/explanations/p2_183.svg",
+    "heading": "Longitudinal waves have rarefactions",
+    "fact": "Sound travels faster in steel than in air because of its properties as an…",
+    "kind": "rarefaction"
+  },
+  "MJ25-21-24": {
+    "number": 184,
+    "file": "assets/explanations/p2_184.svg",
+    "heading": "Current makes a magnetic field",
+    "fact": "Magnetic field lines leave north poles and enter south poles outside the…",
+    "kind": "wirefield"
+  },
+  "MJ25-21-25": {
+    "number": 185,
+    "file": "assets/explanations/p2_185.svg",
+    "heading": "Unlike charges attract",
+    "fact": "An electric field is a region where an electric charge experiences a force.",
+    "kind": "charges"
+  },
+  "MJ25-21-26": {
+    "number": 186,
+    "file": "assets/explanations/p2_186.svg",
+    "heading": "Lamp resistance changes",
+    "fact": "For a uniform conductor, R = ρL / A.",
+    "kind": "lamp_iv"
+  },
+  "MJ25-21-27": {
+    "number": 187,
+    "file": "assets/explanations/p2_187.svg",
+    "heading": "Complete circuit for current",
+    "fact": "The switch changes the effective resistance of the circuit, which changes…",
+    "kind": "circuit"
+  },
+  "MJ25-21-28": {
+    "number": 188,
+    "file": "assets/explanations/p2_188.svg",
+    "heading": "A diode conducts one way",
+    "fact": "A diode conducts in only one direction.",
+    "kind": "diode"
+  },
+  "MJ25-21-29": {
+    "number": 189,
+    "file": "assets/explanations/p2_189.svg",
+    "heading": "Negative charges reverse direction",
+    "fact": "Use Fleming’s right-hand rule for electromagnetic induction: thumb =…",
+    "kind": "electron"
+  },
+  "MJ25-21-30": {
+    "number": 190,
+    "file": "assets/explanations/p2_190.svg",
+    "heading": "A relay uses an electromagnet",
+    "fact": "A simple a.c.",
+    "kind": "relay"
+  },
+  "MJ25-21-31": {
+    "number": 191,
+    "file": "assets/explanations/p2_191.svg",
+    "heading": "A relay uses an electromagnet",
+    "fact": "A current in a straight wire produces concentric circular magnetic field…",
+    "kind": "relay"
+  },
+  "MJ25-21-32": {
+    "number": 192,
+    "file": "assets/explanations/p2_192.svg",
+    "heading": "Negative charges reverse direction",
+    "fact": "The iron core provides a low-reluctance path for the changing magnetic…",
+    "kind": "electron"
+  },
+  "MJ25-21-33": {
+    "number": 193,
+    "file": "assets/explanations/p2_193.svg",
+    "heading": "Atomic changes in nuclei",
+    "fact": "Most alpha particles pass through the gold foil without significant…",
+    "kind": "nuclear"
+  },
+  "MJ25-21-34": {
+    "number": 194,
+    "file": "assets/explanations/p2_194.svg",
+    "heading": "Ions have unequal charges",
+    "fact": "Nucleon (mass) number = protons + neutrons.",
+    "kind": "ion"
+  },
+  "MJ25-21-35": {
+    "number": 195,
+    "file": "assets/explanations/p2_195.svg",
+    "heading": "Shielding reduces exposure",
+    "fact": "Correct initial source count = 800 − 32 = 768 counts/min.",
+    "kind": "shield"
+  },
+  "MJ25-21-36": {
+    "number": 196,
+    "file": "assets/explanations/p2_196.svg",
+    "heading": "Detectors record radiation",
+    "fact": "In β⁻ decay, a neutron changes into a proton and an electron, so mass…",
+    "kind": "detector"
+  },
+  "MJ25-21-37": {
+    "number": 197,
+    "file": "assets/explanations/p2_197.svg",
+    "heading": "Use the idea of half-life",
+    "fact": "Minimise exposure time and use appropriate shielding.",
+    "kind": "decay"
+  },
+  "MJ25-21-38": {
+    "number": 198,
+    "file": "assets/explanations/p2_198.svg",
+    "heading": "Orbital motion around Earth",
+    "fact": "Earth takes about one day to rotate (Tᵣ), about one year to orbit the Sun…",
+    "kind": "orbit"
+  },
+  "MJ25-21-39": {
+    "number": 199,
+    "file": "assets/explanations/p2_199.svg",
+    "heading": "Orbital motion around Earth",
+    "fact": "Light from many distant galaxies is redshifted, meaning its observed…",
+    "kind": "orbit"
+  },
+  "MJ25-21-40": {
+    "number": 200,
+    "file": "assets/explanations/p2_200.svg",
+    "heading": "Stars release energy by fusion",
+    "fact": "As space expands, the wavelength of the cosmic microwave background…",
+    "kind": "sunfusion"
+  },
+  "FM25-22-01": {
+    "number": 201,
+    "file": "assets/explanations/p2_201.svg",
+    "heading": "Mass and weight are different",
+    "fact": "The horizontal resultant is 9.0 − 1.0 = 8.0 N to the right and the…",
+    "kind": "massweight"
+  },
+  "FM25-22-02": {
+    "number": 202,
+    "file": "assets/explanations/p2_202.svg",
+    "heading": "Find the gradient correctly",
+    "fact": "Speed is distance travelled per unit time; velocity is speed in a…",
+    "kind": "slope"
+  },
+  "FM25-22-03": {
+    "number": 203,
+    "file": "assets/explanations/p2_203.svg",
+    "heading": "Use the graph relationship",
+    "fact": "A stationary object has zero speed.",
+    "kind": "speedgraph"
+  },
+  "FM25-22-04": {
+    "number": 204,
+    "file": "assets/explanations/p2_204.svg",
+    "heading": "Use Newton’s laws",
+    "fact": "Mass remains 60 kg on both Earth and Moon.",
+    "kind": "force"
+  },
+  "FM25-22-05": {
+    "number": 205,
+    "file": "assets/explanations/p2_205.svg",
+    "heading": "Spring force and extension",
+    "fact": "The limit of proportionality is where the graph first stops being a…",
+    "kind": "spring"
+  },
+  "FM25-22-06": {
+    "number": 206,
+    "file": "assets/explanations/p2_206.svg",
+    "heading": "Drag opposes motion",
+    "fact": "Momentum p = mv = 4.0 × 3.0 = 12 kg m/s.",
+    "kind": "drag"
+  },
+  "FM25-22-07": {
+    "number": 207,
+    "file": "assets/explanations/p2_207.svg",
+    "heading": "Spring force and extension",
+    "fact": "Pressure increases with depth, with gradient ρg.",
+    "kind": "spring"
+  },
+  "FM25-22-08": {
+    "number": 208,
+    "file": "assets/explanations/p2_208.svg",
+    "heading": "Use Newton’s laws",
+    "fact": "Impulse = FΔt = 1500 × 0.0024 = 3.6 N s.",
+    "kind": "force"
+  },
+  "FM25-22-09": {
+    "number": 209,
+    "file": "assets/explanations/p2_209.svg",
+    "heading": "Kinetic energy depends on speed",
+    "fact": "Kinetic energy Eₖ = ½mv².",
+    "kind": "energy_kinetic"
+  },
+  "FM25-22-10": {
+    "number": 210,
+    "file": "assets/explanations/p2_210.svg",
+    "heading": "Energy from Earth’s interior",
+    "fact": "Tidal energy is mainly driven by gravitational interactions with the Moon.",
+    "kind": "geothermal"
+  },
+  "FM25-22-11": {
+    "number": 211,
+    "file": "assets/explanations/p2_211.svg",
+    "heading": "Infrared is thermal radiation",
+    "fact": "Metal conducts thermal energy well, so the ice cube on the heated metal…",
+    "kind": "thermalradiation"
+  },
+  "FM25-22-12": {
+    "number": 212,
+    "file": "assets/explanations/p2_212.svg",
+    "heading": "Kinetic energy depends on speed",
+    "fact": "Efficiency = useful output ÷ total input × 100%.",
+    "kind": "energy_kinetic"
+  },
+  "FM25-22-13": {
+    "number": 213,
+    "file": "assets/explanations/p2_213.svg",
+    "heading": "Gas particles move randomly",
+    "fact": "At fixed volume, heating gives particles greater average kinetic energy;…",
+    "kind": "gas"
+  },
+  "FM25-22-14": {
+    "number": 214,
+    "file": "assets/explanations/p2_214.svg",
+    "heading": "Heating causes expansion",
+    "fact": "Use E = mcΔT.",
+    "kind": "expansion"
+  },
+  "FM25-22-15": {
+    "number": 215,
+    "file": "assets/explanations/p2_215.svg",
+    "heading": "Surface particles escape",
+    "fact": "Thermal energy transfers from the warmer surroundings into the cooler…",
+    "kind": "evaporation"
+  },
+  "FM25-22-16": {
+    "number": 216,
+    "file": "assets/explanations/p2_216.svg",
+    "heading": "Compare particle spacing",
+    "fact": "At constant temperature, p₁V₁ = p₂V₂.",
+    "kind": "gascomparison"
+  },
+  "FM25-22-17": {
+    "number": 217,
+    "file": "assets/explanations/p2_217.svg",
+    "heading": "Heating changes internal energy",
+    "fact": "Evaporation happens when sufficiently energetic particles escape from the…",
+    "kind": "thermal"
+  },
+  "FM25-22-18": {
+    "number": 218,
+    "file": "assets/explanations/p2_218.svg",
+    "heading": "Convection forms circulation",
+    "fact": "A smaller emitting area and a lower surface temperature each reduce the…",
+    "kind": "convection"
+  },
+  "FM25-22-19": {
+    "number": 219,
+    "file": "assets/explanations/p2_219.svg",
+    "heading": "Analogue signal varies smoothly",
+    "fact": "Wave speed v = fλ.",
+    "kind": "analog"
+  },
+  "FM25-22-20": {
+    "number": 220,
+    "file": "assets/explanations/p2_220.svg",
+    "heading": "Waves spread after gaps",
+    "fact": "Ultrasound consists of longitudinal sound waves with frequencies above the…",
+    "kind": "diffraction"
+  },
+  "FM25-22-21": {
+    "number": 221,
+    "file": "assets/explanations/p2_221.svg",
+    "heading": "Angles are equal at reflection",
+    "fact": "A plane mirror makes an upright, same-size, virtual image at equal…",
+    "kind": "reflection"
+  },
+  "FM25-22-22": {
+    "number": 222,
+    "file": "assets/explanations/p2_222.svg",
+    "heading": "Light bends when speed changes",
+    "fact": "Total internal reflection requires travel from higher refractive index…",
+    "kind": "refraction"
+  },
+  "FM25-22-23": {
+    "number": 223,
+    "file": "assets/explanations/p2_223.svg",
+    "heading": "Use principal rays at a lens",
+    "fact": "An image that can be formed on a screen is real.",
+    "kind": "lens"
+  },
+  "FM25-22-24": {
+    "number": 224,
+    "file": "assets/explanations/p2_224.svg",
+    "heading": "Unlike charges attract",
+    "fact": "Electrons in the conducting sphere are repelled away from the negative…",
+    "kind": "charges"
+  },
+  "FM25-22-25": {
+    "number": 225,
+    "file": "assets/explanations/p2_225.svg",
+    "heading": "Lamp resistance changes",
+    "fact": "E.m.f.",
+    "kind": "lamp_iv"
+  },
+  "FM25-22-26": {
+    "number": 226,
+    "file": "assets/explanations/p2_226.svg",
+    "heading": "Complete circuit for current",
+    "fact": "Electrical power P = VI and energy E = Pt.",
+    "kind": "circuit"
+  },
+  "FM25-22-27": {
+    "number": 227,
+    "file": "assets/explanations/p2_227.svg",
+    "heading": "Relate power, energy and time",
+    "fact": "For the same material, R = ρL/A.",
+    "kind": "energy_meter"
+  },
+  "FM25-22-28": {
+    "number": 228,
+    "file": "assets/explanations/p2_228.svg",
+    "heading": "A diode conducts one way",
+    "fact": "R₁ = 120 Ω is in series with three parallel 120 Ω resistors.",
+    "kind": "diode"
+  },
+  "FM25-22-29": {
+    "number": 229,
+    "file": "assets/explanations/p2_229.svg",
+    "heading": "Parallel branches share voltage",
+    "fact": "At the junction, total current = 0.50 + 0.25 = 0.75 A.",
+    "kind": "parallel"
+  },
+  "FM25-22-30": {
+    "number": 230,
+    "file": "assets/explanations/p2_230.svg",
+    "heading": "Transformer ratios connect V and turns",
+    "fact": "Apply Fleming’s right-hand rule: first finger shows field from N to S,…",
+    "kind": "transformer"
+  },
+  "FM25-22-31": {
+    "number": 231,
+    "file": "assets/explanations/p2_231.svg",
+    "heading": "Negative charges reverse direction",
+    "fact": "An ideal transformer conserves power, VₚIₚ = VₛIₛ.",
+    "kind": "electron"
+  },
+  "FM25-22-32": {
+    "number": 232,
+    "file": "assets/explanations/p2_232.svg",
+    "heading": "A relay uses an electromagnet",
+    "fact": "A transformer uses electromagnetic induction to change an alternating…",
+    "kind": "relay"
+  },
+  "FM25-22-33": {
+    "number": 233,
+    "file": "assets/explanations/p2_233.svg",
+    "heading": "Transformer ratios connect V and turns",
+    "fact": "One complete sinusoidal cycle corresponds to one full coil rotation.",
+    "kind": "transformer"
+  },
+  "FM25-22-34": {
+    "number": 234,
+    "file": "assets/explanations/p2_234.svg",
+    "heading": "Shielding reduces exposure",
+    "fact": "After α emission, ²³⁸₉₂U becomes ²³⁴₉₀Th.",
+    "kind": "shield"
+  },
+  "FM25-22-35": {
+    "number": 235,
+    "file": "assets/explanations/p2_235.svg",
+    "heading": "Detectors record radiation",
+    "fact": "In β⁻ decay, a neutron transforms into a proton while an electron (the β…",
+    "kind": "detector"
+  },
+  "FM25-22-36": {
+    "number": 236,
+    "file": "assets/explanations/p2_236.svg",
+    "heading": "Use the idea of half-life",
+    "fact": "A long half-life alone does not guarantee lower exposure: exposure depends…",
+    "kind": "decay"
+  },
+  "FM25-22-37": {
+    "number": 237,
+    "file": "assets/explanations/p2_237.svg",
+    "heading": "Shielding reduces exposure",
+    "fact": "Subtract background first: source rate initially 700 − 60 = 640 counts/min.",
+    "kind": "shield"
+  },
+  "FM25-22-38": {
+    "number": 238,
+    "file": "assets/explanations/p2_238.svg",
+    "heading": "Detectors record radiation",
+    "fact": "¹₀n + ¹⁴₇N → ¹⁴₆C + x.",
+    "kind": "detector"
+  },
+  "FM25-22-39": {
+    "number": 239,
+    "file": "assets/explanations/p2_239.svg",
+    "heading": "Use electromagnetic waves in space",
+    "fact": "The object’s mass stays unchanged.",
+    "kind": "satellite"
+  },
+  "FM25-22-40": {
+    "number": 240,
+    "file": "assets/explanations/p2_240.svg",
+    "heading": "Space distances are very large",
+    "fact": "H₀ is the graph gradient: (20 000 000 m/s)/(1.0 × 10²⁵ m) = 2.0 × 10⁻¹⁸ s⁻¹.",
+    "kind": "space"
+  },
+  "MJ25-22-01": {
+    "number": 241,
+    "file": "assets/explanations/p2_241.svg",
+    "heading": "Measure time with a stopwatch",
+    "fact": "Lower the stone fully into water in a measuring cylinder.",
+    "kind": "stopwatch"
+  },
+  "MJ25-22-02": {
+    "number": 242,
+    "file": "assets/explanations/p2_242.svg",
+    "heading": "Find the gradient correctly",
+    "fact": "When air resistance is negligible, gravitational acceleration is…",
+    "kind": "slope"
+  },
+  "MJ25-22-03": {
+    "number": 243,
+    "file": "assets/explanations/p2_243.svg",
+    "heading": "Use the graph relationship",
+    "fact": "Acceleration is the gradient of a velocity–time graph.",
+    "kind": "speedgraph"
+  },
+  "MJ25-22-04": {
+    "number": 244,
+    "file": "assets/explanations/p2_244.svg",
+    "heading": "Use Newton’s laws",
+    "fact": "Compression changes the material’s volume and its density, but it does not…",
+    "kind": "force"
+  },
+  "MJ25-22-05": {
+    "number": 245,
+    "file": "assets/explanations/p2_245.svg",
+    "heading": "Read the scale carefully",
+    "fact": "Density = mass / volume.",
+    "kind": "measure"
+  },
+  "MJ25-22-06": {
+    "number": 246,
+    "file": "assets/explanations/p2_246.svg",
+    "heading": "Pressure depends on depth",
+    "fact": "Spring force = kx = 30 × 0.12 = 3.6 N upwards.",
+    "kind": "pressure"
+  },
+  "MJ25-22-07": {
+    "number": 247,
+    "file": "assets/explanations/p2_247.svg",
+    "heading": "Impulse is a momentum change",
+    "fact": "Momentum changes from +0.15 × 30 = +4.5 to −4.5 kg m/s.",
+    "kind": "impulse"
+  },
+  "MJ25-22-08": {
+    "number": 248,
+    "file": "assets/explanations/p2_248.svg",
+    "heading": "Kinetic energy depends on speed",
+    "fact": "At maximum height, initial kinetic energy is converted to gravitational…",
+    "kind": "energy_kinetic"
+  },
+  "MJ25-22-09": {
+    "number": 249,
+    "file": "assets/explanations/p2_249.svg",
+    "heading": "Energy from Earth’s interior",
+    "fact": "Wind energy is driven by uneven heating of the Earth by the Sun.",
+    "kind": "geothermal"
+  },
+  "MJ25-22-10": {
+    "number": 250,
+    "file": "assets/explanations/p2_250.svg",
+    "heading": "Reducing volume raises pressure",
+    "fact": "Both gases and liquids take the shape of their container; a solid normally…",
+    "kind": "compression"
+  }
+}

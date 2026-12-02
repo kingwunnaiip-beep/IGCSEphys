@@ -1,0 +1,205 @@
+{
+  "source": "Archive 2.zip + Archive 5.zip",
+  "papers": [
+    {
+      "set": "m2542",
+      "exam": "February/March 2025",
+      "paper": "0625/42/F/M/25",
+      "questions": 10,
+      "marks": 80,
+      "question_pdf": "assets/m2542/0625_m25_qp_42.pdf",
+      "mark_scheme_pdf": "assets/m2542/0625_m25_ms_42.pdf",
+      "source_pages": 19,
+      "mark_scheme_images": 16
+    },
+    {
+      "set": "m2642",
+      "exam": "February/March 2026",
+      "paper": "0625/42/F/M/26",
+      "questions": 11,
+      "marks": 80,
+      "question_pdf": "assets/m2642/0625_m26_qp_42.pdf",
+      "mark_scheme_pdf": "assets/m2642/0625_m26_ms_42.pdf",
+      "source_pages": 14,
+      "mark_scheme_images": 16
+    },
+    {
+      "set": "s2541",
+      "exam": "May/June 2025",
+      "paper": "0625/41/M/J/25",
+      "questions": 10,
+      "marks": 80,
+      "question_pdf": "assets/s2541/0625_s25_qp_41.pdf",
+      "mark_scheme_pdf": "assets/s2541/0625_s25_ms_41.pdf",
+      "source_pages": 15,
+      "mark_scheme_images": 15
+    },
+    {
+      "set": "s2542",
+      "exam": "May/June 2025",
+      "paper": "0625/42/M/J/25",
+      "questions": 10,
+      "marks": 80,
+      "question_pdf": "assets/s2542/0625_s25_qp_42.pdf",
+      "mark_scheme_pdf": "assets/s2542/0625_s25_ms_42.pdf",
+      "source_pages": 19,
+      "mark_scheme_images": 11
+    },
+    {
+      "set": "s2543",
+      "exam": "May/June 2025",
+      "paper": "0625/43/M/J/25",
+      "questions": 11,
+      "marks": 80,
+      "question_pdf": "assets/s2543/0625_s25_qp_43.pdf",
+      "mark_scheme_pdf": "assets/s2543/0625_s25_ms_43.pdf",
+      "source_pages": 14,
+      "mark_scheme_images": 13
+    },
+    {
+      "set": "s2642",
+      "exam": "May/June 2026",
+      "paper": "0625/42/M/J/26",
+      "questions": 11,
+      "marks": 80,
+      "question_pdf": "assets/s2642/0625_s26_qp_42.pdf",
+      "mark_scheme_pdf": "assets/s2642/0625_s26_ms_42.pdf",
+      "source_pages": 15,
+      "mark_scheme_images": 17
+    },
+    {
+      "set": "s2643",
+      "exam": "May/June 2026",
+      "paper": "0625/43/M/J/26",
+      "questions": 11,
+      "marks": 80,
+      "question_pdf": "assets/s2643/0625_s26_qp_43.pdf",
+      "mark_scheme_pdf": "assets/s2643/0625_s26_ms_43.pdf",
+      "source_pages": 19,
+      "mark_scheme_images": 11
+    },
+    {
+      "set": "w2541",
+      "exam": "October/November 2025",
+      "paper": "0625/41/O/N/25",
+      "questions": 10,
+      "marks": 80,
+      "question_pdf": "assets/w2541/0625_w25_qp_41.pdf",
+      "mark_scheme_pdf": "assets/w2541/0625_w25_ms_41.pdf",
+      "source_pages": 14,
+      "mark_scheme_images": 14
+    },
+    {
+      "set": "w2542",
+      "exam": "October/November 2025",
+      "paper": "0625/42/O/N/25",
+      "questions": 10,
+      "marks": 80,
+      "question_pdf": "assets/w2542/0625_w25_qp_42.pdf",
+      "mark_scheme_pdf": "assets/w2542/0625_w25_ms_42.pdf",
+      "source_pages": 18,
+      "mark_scheme_images": 10
+    },
+    {
+      "set": "w2543",
+      "exam": "October/November 2025",
+      "paper": "0625/43/O/N/25",
+      "questions": 10,
+      "marks": 80,
+      "question_pdf": "assets/w2543/0625_w25_qp_43.pdf",
+      "mark_scheme_pdf": "assets/w2543/0625_w25_ms_43.pdf",
+      "source_pages": 19,
+      "mark_scheme_images": 12
+    },
+    {
+      "set": "m2442",
+      "exam": "February/March 2024",
+      "paper": "0625/42/F/M/24",
+      "questions": 11,
+      "marks": 80,
+      "question_pdf": "assets/m2442/0625_m24_qp_42.pdf",
+      "mark_scheme_pdf": "assets/m2442/0625_m24_ms_42.pdf",
+      "source_pages": 20,
+      "mark_scheme_images": 38
+    },
+    {
+      "set": "s2441",
+      "exam": "May/June 2024",
+      "paper": "0625/41/M/J/24",
+      "questions": 9,
+      "marks": 80,
+      "question_pdf": "assets/s2441/0625_s24_qp_41.pdf",
+      "mark_scheme_pdf": "assets/s2441/0625_s24_ms_41.pdf",
+      "source_pages": 16,
+      "mark_scheme_images": 37
+    },
+    {
+      "set": "s2442",
+      "exam": "May/June 2024",
+      "paper": "0625/42/M/J/24",
+      "questions": 11,
+      "marks": 80,
+      "question_pdf": "assets/s2442/0625_s24_qp_42.pdf",
+      "mark_scheme_pdf": "assets/s2442/0625_s24_ms_42.pdf",
+      "source_pages": 20,
+      "mark_scheme_images": 38
+    },
+    {
+      "set": "s2443",
+      "exam": "May/June 2024",
+      "paper": "0625/43/M/J/24",
+      "questions": 11,
+      "marks": 80,
+      "question_pdf": "assets/s2443/0625_s24_qp_43.pdf",
+      "mark_scheme_pdf": "assets/s2443/0625_s24_ms_43.pdf",
+      "source_pages": 16,
+      "mark_scheme_images": 44
+    },
+    {
+      "set": "w2441",
+      "exam": "October/November 2024",
+      "paper": "0625/41/O/N/24",
+      "questions": 9,
+      "marks": 80,
+      "question_pdf": "assets/w2441/0625_w24_qp_41.pdf",
+      "mark_scheme_pdf": "assets/w2441/0625_w24_ms_41.pdf",
+      "source_pages": 20,
+      "mark_scheme_images": 43
+    },
+    {
+      "set": "w2442",
+      "exam": "October/November 2024",
+      "paper": "0625/42/O/N/24",
+      "questions": 11,
+      "marks": 80,
+      "question_pdf": "assets/w2442/0625_w24_qp_42.pdf",
+      "mark_scheme_pdf": "assets/w2442/0625_w24_ms_42.pdf",
+      "source_pages": 16,
+      "mark_scheme_images": 43
+    },
+    {
+      "set": "w2443",
+      "exam": "October/November 2024",
+      "paper": "0625/43/O/N/24",
+      "questions": 10,
+      "marks": 80,
+      "question_pdf": "assets/w2443/0625_w24_qp_43.pdf",
+      "mark_scheme_pdf": "assets/w2443/0625_w24_ms_43.pdf",
+      "source_pages": 20,
+      "mark_scheme_images": 43
+    }
+  ],
+  "new_question_count": 72,
+  "new_total_marks": 560,
+  "total_p4_papers": 18,
+  "total_p4_questions": 186,
+  "total_p4_marks": 1440,
+  "import_notes": [
+    "Question diagrams and complete wording appear in original question scans.",
+    "Each written answer must be self-marked; numerical responses are not automatically graded.",
+    "Mark scheme extracts are rendered from the uploaded published mark schemes.",
+    "Question part labels/marks were cross-checked against each original paper; sum exactly 80 per paper.",
+    "Chapter classification is automatic and may need teacher review."
+  ],
+  "new_subquestion_count": 288
+}

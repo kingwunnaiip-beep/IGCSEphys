@@ -1,0 +1,325 @@
+{
+  "input": "IGCSE_Physics_2022_plus_2023_P6.zip",
+  "paper2": {
+    "m2222": {
+      "question_count": 40,
+      "verified_key_count": 40,
+      "qp_pages": 16,
+      "ms_pages": 3
+    },
+    "s2221": {
+      "question_count": 40,
+      "verified_key_count": 40,
+      "qp_pages": 16,
+      "ms_pages": 3
+    },
+    "s2222": {
+      "question_count": 40,
+      "verified_key_count": 40,
+      "qp_pages": 20,
+      "ms_pages": 3
+    },
+    "s2223": {
+      "question_count": 40,
+      "verified_key_count": 40,
+      "qp_pages": 20,
+      "ms_pages": 3
+    },
+    "w2221": {
+      "question_count": 40,
+      "verified_key_count": 40,
+      "qp_pages": 16,
+      "ms_pages": 3
+    },
+    "w2222": {
+      "question_count": 40,
+      "verified_key_count": 40,
+      "qp_pages": 20,
+      "ms_pages": 3
+    },
+    "w2223": {
+      "question_count": 40,
+      "verified_key_count": 40,
+      "qp_pages": 20,
+      "ms_pages": 3
+    }
+  },
+  "paper4": {
+    "m2242": {
+      "main_questions": 10,
+      "subquestions": 41,
+      "extracted_marks": 80,
+      "expected_marks": 80,
+      "marks_by_main_question": {
+        "1": 8,
+        "2": 7,
+        "3": 7,
+        "4": 11,
+        "5": 9,
+        "6": 9,
+        "7": 9,
+        "8": 8,
+        "9": 4,
+        "10": 8
+      },
+      "qp_pages": 16,
+      "ms_pages": 17
+    },
+    "s2241": {
+      "main_questions": 10,
+      "subquestions": 38,
+      "extracted_marks": 80,
+      "expected_marks": 80,
+      "marks_by_main_question": {
+        "1": 9,
+        "2": 8,
+        "3": 6,
+        "4": 7,
+        "5": 11,
+        "6": 9,
+        "7": 9,
+        "8": 8,
+        "9": 5,
+        "10": 8
+      },
+      "qp_pages": 16,
+      "ms_pages": 12
+    },
+    "s2242": {
+      "main_questions": 10,
+      "subquestions": 34,
+      "extracted_marks": 80,
+      "expected_marks": 80,
+      "marks_by_main_question": {
+        "1": 8,
+        "2": 9,
+        "3": 6,
+        "4": 9,
+        "5": 7,
+        "6": 5,
+        "7": 5,
+        "8": 9,
+        "9": 8,
+        "10": 14
+      },
+      "qp_pages": 16,
+      "ms_pages": 12
+    },
+    "s2243": {
+      "main_questions": 10,
+      "subquestions": 40,
+      "extracted_marks": 80,
+      "expected_marks": 80,
+      "marks_by_main_question": {
+        "1": 10,
+        "2": 9,
+        "3": 7,
+        "4": 9,
+        "5": 9,
+        "6": 9,
+        "7": 6,
+        "8": 7,
+        "9": 7,
+        "10": 7
+      },
+      "qp_pages": 16,
+      "ms_pages": 11
+    },
+    "w2241": {
+      "main_questions": 9,
+      "subquestions": 39,
+      "extracted_marks": 80,
+      "expected_marks": 80,
+      "marks_by_main_question": {
+        "1": 8,
+        "2": 10,
+        "3": 8,
+        "4": 11,
+        "5": 8,
+        "6": 10,
+        "7": 9,
+        "8": 8,
+        "9": 8
+      },
+      "qp_pages": 20,
+      "ms_pages": 16
+    },
+    "w2242": {
+      "main_questions": 10,
+      "subquestions": 34,
+      "extracted_marks": 80,
+      "expected_marks": 80,
+      "marks_by_main_question": {
+        "1": 9,
+        "2": 6,
+        "3": 8,
+        "4": 8,
+        "5": 9,
+        "6": 9,
+        "7": 6,
+        "8": 8,
+        "9": 9,
+        "10": 8
+      },
+      "qp_pages": 16,
+      "ms_pages": 15
+    },
+    "w2243": {
+      "main_questions": 11,
+      "subquestions": 38,
+      "extracted_marks": 80,
+      "expected_marks": 80,
+      "marks_by_main_question": {
+        "1": 8,
+        "2": 9,
+        "3": 6,
+        "4": 6,
+        "5": 9,
+        "6": 8,
+        "7": 7,
+        "8": 5,
+        "9": 7,
+        "10": 10,
+        "11": 5
+      },
+      "qp_pages": 16,
+      "ms_pages": 16
+    }
+  },
+  "paper6": {
+    "p6m2262": {
+      "main_questions": 4,
+      "subquestions": 24,
+      "extracted_marks": 40,
+      "expected_marks": 40,
+      "marks_by_main_question": {
+        "1": 11,
+        "2": 11,
+        "3": 11,
+        "4": 7
+      },
+      "qp_pages": 16,
+      "ms_pages": 8
+    },
+    "p6s2261": {
+      "main_questions": 4,
+      "subquestions": 23,
+      "extracted_marks": 40,
+      "expected_marks": 40,
+      "marks_by_main_question": {
+        "1": 11,
+        "2": 11,
+        "3": 11,
+        "4": 7
+      },
+      "qp_pages": 12,
+      "ms_pages": 9
+    },
+    "p6s2262": {
+      "main_questions": 4,
+      "subquestions": 22,
+      "extracted_marks": 40,
+      "expected_marks": 40,
+      "marks_by_main_question": {
+        "1": 11,
+        "2": 11,
+        "3": 11,
+        "4": 7
+      },
+      "qp_pages": 12,
+      "ms_pages": 9
+    },
+    "p6s2263": {
+      "main_questions": 4,
+      "subquestions": 21,
+      "extracted_marks": 40,
+      "expected_marks": 40,
+      "marks_by_main_question": {
+        "1": 11,
+        "2": 11,
+        "3": 11,
+        "4": 7
+      },
+      "qp_pages": 16,
+      "ms_pages": 8
+    },
+    "p6w2261": {
+      "main_questions": 4,
+      "subquestions": 21,
+      "extracted_marks": 40,
+      "expected_marks": 40,
+      "marks_by_main_question": {
+        "1": 11,
+        "2": 11,
+        "3": 11,
+        "4": 7
+      },
+      "qp_pages": 12,
+      "ms_pages": 8
+    },
+    "p6w2262": {
+      "main_questions": 4,
+      "subquestions": 23,
+      "extracted_marks": 40,
+      "expected_marks": 40,
+      "marks_by_main_question": {
+        "1": 11,
+        "2": 11,
+        "3": 11,
+        "4": 7
+      },
+      "qp_pages": 12,
+      "ms_pages": 9
+    },
+    "p6w2263": {
+      "main_questions": 4,
+      "subquestions": 26,
+      "extracted_marks": 40,
+      "expected_marks": 40,
+      "marks_by_main_question": {
+        "1": 11,
+        "2": 11,
+        "3": 11,
+        "4": 7
+      },
+      "qp_pages": 16,
+      "ms_pages": 8
+    },
+    "p6m2362": {
+      "main_questions": 4,
+      "subquestions": 24,
+      "extracted_marks": 40,
+      "expected_marks": 40,
+      "marks_by_main_question": {
+        "1": 11,
+        "2": 11,
+        "3": 11,
+        "4": 7
+      },
+      "qp_pages": 16,
+      "ms_pages": 8
+    }
+  },
+  "warnings": [
+    "w2242 9(b)(ii) unparsed marks; allocated 1 provisionally",
+    "w2242 Q9(b)(ii): 1 mark provisionally allocated; official mark scheme contains NOT but no standalone mark-column code in the extracted row."
+  ],
+  "new_totals": {
+    "p2_papers": 32,
+    "p2_mcqs": 1280,
+    "p4_papers": 32,
+    "p4_main_questions": 326,
+    "p4_parts": 1293,
+    "p6_papers": 32,
+    "p6_main_questions": 128,
+    "p6_parts": 750,
+    "total_papers": 96
+  },
+  "per_part_page_improvements": {
+    "updated": {
+      "p4": 264,
+      "p6": 184
+    },
+    "labels_needing_manual_qa": []
+  }
+}

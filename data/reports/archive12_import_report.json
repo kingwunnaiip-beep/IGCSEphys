@@ -1,0 +1,194 @@
+{
+  "input_archive": "Archive 12.zip",
+  "p4_papers": {
+    "w2341": {
+      "ms_file": "0625_w23_ms_41.pdf",
+      "matched_parts": 40,
+      "total_parts": 40,
+      "unmatched_parts": [],
+      "ms_pdf_pages": 17
+    },
+    "w2342": {
+      "ms_file": "0625_w23_ms_42.pdf",
+      "matched_parts": 43,
+      "total_parts": 43,
+      "unmatched_parts": [],
+      "ms_pdf_pages": 15
+    },
+    "w2343": {
+      "ms_file": "0625_w23_ms_43.pdf",
+      "matched_parts": 40,
+      "total_parts": 40,
+      "unmatched_parts": [],
+      "ms_pdf_pages": 16
+    }
+  },
+  "p6_papers": {
+    "p6m2662": {
+      "qp_file": "0625_m26_qp_62.pdf",
+      "ms_file": "0625_m26_ms_62.pdf",
+      "main_questions": 4,
+      "subparts": 21,
+      "marks": 40,
+      "unmatched_qp_part_labels": [],
+      "mark_scheme_labels": [
+        "1(a)(i)",
+        "1(a)(ii)",
+        "1(a)(iii)",
+        "1(b)(i)",
+        "1(b)(ii)",
+        "1(b)(iii)",
+        "1(c)",
+        "2(a)(i)",
+        "2(a)(ii)",
+        "2(b)",
+        "2(c)(i)",
+        "2(c)(ii)",
+        "3(a)(i)",
+        "3(a)(ii)",
+        "3(a)(iii)",
+        "3(a)(iv)",
+        "3(a)(v)",
+        "3(b)(i)",
+        "3(b)(ii)",
+        "3(c)",
+        "4",
+        "4"
+      ],
+      "per_question_marks": {
+        "1": 10,
+        "2": 11,
+        "3": 12,
+        "4": 7
+      }
+    },
+    "p6s2661": {
+      "qp_file": "0625_s26_qp_61.pdf",
+      "ms_file": "0625_s26_ms_61.pdf",
+      "main_questions": 4,
+      "subparts": 21,
+      "marks": 40,
+      "unmatched_qp_part_labels": [],
+      "mark_scheme_labels": [
+        "1(a)",
+        "1(b)",
+        "1(c)",
+        "1(d)",
+        "2(a)(i)",
+        "2(a)(ii)",
+        "2(a)(iii)",
+        "2(a)(iv)",
+        "2(b)(i)",
+        "2(b)(ii)",
+        "2(c)(i)",
+        "2(c)(ii)",
+        "2(d)",
+        "3(a)",
+        "3(b)(i)",
+        "3(b)(ii)",
+        "3(c)",
+        "3(d)",
+        "3(e)",
+        "3(f)",
+        "4"
+      ],
+      "per_question_marks": {
+        "1": 11,
+        "2": 11,
+        "3": 11,
+        "4": 7
+      }
+    },
+    "p6s2662": {
+      "qp_file": "0625_s26_qp_62.pdf",
+      "ms_file": "0625_s26_ms_62.pdf",
+      "main_questions": 4,
+      "subparts": 24,
+      "marks": 40,
+      "unmatched_qp_part_labels": [],
+      "mark_scheme_labels": [
+        "1(a)(i)",
+        "1(a)(ii)",
+        "1(b)(i)",
+        "1(b)(ii)",
+        "1(c)",
+        "1(d)",
+        "1(e)",
+        "1(f)",
+        "1(g)",
+        "2(a)(i)",
+        "2(a)(ii)",
+        "2(b)(i)",
+        "2(b)(ii)",
+        "2(c)",
+        "2(d)(i)",
+        "2(d)(ii)",
+        "3(a)(i)",
+        "3(a)(ii)",
+        "3(b)",
+        "3(c)",
+        "3(d)",
+        "3(e)",
+        "3(f)",
+        "4",
+        "4"
+      ],
+      "per_question_marks": {
+        "1": 11,
+        "2": 11,
+        "3": 11,
+        "4": 7
+      }
+    },
+    "p6s2663": {
+      "qp_file": "0625_s26_qp_63.pdf",
+      "ms_file": "0625_s26_ms_63.pdf",
+      "main_questions": 4,
+      "subparts": 23,
+      "marks": 40,
+      "unmatched_qp_part_labels": [],
+      "mark_scheme_labels": [
+        "1(a)(i)",
+        "1(a)(ii)",
+        "1(a)(iii)",
+        "1(a)(iv)",
+        "1(a)(v)",
+        "1(b)(i)",
+        "1(b)(ii)",
+        "1(b)(iii)",
+        "1(c)",
+        "2(a)(i)",
+        "2(a)(ii)",
+        "2(b)(i)",
+        "2(b)(ii)",
+        "2(b)(iii)",
+        "2(c)",
+        "3(a)",
+        "3(b)",
+        "3(c)(i)",
+        "3(c)(ii)",
+        "3(c)(iii)",
+        "3(c)(iv)",
+        "3(d)",
+        "4",
+        "4"
+      ],
+      "per_question_marks": {
+        "1": 11,
+        "2": 11,
+        "3": 11,
+        "4": 7
+      }
+    }
+  },
+  "warnings": [],
+  "totals": {
+    "p2_mcqs": 1000,
+    "p4_exams": 25,
+    "p4_main_questions": 256,
+    "p4_subparts": 1029,
+    "p6_exams": 24,
+    "p6_main_questions": 96,
+    "p6_subparts": 566
+  }
+}

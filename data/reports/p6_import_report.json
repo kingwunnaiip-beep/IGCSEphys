@@ -1,0 +1,612 @@
+{
+  "paper_count": 20,
+  "main_question_count": 80,
+  "subquestion_count": 477,
+  "papers": [
+    {
+      "set": "p6m2462",
+      "source": "0625/62/F/M/24",
+      "ms_label_count": 25,
+      "qp_anchor_count": 35,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 7,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 9,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6m2562",
+      "source": "0625/62/F/M/25",
+      "ms_label_count": 25,
+      "qp_anchor_count": 35,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 6,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 9,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 9,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6s2361",
+      "source": "0625/61/M/J/23",
+      "ms_label_count": 24,
+      "qp_anchor_count": 33,
+      "no_exact_qp": [
+        "1(a)(i)"
+      ],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 5,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 9,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 9,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6s2362",
+      "source": "0625/62/M/J/23",
+      "ms_label_count": 23,
+      "qp_anchor_count": 32,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 5,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 9,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6s2363",
+      "source": "0625/63/M/J/23",
+      "ms_label_count": 25,
+      "qp_anchor_count": 36,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 7,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 9,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6s2461",
+      "source": "0625/61/M/J/24",
+      "ms_label_count": 20,
+      "qp_anchor_count": 27,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 5,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 6,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6s2462",
+      "source": "0625/62/M/J/24",
+      "ms_label_count": 28,
+      "qp_anchor_count": 38,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 10,
+          "marks": 13
+        },
+        {
+          "number": 2,
+          "parts": 7,
+          "marks": 10
+        },
+        {
+          "number": 3,
+          "parts": 10,
+          "marks": 10
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6s2463",
+      "source": "0625/63/M/J/24",
+      "ms_label_count": 24,
+      "qp_anchor_count": 34,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 9,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 7,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 7,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6s2561",
+      "source": "0625/61/M/J/25",
+      "ms_label_count": 21,
+      "qp_anchor_count": 27,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 6,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 7,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 7,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6s2562",
+      "source": "0625/62/M/J/25",
+      "ms_label_count": 26,
+      "qp_anchor_count": 36,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 9,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6s2563",
+      "source": "0625/63/M/J/25",
+      "ms_label_count": 26,
+      "qp_anchor_count": 36,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 7,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 10,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6w2361",
+      "source": "0625/61/O/N/23",
+      "ms_label_count": 22,
+      "qp_anchor_count": 29,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 6,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 7,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6w2362",
+      "source": "0625/62/O/N/23",
+      "ms_label_count": 24,
+      "qp_anchor_count": 33,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 6,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 9,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6w2363",
+      "source": "0625/63/O/N/23",
+      "ms_label_count": 22,
+      "qp_anchor_count": 30,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 7,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 6,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6w2461",
+      "source": "0625/61/O/N/24",
+      "ms_label_count": 21,
+      "qp_anchor_count": 24,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 6,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 6,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6w2462",
+      "source": "0625/62/O/N/24",
+      "ms_label_count": 24,
+      "qp_anchor_count": 33,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 7,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6w2463",
+      "source": "0625/63/O/N/24",
+      "ms_label_count": 27,
+      "qp_anchor_count": 37,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 10,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6w2561",
+      "source": "0625/61/O/N/25",
+      "ms_label_count": 20,
+      "qp_anchor_count": 26,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 7,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 6,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 6,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6w2562",
+      "source": "0625/62/O/N/25",
+      "ms_label_count": 25,
+      "qp_anchor_count": 34,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 6,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 10,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    },
+    {
+      "set": "p6w2563",
+      "source": "0625/63/O/N/25",
+      "ms_label_count": 25,
+      "qp_anchor_count": 34,
+      "no_exact_qp": [],
+      "marks_sum": 40,
+      "questions": [
+        {
+          "number": 1,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 2,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 3,
+          "parts": 8,
+          "marks": 11
+        },
+        {
+          "number": 4,
+          "parts": 1,
+          "marks": 7
+        }
+      ]
+    }
+  ],
+  "chapter_note": "Paper 6 chapter assignments are automatic subject-topic approximations and need teacher review, particularly mixed-method experimental questions.",
+  "verified_mark_totals": true,
+  "asset_references_missing": []
+}

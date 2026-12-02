@@ -1,0 +1,356 @@
+{
+  "source": "IGCSE_Physics_2021_All_Papers.zip",
+  "papers": [
+    {
+      "set": "m2122",
+      "paper": "0625/22/F/M/21",
+      "type": 2,
+      "qpPages": 16,
+      "msPages": 3,
+      "questions": 40,
+      "mcqKeysVerified": 40
+    },
+    {
+      "set": "m2142",
+      "paper": "0625/42/F/M/21",
+      "type": 4,
+      "qpPages": 16,
+      "msPages": 10,
+      "mainQuestions": 10,
+      "parts": 34,
+      "extractedMarkTotal": 79,
+      "officialPaperMax": 80,
+      "needsMarkReview": true
+    },
+    {
+      "set": "p6m2162",
+      "paper": "0625/62/F/M/21",
+      "type": 6,
+      "qpPages": 16,
+      "msPages": 8,
+      "mainQuestions": 4,
+      "parts": 22,
+      "extractedMarkTotal": 43,
+      "officialPaperMax": 40,
+      "needsMarkReview": true
+    },
+    {
+      "set": "s2121",
+      "paper": "0625/21/M/J/21",
+      "type": 2,
+      "qpPages": 16,
+      "msPages": 3,
+      "questions": 40,
+      "mcqKeysVerified": 40
+    },
+    {
+      "set": "s2122",
+      "paper": "0625/22/M/J/21",
+      "type": 2,
+      "qpPages": 16,
+      "msPages": 3,
+      "questions": 40,
+      "mcqKeysVerified": 40
+    },
+    {
+      "set": "s2123",
+      "paper": "0625/23/M/J/21",
+      "type": 2,
+      "qpPages": 20,
+      "msPages": 3,
+      "questions": 40,
+      "mcqKeysVerified": 40
+    },
+    {
+      "set": "s2141",
+      "paper": "0625/41/M/J/21",
+      "type": 4,
+      "qpPages": 16,
+      "msPages": 11,
+      "mainQuestions": 9,
+      "parts": 38,
+      "extractedMarkTotal": 82,
+      "officialPaperMax": 80,
+      "needsMarkReview": true
+    },
+    {
+      "set": "s2142",
+      "paper": "0625/42/M/J/21",
+      "type": 4,
+      "qpPages": 16,
+      "msPages": 11,
+      "mainQuestions": 11,
+      "parts": 36,
+      "extractedMarkTotal": 80,
+      "officialPaperMax": 80,
+      "needsMarkReview": false
+    },
+    {
+      "set": "s2143",
+      "paper": "0625/43/M/J/21",
+      "type": 4,
+      "qpPages": 16,
+      "msPages": 10,
+      "mainQuestions": 10,
+      "parts": 39,
+      "extractedMarkTotal": 81,
+      "officialPaperMax": 80,
+      "needsMarkReview": true
+    },
+    {
+      "set": "p6s2161",
+      "paper": "0625/61/M/J/21",
+      "type": 6,
+      "qpPages": 12,
+      "msPages": 8,
+      "mainQuestions": 4,
+      "parts": 24,
+      "extractedMarkTotal": 40,
+      "officialPaperMax": 40,
+      "needsMarkReview": false
+    },
+    {
+      "set": "p6s2162",
+      "paper": "0625/62/M/J/21",
+      "type": 6,
+      "qpPages": 12,
+      "msPages": 8,
+      "mainQuestions": 4,
+      "parts": 23,
+      "extractedMarkTotal": 40,
+      "officialPaperMax": 40,
+      "needsMarkReview": false
+    },
+    {
+      "set": "p6s2163",
+      "paper": "0625/63/M/J/21",
+      "type": 6,
+      "qpPages": 16,
+      "msPages": 8,
+      "mainQuestions": 4,
+      "parts": 25,
+      "extractedMarkTotal": 43,
+      "officialPaperMax": 40,
+      "needsMarkReview": true
+    },
+    {
+      "set": "w2121",
+      "paper": "0625/21/O/N/21",
+      "type": 2,
+      "qpPages": 16,
+      "msPages": 3,
+      "questions": 40,
+      "mcqKeysVerified": 40
+    },
+    {
+      "set": "w2122",
+      "paper": "0625/22/O/N/21",
+      "type": 2,
+      "qpPages": 20,
+      "msPages": 3,
+      "questions": 40,
+      "mcqKeysVerified": 40
+    },
+    {
+      "set": "w2123",
+      "paper": "0625/23/O/N/21",
+      "type": 2,
+      "qpPages": 20,
+      "msPages": 3,
+      "questions": 40,
+      "mcqKeysVerified": 40
+    },
+    {
+      "set": "w2141",
+      "paper": "0625/41/O/N/21",
+      "type": 4,
+      "qpPages": 20,
+      "msPages": 18,
+      "mainQuestions": 9,
+      "parts": 41,
+      "extractedMarkTotal": 82,
+      "officialPaperMax": 80,
+      "needsMarkReview": true
+    },
+    {
+      "set": "w2142",
+      "paper": "0625/42/O/N/21",
+      "type": 4,
+      "qpPages": 16,
+      "msPages": 16,
+      "mainQuestions": 11,
+      "parts": 41,
+      "extractedMarkTotal": 81,
+      "officialPaperMax": 80,
+      "needsMarkReview": true
+    },
+    {
+      "set": "w2143",
+      "paper": "0625/43/O/N/21",
+      "type": 4,
+      "qpPages": 20,
+      "msPages": 16,
+      "mainQuestions": 11,
+      "parts": 39,
+      "extractedMarkTotal": 83,
+      "officialPaperMax": 80,
+      "needsMarkReview": true
+    },
+    {
+      "set": "p6w2161",
+      "paper": "0625/61/O/N/21",
+      "type": 6,
+      "qpPages": 12,
+      "msPages": 11,
+      "mainQuestions": 4,
+      "parts": 20,
+      "extractedMarkTotal": 41,
+      "officialPaperMax": 40,
+      "needsMarkReview": true
+    },
+    {
+      "set": "p6w2162",
+      "paper": "0625/62/O/N/21",
+      "type": 6,
+      "qpPages": 12,
+      "msPages": 12,
+      "mainQuestions": 4,
+      "parts": 21,
+      "extractedMarkTotal": 40,
+      "officialPaperMax": 40,
+      "needsMarkReview": false
+    },
+    {
+      "set": "p6w2163",
+      "paper": "0625/63/O/N/21",
+      "type": 6,
+      "qpPages": 16,
+      "msPages": 11,
+      "mainQuestions": 4,
+      "parts": 23,
+      "extractedMarkTotal": 41,
+      "officialPaperMax": 40,
+      "needsMarkReview": true
+    }
+  ],
+  "warnings": [
+    "m2142: extracted individual marks sum 79/80; teacher audit required",
+    "p6m2162: extracted individual marks sum 43/40; teacher audit required",
+    "s2141: extracted individual marks sum 82/80; teacher audit required",
+    "s2143: extracted individual marks sum 81/80; teacher audit required",
+    "p6s2163: extracted individual marks sum 43/40; teacher audit required",
+    "w2141: extracted individual marks sum 82/80; teacher audit required",
+    "w2142: extracted individual marks sum 81/80; teacher audit required",
+    "w2143: extracted individual marks sum 83/80; teacher audit required",
+    "p6w2161: extracted individual marks sum 41/40; teacher audit required",
+    "p6w2163: extracted individual marks sum 41/40; teacher audit required"
+  ],
+  "finalCounts": {
+    "paper2": 1560,
+    "paper4Main": 397,
+    "paper6Main": 156,
+    "totalPapers": 117,
+    "paper4Subquestions": 1561,
+    "paper6Subquestions": 908
+  },
+  "markAudit2021": [
+    {
+      "set": "m2142",
+      "mainQuestions": 10,
+      "questionPaperMarks": 80,
+      "importedMarks": 80,
+      "unresolved": []
+    },
+    {
+      "set": "s2141",
+      "mainQuestions": 9,
+      "questionPaperMarks": 80,
+      "importedMarks": 80,
+      "unresolved": []
+    },
+    {
+      "set": "s2142",
+      "mainQuestions": 11,
+      "questionPaperMarks": 80,
+      "importedMarks": 80,
+      "unresolved": []
+    },
+    {
+      "set": "s2143",
+      "mainQuestions": 10,
+      "questionPaperMarks": 80,
+      "importedMarks": 80,
+      "unresolved": []
+    },
+    {
+      "set": "w2141",
+      "mainQuestions": 9,
+      "questionPaperMarks": 80,
+      "importedMarks": 80,
+      "unresolved": []
+    },
+    {
+      "set": "w2142",
+      "mainQuestions": 11,
+      "questionPaperMarks": 80,
+      "importedMarks": 80,
+      "unresolved": []
+    },
+    {
+      "set": "w2143",
+      "mainQuestions": 11,
+      "questionPaperMarks": 80,
+      "importedMarks": 80,
+      "unresolved": []
+    },
+    {
+      "set": "p6m2162",
+      "mainQuestions": 4,
+      "questionPaperMarks": 40,
+      "importedMarks": 40,
+      "unresolved": []
+    },
+    {
+      "set": "p6s2161",
+      "mainQuestions": 4,
+      "questionPaperMarks": 40,
+      "importedMarks": 40,
+      "unresolved": []
+    },
+    {
+      "set": "p6s2162",
+      "mainQuestions": 4,
+      "questionPaperMarks": 40,
+      "importedMarks": 40,
+      "unresolved": []
+    },
+    {
+      "set": "p6s2163",
+      "mainQuestions": 4,
+      "questionPaperMarks": 40,
+      "importedMarks": 40,
+      "unresolved": []
+    },
+    {
+      "set": "p6w2161",
+      "mainQuestions": 4,
+      "questionPaperMarks": 40,
+      "importedMarks": 40,
+      "unresolved": []
+    },
+    {
+      "set": "p6w2162",
+      "mainQuestions": 4,
+      "questionPaperMarks": 40,
+      "importedMarks": 40,
+      "unresolved": []
+    },
+    {
+      "set": "p6w2163",
+      "mainQuestions": 4,
+      "questionPaperMarks": 40,
+      "importedMarks": 40,
+      "unresolved": []
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "source": "IGCSE_Physics_2020_All_Papers.zip",
+  "papers": [
+    {
+      "set": "m2022",
+      "type": 2,
+      "mcqs": 40,
+      "verifiedAnswerKeys": 40
+    },
+    {
+      "set": "m2042",
+      "type": 4,
+      "mainQuestions": 11,
+      "parts": 39,
+      "qpPrintedMarks": 80,
+      "msRowMarks": 80,
+      "reviewQuestions": [
+        7,
+        8
+      ]
+    },
+    {
+      "set": "p6m2062",
+      "type": 6,
+      "mainQuestions": 4,
+      "parts": 25,
+      "qpPrintedMarks": 40,
+      "msRowMarks": 40,
+      "reviewQuestions": [
+        2
+      ]
+    },
+    {
+      "set": "s2021",
+      "type": 2,
+      "mcqs": 40,
+      "verifiedAnswerKeys": 40
+    },
+    {
+      "set": "s2022",
+      "type": 2,
+      "mcqs": 40,
+      "verifiedAnswerKeys": 40
+    },
+    {
+      "set": "s2023",
+      "type": 2,
+      "mcqs": 40,
+      "verifiedAnswerKeys": 40
+    },
+    {
+      "set": "s2041",
+      "type": 4,
+      "mainQuestions": 10,
+      "parts": 39,
+      "qpPrintedMarks": 80,
+      "msRowMarks": 77,
+      "reviewQuestions": [
+        9,
+        10
+      ]
+    },
+    {
+      "set": "s2042",
+      "type": 4,
+      "mainQuestions": 10,
+      "parts": 37,
+      "qpPrintedMarks": 80,
+      "msRowMarks": 80,
+      "reviewQuestions": []
+    },
+    {
+      "set": "s2043",
+      "type": 4,
+      "mainQuestions": 10,
+      "parts": 38,
+      "qpPrintedMarks": 80,
+      "msRowMarks": 75,
+      "reviewQuestions": [
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "set": "p6s2061",
+      "type": 6,
+      "mainQuestions": 4,
+      "parts": 22,
+      "qpPrintedMarks": 40,
+      "msRowMarks": 40,
+      "reviewQuestions": [
+        4
+      ]
+    },
+    {
+      "set": "p6s2062",
+      "type": 6,
+      "mainQuestions": 4,
+      "parts": 22,
+      "qpPrintedMarks": 40,
+      "msRowMarks": 40,
+      "reviewQuestions": [
+        4
+      ]
+    },
+    {
+      "set": "p6s2063",
+      "type": 6,
+      "mainQuestions": 4,
+      "parts": 27,
+      "qpPrintedMarks": 40,
+      "msRowMarks": 40,
+      "reviewQuestions": []
+    },
+    {
+      "set": "w2021",
+      "type": 2,
+      "mcqs": 40,
+      "verifiedAnswerKeys": 40
+    },
+    {
+      "set": "w2022",
+      "type": 2,
+      "mcqs": 40,
+      "verifiedAnswerKeys": 40
+    },
+    {
+      "set": "w2023",
+      "type": 2,
+      "mcqs": 40,
+      "verifiedAnswerKeys": 40
+    },
+    {
+      "set": "w2041",
+      "type": 4,
+      "mainQuestions": 10,
+      "parts": 34,
+      "qpPrintedMarks": 80,
+      "msRowMarks": 77,
+      "reviewQuestions": [
+        2
+      ]
+    },
+    {
+      "set": "w2042",
+      "type": 4,
+      "mainQuestions": 11,
+      "parts": 41,
+      "qpPrintedMarks": 80,
+      "msRowMarks": 86,
+      "reviewQuestions": [
+        1,
+        2,
+        3,
+        10
+      ]
+    },
+    {
+      "set": "w2043",
+      "type": 4,
+      "mainQuestions": 11,
+      "parts": 35,
+      "qpPrintedMarks": 80,
+      "msRowMarks": 74,
+      "reviewQuestions": [
+        1,
+        7
+      ]
+    },
+    {
+      "set": "p6w2061",
+      "type": 6,
+      "mainQuestions": 4,
+      "parts": 25,
+      "qpPrintedMarks": 40,
+      "msRowMarks": 40,
+      "reviewQuestions": [
+        3,
+        4
+      ]
+    },
+    {
+      "set": "p6w2062",
+      "type": 6,
+      "mainQuestions": 4,
+      "parts": 25,
+      "qpPrintedMarks": 40,
+      "msRowMarks": 40,
+      "reviewQuestions": [
+        4
+      ]
+    },
+    {
+      "set": "p6w2063",
+      "type": 6,
+      "mainQuestions": 4,
+      "parts": 24,
+      "qpPrintedMarks": 40,
+      "msRowMarks": 40,
+      "reviewQuestions": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "warnings": [
+    "m2042 Q7: mark-scheme row count 9, QP printed total 8; review individual marks",
+    "m2042 Q8: mark-scheme row count 5, QP printed total 6; review individual marks",
+    "p6m2062 Q2: mark-scheme row count 11, QP printed total 11; review individual marks",
+    "s2041 Q9: mark-scheme row count 8, QP printed total 8; review individual marks",
+    "s2041 Q10: mark-scheme row count 4, QP printed total 7; review individual marks",
+    "s2043 Q4: mark-scheme row count 6, QP printed total 6; review individual marks",
+    "s2043 Q5: mark-scheme row count 14, QP printed total 12; review individual marks",
+    "s2043 Q6: mark-scheme row count 4, QP printed total 7; review individual marks",
+    "s2043 Q8: mark-scheme row count 5, QP printed total 9; review individual marks",
+    "p6s2061 Q4: mark-scheme row count 7, QP printed total None; review individual marks",
+    "p6s2062 Q4: mark-scheme row count 7, QP printed total None; review individual marks",
+    "w2041 Q2: mark-scheme row count 8, QP printed total 11; review individual marks",
+    "w2042 Q1: mark-scheme row count 7, QP printed total 8; review individual marks",
+    "w2042 Q2: mark-scheme row count 14, QP printed total 9; review individual marks",
+    "w2042 Q3: whole-question fallback because subparts could not be parsed",
+    "w2042 Q3: mark-scheme row count 0, QP printed total None; review individual marks",
+    "w2042 Q10: mark-scheme row count 16, QP printed total 9; review individual marks",
+    "w2043 Q1: mark-scheme row count 5, QP printed total 8; review individual marks",
+    "w2043 Q7: mark-scheme row count 5, QP printed total 8; review individual marks",
+    "p6w2061 Q3: mark-scheme row count 11, QP printed total 11; review individual marks",
+    "p6w2061 Q4: mark-scheme row count 7, QP printed total None; review individual marks",
+    "p6w2062 Q4: mark-scheme row count 7, QP printed total None; review individual marks",
+    "p6w2063 Q1: mark-scheme row count 11, QP printed total 11; review individual marks",
+    "p6w2063 Q2: mark-scheme row count 11, QP printed total 11; review individual marks",
+    "p6w2063 Q4: mark-scheme row count 7, QP printed total None; review individual marks",
+    "w2042 Q3 original question paper explicitly specifies [5]; MS crop remains provisional."
+  ],
+  "finalCounts": {
+    "paper2": 1840,
+    "paper4Main": 470,
+    "paper4Parts": 1825,
+    "paper6Main": 184,
+    "paper6Parts": 1078,
+    "papers": 138
+  }
+}

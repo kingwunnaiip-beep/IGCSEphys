@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eef2e6">
+  <meta name="description" content="Cambridge IGCSE Physics 0625 practice with Paper 2, Paper 4 and Paper 6, styled for a clean library experience.">
+  <title>IGCSE Physics 0625 Practice</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<img class="background-watermark" src="assets/teacher-watermark.webp" alt="" aria-hidden="true" draggable="false">
+<div class="app-shell">
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="IGCSE Physics practice home">
+      <img class="brand-logo" src="assets/teacher-logo.png" alt="Dr King Wunna" />
+      <span class="brand-copy">
+        <strong>IGCSE Physics 0625</strong>
+        <small>Paper Practice.</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <div class="paper-switch-wrap">
+        <span class="switch-label">Choose paper</span>
+        <select id="paper-select" class="paper-select" aria-label="Choose paper">
+          <option value="p2">Paper 2 · Multiple Choice</option>
+          <option value="p4">Paper 4 · Extended Theory</option>
+          <option value="p6">Paper 6 · Alternative to Practical</option>
+        </select>
+      </div>
+      <button class="header-btn" id="formula-open" type="button" title="View equation reference"><span aria-hidden="true">ƒx</span><span>Equation sheet</span></button>
+    </div>
+  </header>
+
+  <div class="workspace" id="workspace">
+    <aside id="sidebar" class="sidebar" aria-label="Question filters and navigator">
+      <div class="sidebar-header">
+        <div>
+          <small>PHYSICS PRACTICE</small>
+          <h2>Practice Library</h2>
+        </div>
+        <button type="button" class="icon-button sidebar-collapse" id="sidebar-toggle" aria-label="Close practice library">✕</button>
+      </div>
+
+      <div class="sidebar-group" id="p2-bank-wrap">
+        <label class="field-label" for="bank-select">Past paper</label>
+        <select id="bank-select">
+          <option value="all">Loading past papers…</option>
+        </select>
+      </div>
+
+      <div class="sidebar-group" id="theory-paper-label" hidden>
+        <label class="field-label" for="p4-bank-select">Paper 4 past paper</label>
+        <select id="p4-bank-select">
+          <option value="all">Loading past papers…</option>
+        </select>
+      </div>
+
+      <div class="sidebar-group" id="p6-paper-label" hidden>
+        <label class="field-label" for="p6-bank-select">Paper 6 past paper</label>
+        <select id="p6-bank-select">
+          <option value="all">Loading past papers…</option>
+        </select>
+      </div>
+
+      <div class="sidebar-group" id="bank-select-wrap">
+        <label class="field-label" for="topic-select">Chapter filter</label>
+        <select id="topic-select"><option value="all">All 25 chapters</option></select>
+      </div>
+
+      <div class="sidebar-group">
+        <label class="field-label" for="search-input">Search</label>
+        <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search topic or keyword…" autocomplete="off"></div>
+      </div>
+
+      <div class="filter-heading"><span id="filter-count">1560 questions</span><button id="clear-filters" type="button" class="link-button">Reset</button></div>
+      <div class="nav-toolbar"><button type="button" id="nav-all" class="filter-pill selected">All</button><button type="button" id="nav-unanswered" class="filter-pill">Unanswered</button><button type="button" id="nav-review" class="filter-pill">Review mistakes</button></div>
+
+      <div class="sidebar-settings">
+        <div class="setting-row"><span>Text size</span><div class="size-setting"><button id="size-minus" type="button" aria-label="Decrease text size">A−</button><output id="size-value">100%</output><button id="size-plus" type="button" aria-label="Increase text size">A+</button></div></div>
+        <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="true">Sound: On</button>
+      </div>
+
+      <div class="question-nav-label">Paper navigator</div>
+      <nav id="question-nav" class="question-nav" aria-label="Navigate between questions"></nav>
+
+      <div class="sidebar-progress-controls">
+        <div class="local-save"><span class="save-dot" aria-hidden="true"></span><span id="save-indicator" role="status">Progress saved on this device</span></div>
+        <button type="button" id="export-progress" class="subtle-btn" title="Download your answers and annotations">⇩ Backup progress</button>
+        <button type="button" id="restore-progress" class="subtle-btn" title="Restore a previously exported progress backup">⇧ Restore backup</button>
+        <input type="file" accept=".json,application/json" id="restore-progress-file" hidden>
+        <button type="button" id="reset-progress" class="danger-outline" title="Reset answers in the selected paper">↻ Reset this selection</button>
+        <button type="button" id="reset-all-progress" class="reset-all-button" title="Reset answers in all Physics papers">Reset all saved progress</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="side-progress"><div class="progress-head"><span>Progress</span><strong id="completed-indicator">0/1560</strong></div><div class="progress-track"><div class="progress-fill" id="completed-progress" style="width:0%"></div></div></div>
+      </div>
+    </aside>
+
+    <div class="content-area">
+      <div class="content-toolbar">
+        <div class="toolbar-note"><span class="signal-dot"></span><span id="toolbar-status">Ready to practise</span></div>
+        <div class="session-tools"><button class="subtle-btn" id="timer-toggle" type="button">◷ Timer</button><span class="timer-display" id="timer-display" hidden>45:00</span></div>
+      </div>
+
+      <section id="p2-panel" class="study-card" aria-labelledby="question-text">
+        <div id="exam-banner" class="exam-banner"><div><strong id="exam-banner-title">MAY / JUNE 2026 · PAPER 21</strong><span>40 MCQs · 45 minutes · original question figures</span></div><div class="exam-banner-score">Score <strong id="exam-banner-score">0 / 40</strong></div></div>
+        <div class="paper-search-bar" role="search">
+          <label for="p2-paper-search">Search Paper 2</label>
+          <div class="paper-search-input"><span aria-hidden="true">⌕</span><input id="p2-paper-search" type="search" placeholder="Search questions, topics or keywords…" autocomplete="off"><button type="button" data-clear-paper-search aria-label="Clear Paper 2 search" title="Clear search">×</button></div>
+        </div>
+        <div class="question-topline"><span class="label-blue" id="question-position">Quiz Q1</span><span class="chapter-name" id="question-chapter"></span><span class="skill-tag" id="question-skill">Concept</span></div>
+        <div class="question-progress"><div id="question-progress-fill"></div></div>
+        <div id="p2-source-links" class="source-links" aria-label="Original examination documents"></div>
+        <h2 id="question-text" tabindex="-1">Loading question…</h2>
+        <div id="question-visual" class="question-visual" hidden></div>
+        <p class="question-instruction">Choose the one best answer.</p>
+        <form id="mcq-form"><fieldset><legend class="sr-only">Choose an answer</legend><div id="answer-list" class="answer-list"></div></fieldset><div class="question-actions"><button id="check-answer" type="submit" class="primary-button" disabled>Check answer</button><button id="next-question" type="button" class="secondary-button">Next question →</button><button id="previous-question" type="button" class="text-button">← Previous</button></div></form>
+        <div id="answer-feedback" class="feedback" aria-live="polite" aria-atomic="true" hidden></div>
+      </section>
+
+      <section id="p4-panel" class="study-card" aria-labelledby="theory-title" hidden>
+        <div id="theory-exam-banner" class="exam-banner" hidden>
+          <div><strong id="theory-exam-banner-title">MAY / JUNE 2026 · PAPER 41</strong><span id="theory-exam-banner-description">10 structured questions · 80 marks · 1 h 15 min</span></div>
+          <div class="exam-banner-score">Self-marked score<strong id="theory-exam-score">0 / 80</strong></div>
+        </div>
+        <div class="paper-search-bar" role="search">
+          <label for="p4-paper-search">Search Paper 4</label>
+          <div class="paper-search-input"><span aria-hidden="true">⌕</span><input id="p4-paper-search" type="search" placeholder="Search questions, topics or keywords…" autocomplete="off"><button type="button" data-clear-paper-search aria-label="Clear Paper 4 search" title="Clear search">×</button></div>
+        </div>
+        <div class="question-topline"><span class="label-blue" id="theory-position">PAPER 4 QUESTION</span><span class="chapter-name" id="theory-chapter"></span><span class="skill-tag" id="theory-marks"></span></div>
+        <div class="question-progress"><div id="theory-progress-fill"></div></div>
+        <div id="p4-source-links" class="source-links" aria-label="Original examination documents"></div>
+        <h2 id="theory-title" tabindex="-1"></h2><p id="theory-context" class="theory-context" hidden></p><nav id="theory-part-nav" class="theory-part-nav" aria-label="Choose Paper 4 subquestion"></nav><div id="theory-question-visual" class="theory-figures" hidden></div>
+        
+        <div id="theory-parts" class="theory-parts"></div><div id="theory-mark-scheme-figures" class="theory-mark-scheme" hidden></div><div class="question-actions"><button id="theory-reveal" class="primary-button" type="button">Reveal answer &amp; self-mark</button><button id="theory-next" class="secondary-button" type="button">Next subquestion →</button><button id="theory-prev" class="text-button" type="button">← Previous</button></div><div id="theory-total" class="theory-total" aria-live="polite"></div>
+      </section>
+
+      <section id="p6-panel" class="study-card coming-card" hidden>
+        <div class="question-topline"><span class="label-blue">PAPER 6</span><span class="chapter-name">Alternative to Practical</span></div>
+        <div class="paper-search-bar" role="search">
+          <label for="p6-paper-search">Search Paper 6</label>
+          <div class="paper-search-input"><span aria-hidden="true">⌕</span><input id="p6-paper-search" type="search" placeholder="Search practical questions…" autocomplete="off"><button type="button" data-clear-paper-search aria-label="Clear Paper 6 search" title="Clear search">×</button></div>
+        </div>
+        <h2>Paper 6 is coming soon.</h2>
+        <p>This layout is already prepared for practical-paper support. The next upgrade can add experiment design, apparatus questions, graph plotting, and practical skills.</p>
+      </section>
+
+      <section class="notepad" aria-label="Optional drawing scratchpad"><div class="notepad-top"><div><span class="notepad-icon">✎</span><strong>Physics scratchpad</strong><span>Sketch working, circuits or forces</span></div><button id="pad-toggle" type="button" aria-expanded="false" class="subtle-btn">Open scratchpad</button></div><div id="pad-body" class="pad-body" hidden><div class="pad-tip">Drawing is restricted to this area, so quiz buttons remain easy to click while you work.</div><div class="pad-tools"><button id="pad-pen" class="pad-tool active" type="button">✎ Pen</button><button id="pad-eraser" class="pad-tool" type="button">◻ Eraser</button><button id="pad-clear" class="pad-tool danger" type="button">Clear</button></div><canvas id="pad-canvas" aria-label="Draw freehand working" width="900" height="250"></canvas></div></section>
+      <div class="bottom-note"><span>Based on chapter topics in <em>Physics for Cambridge IGCSE™</em>.</span><span>Past-paper images © Cambridge University Press &amp; Assessment / UCLES 2020–2026.</span></div>
+    </div>
+  </div>
+</div>
+<div id="equation-modal" class="modal" hidden><div class="modal-scrim" data-dismiss="equations"></div><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="equation-title" tabindex="-1"><header><div><span class="eyebrow">QUICK REFERENCE</span><h2 id="equation-title">Physics equation sheet</h2></div><button type="button" id="formula-close" class="modal-close" aria-label="Close reference">✕</button></header><p>Common revision equations. Check your examination syllabus for the equations and data provided in the actual exam.</p><div id="formula-groups" class="formula-groups"></div></section></div>
+<div id="paper-image-modal" class="paper-image-modal" hidden role="dialog" aria-modal="true" aria-label="Full-screen image viewer">
+  <div class="paper-modal-bar">
+    <span id="paper-modal-label">Full-screen image view</span>
+    <div class="image-zoom-tools" aria-label="Image zoom controls">
+      <button type="button" id="image-zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+      <output id="image-zoom-value" aria-live="polite">100%</output>
+      <button type="button" id="image-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" id="image-zoom-reset" title="Fit image to screen">Fit</button>
+    </div>
+    <button type="button" id="paper-image-close" aria-label="Close full-screen view">✕ Close</button>
+  </div>
+  <div class="paper-modal-content"><div class="paper-image-surface" id="paper-image-surface"><img id="paper-image-full" alt="Full-screen examination image"></div></div>
+  <div class="annotation-caption" id="annotation-caption">Image view only · Use the floating pencil on the study page to add annotations.</div>
+</div>
+<!-- Always available in Paper 2, Paper 4 and Paper 6, even after scrolling. -->
+<div id="sidebar-backdrop" class="library-backdrop" hidden aria-hidden="true"></div>
+<button id="mobile-library" class="floating-library-fab" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open Practice Library; drag to move" title="Practice Library · Drag to move">
+  <span class="hamburger" aria-hidden="true"></span>
+</button>
+<div id="mcq-result-flash" class="mcq-result-flash" hidden aria-hidden="true">
+  <div class="mcq-result-card">
+    <span id="mcq-result-icon" class="mcq-result-icon" aria-hidden="true">✓</span>
+    <strong id="mcq-result-title">CORRECT!</strong>
+    <span id="mcq-result-subtitle">Well done!</span>
+  </div>
+</div>
+<canvas id="page-ink-canvas" aria-hidden="true"></canvas>
+<div id="page-annotation-dock" class="page-annotation-dock" aria-label="Movable page annotation controls">
+  <button type="button" id="page-annotation-fab" class="page-annotation-fab" aria-label="Toggle whole-page annotation; drag to move" aria-expanded="false" title="Draw on this page · Drag to move"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4"/><path d="M4 20h4l11-11a2.83 2.83 0 0 0-4-4L4 16v4Z"/></svg></button>
+  <div id="page-annotation-tools" class="page-annotation-tools" role="toolbar" aria-label="Page annotation tools" hidden>
+    <button type="button" data-ink-tool="pen" title="Pen · draw on the page" aria-label="Pen" aria-pressed="true">✎</button>
+    <button type="button" data-ink-tool="highlighter" title="Highlighter" aria-label="Highlighter" aria-pressed="false">▰</button>
+    <button type="button" data-ink-tool="eraser" title="Eraser" aria-label="Eraser" aria-pressed="false">⌫</button>
+    <button type="button" data-ink-tool="hand" title="Scroll page without drawing" aria-label="Scroll mode" aria-pressed="false">✋</button>
+    <div class="page-ink-separator" aria-hidden="true"></div>
+    <button type="button" data-ink-color="#df442d" title="Red" aria-label="Red" aria-pressed="true"><span class="ink-dot" style="background:#df442d"></span></button>
+    <button type="button" data-ink-color="#1b6bcb" title="Blue" aria-label="Blue" aria-pressed="false"><span class="ink-dot" style="background:#1b6bcb"></span></button>
+    <button type="button" data-ink-color="#216444" title="Green" aria-label="Green" aria-pressed="false"><span class="ink-dot" style="background:#216444"></span></button>
+    <button type="button" data-ink-color="#242a2a" title="Black" aria-label="Black" aria-pressed="false"><span class="ink-dot" style="background:#242a2a"></span></button>
+    <div class="page-ink-separator" aria-hidden="true"></div>
+    <button type="button" data-ink-action="smaller" title="Thinner line" aria-label="Thinner line">−</button>
+    <output id="page-ink-size-output" aria-label="Stroke size">3</output>
+    <button type="button" data-ink-action="larger" title="Thicker line" aria-label="Thicker line">+</button>
+    <div class="page-ink-separator" aria-hidden="true"></div>
+    <button type="button" data-ink-action="undo" title="Undo last stroke" aria-label="Undo">↶</button>
+    <button type="button" data-ink-action="redo" title="Redo stroke" aria-label="Redo">↷</button>
+    <button type="button" data-ink-action="clear" title="Clear drawings on this question" aria-label="Clear drawings">♻</button>
+    <button type="button" data-ink-action="close" title="Close annotation tools" aria-label="Close annotation tools">×</button>
+  </div>
+</div>
+<div class="teacher-badge" aria-label="Dr King Wunna"><span class="teacher-online-dot" aria-hidden="true"></span><strong>Dr King Wunna</strong></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="src/questions.js"></script><script src="src/p4_past.js"></script><script src="src/p6_past.js"></script><script src="src/chapters.js"></script><script src="src/sources.js"></script><script src="src/source_pages.js"></script><script src="src/explanation_diagrams.js"></script><script src="src/app.js"></script>
+</body>
+</html>

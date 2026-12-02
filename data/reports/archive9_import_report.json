@@ -1,0 +1,89 @@
+{
+  "source": "Archive 9.zip",
+  "new_p2": {
+    "m2322": {
+      "questions": 40,
+      "key": "BDBADDBDBACDCDDCCCCCDACBACDCCBDCDDCDBBDA"
+    },
+    "s2321": {
+      "questions": 40,
+      "key": "DBCDDABCAACADCBBAABBDACBCDCCBCCDCBACADDD"
+    },
+    "s2322": {
+      "questions": 40,
+      "key": "CCCBBBCBCABDAABCBAADBCACDACDDCDCDBABCDDA"
+    },
+    "s2323": {
+      "questions": 40,
+      "key": "BCCCBADBDDDCBAAACDCCCBBCAABACADACCCADBCB"
+    },
+    "w2321": {
+      "questions": 40,
+      "key": "DDCABBBADACAAAABDBACBCDDCCBBCBDCBABCADCB"
+    },
+    "w2322": {
+      "questions": 40,
+      "key": "CCCBBDCCAADBDAAADACDBADCCCCBDDDABABCCCBD"
+    },
+    "w2323": {
+      "questions": 40,
+      "key": "CBABCAADAACDDDCBBBDBCBACADDBDAABBADABBCB"
+    }
+  },
+  "new_p4": {
+    "m2342": {
+      "main_questions": 10,
+      "parts": 38,
+      "official_ms_screenshots": 38,
+      "approximate_total_marks": 76
+    },
+    "s2341": {
+      "main_questions": 10,
+      "parts": 39,
+      "official_ms_screenshots": 39,
+      "approximate_total_marks": 77
+    },
+    "s2342": {
+      "main_questions": 10,
+      "parts": 36,
+      "official_ms_screenshots": 36,
+      "approximate_total_marks": 75
+    },
+    "s2343": {
+      "main_questions": 10,
+      "parts": 39,
+      "official_ms_screenshots": 39,
+      "approximate_total_marks": 80
+    },
+    "w2341": {
+      "main_questions": 10,
+      "parts": 40,
+      "official_ms_screenshots": 0,
+      "approximate_total_marks": 71
+    },
+    "w2342": {
+      "main_questions": 10,
+      "parts": 43,
+      "official_ms_screenshots": 0,
+      "approximate_total_marks": 74
+    },
+    "w2343": {
+      "main_questions": 10,
+      "parts": 40,
+      "official_ms_screenshots": 0,
+      "approximate_total_marks": 79
+    }
+  },
+  "missing_ms_bundled": [
+    "0625_s23_ms_21.pdf",
+    "0625_s23_ms_22.pdf",
+    "0625_s23_ms_23.pdf",
+    "0625_w23_ms_21.pdf",
+    "0625_w23_ms_22.pdf",
+    "0625_w23_ms_23.pdf",
+    "0625_w23_ms_41.pdf",
+    "0625_w23_ms_42.pdf",
+    "0625_w23_ms_43.pdf"
+  ],
+  "warnings": []
+}

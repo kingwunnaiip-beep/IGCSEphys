@@ -1,0 +1,94 @@
+{
+  "source": "Archive 5.zip",
+  "papers": [
+    {
+      "set": "m2442",
+      "exam": "February/March 2024",
+      "paper": "0625/42/F/M/24",
+      "questions": 11,
+      "subquestions": 38,
+      "raw_mark_total": 80,
+      "qp_marks_extracted": 38,
+      "missing_question_part_anchors": [],
+      "question_pdf": "assets/m2442/0625_m24_qp_42.pdf",
+      "mark_scheme_pdf": "assets/m2442/0625_m24_ms_42.pdf"
+    },
+    {
+      "set": "s2441",
+      "exam": "May/June 2024",
+      "paper": "0625/41/M/J/24",
+      "questions": 9,
+      "subquestions": 37,
+      "raw_mark_total": 80,
+      "qp_marks_extracted": 37,
+      "missing_question_part_anchors": [],
+      "question_pdf": "assets/s2441/0625_s24_qp_41.pdf",
+      "mark_scheme_pdf": "assets/s2441/0625_s24_ms_41.pdf"
+    },
+    {
+      "set": "s2442",
+      "exam": "May/June 2024",
+      "paper": "0625/42/M/J/24",
+      "questions": 11,
+      "subquestions": 38,
+      "raw_mark_total": 78,
+      "qp_marks_extracted": 38,
+      "missing_question_part_anchors": [],
+      "question_pdf": "assets/s2442/0625_s24_qp_42.pdf",
+      "mark_scheme_pdf": "assets/s2442/0625_s24_ms_42.pdf"
+    },
+    {
+      "set": "s2443",
+      "exam": "May/June 2024",
+      "paper": "0625/43/M/J/24",
+      "questions": 11,
+      "subquestions": 44,
+      "raw_mark_total": 80,
+      "qp_marks_extracted": 44,
+      "missing_question_part_anchors": [],
+      "question_pdf": "assets/s2443/0625_s24_qp_43.pdf",
+      "mark_scheme_pdf": "assets/s2443/0625_s24_ms_43.pdf"
+    },
+    {
+      "set": "w2441",
+      "exam": "October/November 2024",
+      "paper": "0625/41/O/N/24",
+      "questions": 9,
+      "subquestions": 43,
+      "raw_mark_total": 80,
+      "qp_marks_extracted": 43,
+      "missing_question_part_anchors": [],
+      "question_pdf": "assets/w2441/0625_w24_qp_41.pdf",
+      "mark_scheme_pdf": "assets/w2441/0625_w24_ms_41.pdf"
+    },
+    {
+      "set": "w2442",
+      "exam": "October/November 2024",
+      "paper": "0625/42/O/N/24",
+      "questions": 11,
+      "subquestions": 43,
+      "raw_mark_total": 80,
+      "qp_marks_extracted": 41,
+      "missing_question_part_anchors": [
+        "1(a)(i)",
+        "1(a)(ii)"
+      ],
+      "question_pdf": "assets/w2442/0625_w24_qp_42.pdf",
+      "mark_scheme_pdf": "assets/w2442/0625_w24_ms_42.pdf"
+    },
+    {
+      "set": "w2443",
+      "exam": "October/November 2024",
+      "paper": "0625/43/O/N/24",
+      "questions": 10,
+      "subquestions": 43,
+      "raw_mark_total": 80,
+      "qp_marks_extracted": 43,
+      "missing_question_part_anchors": [],
+      "question_pdf": "assets/w2443/0625_w24_qp_43.pdf",
+      "mark_scheme_pdf": "assets/w2443/0625_w24_ms_43.pdf"
+    }
+  ],
+  "new_questions": 72,
+  "new_subquestions": 286
+}
