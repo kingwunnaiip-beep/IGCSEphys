@@ -917,16 +917,32 @@ function placeInkDock() {
     tools.style.transform='none';
     const settings=$('page-ink-settings');
     if(!settings.hidden){
-      const settingsRect=settings.getBoundingClientRect();
-      const settingsWidth=settingsRect.width,settingsHeight=settingsRect.height;
-      const settingsX=horizontal
-        ? Math.max(8,Math.min(pos.x+dockWidth/2-settingsWidth/2,view.width-settingsWidth-8))
-        : Math.max(8,Math.min(leftSide?toolbarX+toolbarWidth+8:toolbarX-settingsWidth-8,view.width-settingsWidth-8));
-      const settingsY=horizontal
-        ? (upperSide?pos.y-settingsHeight-8:pos.y+dockHeight+8)
-        : pos.y+dockHeight/2-settingsHeight/2;
-      settings.style.left=settingsX+'px';settings.style.top=Math.max(8,Math.min(settingsY,view.height-settingsHeight-8))+'px';
+      const edge=8,gap=8,toolbarRect=row.getBoundingClientRect();
       settings.style.right='auto';settings.style.bottom='auto';settings.style.transform='none';
+      if(horizontal){
+        const aboveSpace=Math.max(0,toolbarRect.top-edge-gap);
+        const belowSpace=Math.max(0,view.height-toolbarRect.bottom-edge-gap);
+        const placeAbove=aboveSpace>=belowSpace;
+        settings.style.width='';
+        settings.style.maxWidth=`calc(100vw - ${edge*2}px)`;
+        settings.style.maxHeight=`${placeAbove?aboveSpace:belowSpace}px`;
+        const settingsRect=settings.getBoundingClientRect();
+        const settingsX=Math.max(edge,Math.min(pos.x+dockWidth/2-settingsRect.width/2,view.width-settingsRect.width-edge));
+        const settingsY=placeAbove?toolbarRect.top-gap-settingsRect.height:toolbarRect.bottom+gap;
+        settings.style.left=settingsX+'px';settings.style.top=settingsY+'px';
+      }else{
+        const leftSpace=Math.max(0,toolbarRect.left-edge-gap);
+        const rightSpace=Math.max(0,view.width-toolbarRect.right-edge-gap);
+        const placeRight=rightSpace>=leftSpace;
+        const availableWidth=placeRight?rightSpace:leftSpace;
+        settings.style.width='';
+        settings.style.maxWidth=`${availableWidth}px`;
+        settings.style.maxHeight=`${Math.max(0,view.height-edge*2)}px`;
+        const settingsRect=settings.getBoundingClientRect();
+        const settingsX=placeRight?toolbarRect.right+gap:toolbarRect.left-gap-settingsRect.width;
+        const settingsY=Math.max(edge,Math.min(toolbarRect.top+toolbarRect.height/2-settingsRect.height/2,view.height-settingsRect.height-edge));
+        settings.style.left=settingsX+'px';settings.style.top=settingsY+'px';
+      }
     }
   }
 }
