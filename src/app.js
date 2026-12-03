@@ -572,6 +572,8 @@ function renderTheory(items, t) {
   const key=`${t.id}:${part.label}`;
   const saved=state.theoryAnswers[key] || {text:'',shown:false,awarded:0};
   const isNumber=part.method==='number' && Number.isFinite(part.target);
+  const answerMode=saved.answerMode==='text'?'text':'lines';
+  const answerLineCount=Math.max(0,Math.floor(Number(part.marks)||0))*2;
   const label=`Q${t.originalNumber}${part.label.replace(/\s/g,'')}`;
   const countOfParts=groupParts.length;
   const matchIndex=matched.findIndex(({t:parent,p})=>parent.id===t.id && p.label===part.label);
@@ -608,9 +610,12 @@ function renderTheory(items, t) {
   const imgSrc = part.questionScreenshot;
   const rawPrompt = String(part.prompt || '');
   const helpfulPrompt = rawPrompt.startsWith('Answer part ') ? 'Read the screenshot and answer this subquestion. Show working and units where needed.' : rawPrompt;
-  const answerInput = isNumber
-    ? `<input type="text" inputmode="decimal" id="theory-current-answer" aria-label="Answer to ${escapeHTML(label)}" placeholder="Enter your answer${part.units ? ' ('+escapeHTML(part.units)+')' : ''}" value="${escapeHTML(saved.text)}">`
-    : `<textarea id="theory-current-answer" aria-label="Answer to ${escapeHTML(label)}" placeholder="Write your answer here. Include working, equations and units where relevant…">${escapeHTML(saved.text)}</textarea>`;
+  const answerInput = answerMode==='lines'
+    ? `<div class="answer-writing-sheet" role="img" aria-label="Answer sheet with ${answerLineCount} writing lines">${'<span aria-hidden="true"></span>'.repeat(answerLineCount)}</div>
+       <p class="answer-sheet-hint">Open the floating pencil to write on these lines with the active annotation tool.</p>`
+    : isNumber
+      ? `<input type="text" inputmode="decimal" id="theory-current-answer" aria-label="Answer to ${escapeHTML(label)}" placeholder="Enter your answer${part.units ? ' ('+escapeHTML(part.units)+')' : ''}" value="${escapeHTML(saved.text)}">`
+      : `<textarea id="theory-current-answer" aria-label="Answer to ${escapeHTML(label)}" placeholder="Write your answer here. Include working, equations and units where relevant…">${escapeHTML(saved.text)}</textarea>`;
   const score = saved.awarded || 0;
   const screenshot = imgSrc ? `
     <div class="part-flow-heading">1. Question screenshot · ${escapeHTML(label)}</div>
@@ -626,6 +631,7 @@ function renderTheory(items, t) {
       <div class="part-flow-heading">2. Your answer <span class="marks">[${part.marks}]</span></div>
       <p class="subpart-instruction">${escapeHTML(helpfulPrompt)}</p>
       ${answerInput}
+      <button type="button" class="answer-mode-toggle" aria-pressed="${answerMode==='text'}">${answerMode==='text'?'Use lined answer sheet':'Switch to text box'}</button>
       <div class="theory-part-actions"><button type="button" class="part-check" aria-expanded="${saved.shown}">${saved.shown ? 'Hide answer feedback' : 'Check answer'}</button><small>Saved automatically on this device</small></div>
     </div>
     <div class="subpart-feedback" id="subpart-feedback" aria-live="polite" ${saved.shown?'':'hidden'}>
@@ -635,10 +641,16 @@ function renderTheory(items, t) {
       <div class="subpart-mark-row"></div>
     </div>`;
   target.appendChild(node);
-  node.querySelector('#theory-current-answer').addEventListener('input',e=>{
+  const answerField=node.querySelector('#theory-current-answer');
+  if(answerField)answerField.addEventListener('input',e=>{
     const current = state.theoryAnswers[key] || {};
     state.theoryAnswers[key] = { ...current, text:e.target.value, shown:Boolean(current.shown), awarded:current.awarded||0 };
     save();
+  });
+  node.querySelector('.answer-mode-toggle').addEventListener('click',()=>{
+    const current=state.theoryAnswers[key]||{};
+    state.theoryAnswers[key]={...current,answerMode:answerMode==='lines'?'text':'lines'};
+    save();render();
   });
   node.querySelector('.part-check').addEventListener('click',()=>{
     const current = state.theoryAnswers[key] || {text:'',awarded:0};
@@ -855,6 +867,7 @@ function syncInkUI(){
   const tool=pageInkUI().tool;
   document.body.classList.toggle('page-ink-armed',pageInkRuntime.active&&tool!=='hand');
   document.body.classList.toggle('page-ink-panning',pageInkRuntime.active&&tool==='hand');
+  document.body.classList.toggle('page-ink-eraser',pageInkRuntime.active&&tool==='eraser');
   for(const b of document.querySelectorAll('#page-annotation-tools [data-ink-tool]')){
     const on=b.dataset.inkTool===tool;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));
   }

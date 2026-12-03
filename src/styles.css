@@ -338,6 +338,12 @@ fieldset{border:0;margin:0;padding:0}
 .subpart-original figcaption{color:#748478;font-size:12px;margin-top:8px}
 .part-answer-section{border-top:1px solid #dbe6dc;padding-top:16px}
 .part-answer-section textarea{min-height:150px}
+.answer-writing-sheet{display:grid;grid-auto-rows:32px;margin-top:12px;padding:0 12px;background:#fff}
+.answer-writing-sheet span{border-bottom:1px solid #91a99a}
+.answer-sheet-hint{margin:8px 0 0;color:#71847b;font-size:13px}
+.answer-mode-toggle{margin-top:12px;border:1px solid #c9d8ca;border-radius:10px;padding:9px 13px;background:#fff;color:#315d4b;font-size:13px;font-weight:850}
+.answer-mode-toggle:hover{background:#f1f7ef}
+.answer-mode-toggle:focus-visible{outline:3px solid #a8c8b0;outline-offset:2px}
 .subpart-instruction{font-size:14px;color:#688072;line-height:1.45}
 .theory-subpart-flow .theory-part-actions{margin-top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .theory-subpart-flow .theory-part-actions small{color:#76867b;font-size:12px}
@@ -395,6 +401,7 @@ body{position:relative}
 body.page-ink-armed .app-shell{touch-action:none}
 body.page-ink-panning .app-shell{touch-action:auto}
 body.page-ink-armed .study-card,body.page-ink-armed .content-area{cursor:crosshair}
+body.page-ink-eraser .study-card,body.page-ink-eraser .content-area{cursor:cell}
 body.page-ink-panning .study-card,body.page-ink-panning .content-area{cursor:default}
 /* Remove image-specific annotators and preview ink. */
 .picture-annotate,.inline-annotation-toolbar,.annotation-preview-canvas{display:none!important}
