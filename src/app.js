@@ -616,6 +616,8 @@ function renderTheory(items, t) {
     : isNumber
       ? `<input type="text" inputmode="decimal" id="theory-current-answer" aria-label="Answer to ${escapeHTML(label)}" placeholder="Enter your answer${part.units ? ' ('+escapeHTML(part.units)+')' : ''}" value="${escapeHTML(saved.text)}">`
       : `<textarea id="theory-current-answer" aria-label="Answer to ${escapeHTML(label)}" placeholder="Write your answer here. Include working, equations and units where relevant…">${escapeHTML(saved.text)}</textarea>`;
+  const answerModeToggle = `<button type="button" class="answer-mode-toggle" aria-pressed="${answerMode==='text'}">${answerMode==='text'?'Use lined answer sheet':'Switch to text box'}</button>`;
+  const answerModeControl = `<div class="answer-mode-area answer-mode-area-${answerMode}">${answerInput}</div>`;
   const score = saved.awarded || 0;
   const screenshot = imgSrc ? `
     <div class="part-flow-heading">1. Question screenshot · ${escapeHTML(label)}</div>
@@ -628,10 +630,9 @@ function renderTheory(items, t) {
     </figure>` : `<div class="part-flow-heading">1. Question ${escapeHTML(label)}</div><p>${escapeHTML(rawPrompt)}</p>`;
   node.innerHTML = `${screenshot}
     <div class="part-answer-section">
-      <div class="part-flow-heading">2. Your answer <span class="marks">[${part.marks}]</span></div>
+      <div class="part-flow-heading answer-heading"><span class="answer-heading-label">2. Your answer <span class="marks">[${part.marks}]</span></span>${answerModeToggle}</div>
       <p class="subpart-instruction">${escapeHTML(helpfulPrompt)}</p>
-      ${answerInput}
-      <button type="button" class="answer-mode-toggle" aria-pressed="${answerMode==='text'}">${answerMode==='text'?'Use lined answer sheet':'Switch to text box'}</button>
+      ${answerModeControl}
       <div class="theory-part-actions"><button type="button" class="part-check" aria-expanded="${saved.shown}">${saved.shown ? 'Hide answer feedback' : 'Check answer'}</button><small>Saved automatically on this device</small></div>
     </div>
     <div class="subpart-feedback" id="subpart-feedback" aria-live="polite" ${saved.shown?'':'hidden'}>
@@ -691,7 +692,6 @@ function renderTheory(items, t) {
       }
     }
   }
-  $('theory-reveal').textContent = saved.shown ? 'Hide answer & MS' : 'Reveal answer & self-mark';
   $('theory-next').disabled = isLast;
   $('theory-prev').disabled = isFirst;
   $('theory-next').textContent = isLast ? 'End of selection ✓' : 'Next subquestion →';
@@ -705,18 +705,6 @@ function checkNumber(text, target) {
   const cleaned = String(text).trim().replace(/[\s,]/g, '').replace(/×10\^([+-]?\d+)/i, 'e$1');
   const val = Number(cleaned);
   return Number.isFinite(val) && Math.abs(val - target) <= Math.max(0.005, Math.abs(target) * 0.005);
-}
-
-function toggleTheoryAnswers() {
-  const t=tById(structuredId());
-  if(!t)return;
-  const p=t.parts.find(x=>x.label===structuredPart())||t.parts[0];
-  const key=`${t.id}:${p.label}`;
-  const current=state.theoryAnswers[key]||{text:'',awarded:0};
-  const show=!current.shown;
-  const numerical=p.method==='number'&&Number.isFinite(p.target);
-  state.theoryAnswers[key]={...current,shown:show,awarded:show&&numerical?(checkNumber(current.text,p.target)?p.marks:0):current.awarded||0};
-  save();render();
 }
 
 const exactSourcePages = window.PHYSICS_SOURCE_PAGES || {};
@@ -1258,7 +1246,6 @@ function initEvents() {
   $('previous-question').addEventListener('click', () => changePosition(-1));
   $('theory-next').addEventListener('click', () => changePosition(1));
   $('theory-prev').addEventListener('click', () => changePosition(-1));
-  $('theory-reveal').addEventListener('click', toggleTheoryAnswers);
   $('size-plus').addEventListener('click', () => { state.size = Math.min(1.6, Math.round((state.size + 0.1) * 10) / 10); save(); render(); });
   $('size-minus').addEventListener('click', () => { state.size = Math.max(0.8, Math.round((state.size - 0.1) * 10) / 10); save(); render(); });
   $('sound-toggle').addEventListener('click', () => { state.sound = !state.sound; save(); render(); });
