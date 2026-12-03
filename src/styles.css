@@ -407,29 +407,52 @@ body.page-ink-panning .study-card,body.page-ink-panning .content-area{cursor:def
 .picture-annotate,.inline-annotation-toolbar,.annotation-preview-canvas{display:none!important}
 .page-annotation-dock{position:fixed;z-index:1450;width:54px;height:54px;touch-action:none;user-select:none}
 .page-annotation-fab{width:54px;height:54px;display:grid;place-items:center;border:1px solid rgba(164,194,169,.74);border-radius:50%;background:rgba(255,255,255,.91);color:#20543b;box-shadow:0 9px 30px rgba(21,57,39,.22);backdrop-filter:blur(12px);touch-action:none;cursor:grab;outline-offset:4px}
+.page-annotation-fab svg{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #17201c)}
 .page-annotation-fab:active{cursor:grabbing}
 .page-annotation-dock.expanded .page-annotation-fab{background:rgba(46,105,79,.93);color:white}
-.page-annotation-tools{position:absolute;right:60px;top:0;display:flex;flex-direction:column;align-items:center;width:52px;gap:5px;padding:7px 5px;border-radius:18px;border:1px solid rgba(191,219,201,.65);background:rgba(246,250,245,.73);backdrop-filter:blur(17px);box-shadow:0 10px 32px rgba(21,57,39,.17);max-height:calc(100dvh - 20px);overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
-.page-annotation-tools::-webkit-scrollbar{width:0}
-.page-annotation-dock.dock-left .page-annotation-tools{right:auto;left:60px}
-.page-annotation-dock.dock-upper .page-annotation-tools{top:auto;bottom:0}
+.page-annotation-tools{position:absolute;width:max-content;max-width:calc(100vw - 88px);overflow:visible}
 .page-annotation-tools[hidden]{display:none!important}
-.page-annotation-tools button{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border:1px solid transparent;border-radius:12px;background:rgba(255,255,255,.42);color:#2b5942;font-size:21px;font-weight:750;padding:0;cursor:pointer}
-.page-annotation-tools button:hover{background:rgba(224,240,224,.86)}
-.page-annotation-tools button.selected{background:rgba(44,110,75,.9);color:#fff;border-color:rgba(16,78,47,.15)}
-.page-ink-separator{width:28px;flex:0 0 1px;height:1px;background:rgba(76,113,83,.3);margin:3px 0}
-.page-annotation-tools .ink-dot{display:block;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.83);box-shadow:0 0 0 1px rgba(30,61,48,.15)}
-#page-ink-size-output{font-size:12px;font-weight:850;color:#385646;line-height:17px}
-@media(max-width:560px){.page-annotation-tools{width:47px;padding:5px 3px;gap:3px}.page-annotation-tools button{width:36px;height:36px;flex-basis:36px}.page-annotation-dock.dock-left .page-annotation-tools{left:57px}.page-annotation-tools{right:57px}}
+.page-annotation-toolbar-row{display:flex;flex-direction:row;align-items:center;width:max-content;max-width:calc(100vw - 88px);gap:5px;padding:7px;border:1px solid rgba(69,71,75,.25);border-radius:15px;background:rgba(32,33,36,.1);color:#26352e;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(0,0,0,.12);overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}
+.page-annotation-toolbar-row::-webkit-scrollbar{display:none}
+.page-annotation-dock.dock-vertical .page-annotation-toolbar-row{flex-direction:column;max-height:calc(100dvh - 88px);overflow-x:hidden;overflow-y:auto}
+.page-annotation-dock.dock-horizontal .page-annotation-toolbar-row{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden}
+.page-annotation-dock.dock-horizontal.expanded .page-annotation-fab{display:none}
+.page-annotation-tools button{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid transparent;border-radius:11px;background:transparent;color:#26352e;font-size:22px;font-weight:700;padding:0;cursor:pointer}
+.page-annotation-tools button:hover{background:rgba(30,40,36,.12)}
+.page-annotation-tools button.selected,.page-annotation-tools button[aria-expanded="true"]{background:#347fce;color:#fff}
+.page-annotation-tools button:focus-visible,.page-ink-settings button:focus-visible{outline:2px solid #83b9ff;outline-offset:1px}
+.page-annotation-tools button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #17201c)}
+.page-annotation-tools .ink-contrast-glyph,.page-ink-settings button svg,.page-ink-settings .ink-contrast-glyph{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #17201c)}
+.page-annotation-tools .page-ink-separator{width:1px;height:30px;flex:0 0 1px;background:#46484c;margin:0 3px}
+.page-ink-current-color{width:18px;height:18px;flex:0 0 18px;border:2px solid #c8c9ca;border-radius:50%;background:#df442d}
+.page-ink-close{background:#b20e1b!important;color:#fff!important;font-size:28px!important}
+.page-ink-settings{position:fixed;z-index:1450;width:min(300px,calc(100vw - 90px));padding:15px;border:1px solid rgba(69,71,75,.25);border-radius:17px;background:rgba(32,33,36,.1);color:#26352e;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(0,0,0,.12);max-height:calc(100dvh - 100px);overflow:auto}
+.page-ink-settings[hidden]{display:none!important}
+.page-ink-settings>strong{display:block;margin:0 0 7px;font-size:16px;font-weight:700}
+.page-ink-settings>strong:not(:first-child){margin-top:13px}
+.page-ink-settings-tools,.page-ink-widths,.page-ink-colors{display:flex;align-items:center;gap:7px}
+.page-ink-eraser-modes{display:flex;align-items:center;gap:8px}
+.page-ink-settings button{width:42px;height:42px;display:grid;place-items:center;border:1px solid transparent;border-radius:11px;background:transparent;color:#26352e;font-size:21px;cursor:pointer}
+.page-ink-eraser-modes button{width:auto;flex:1;padding:0 12px;font-size:13px;font-weight:750}
+.page-ink-settings button:hover{background:rgba(30,40,36,.12)}
+.page-ink-settings button.selected{background:#347fce;color:white}
+.page-ink-widths button{flex:1}
+.page-ink-widths button span{width:22px;border-radius:8px;background:currentColor}
+.page-ink-colors{flex-wrap:wrap}
+.page-ink-settings .ink-dot{display:block;width:18px;height:18px;border:2px solid #d5d5d5;border-radius:50%}
+.page-ink-settings .ink-dot-light{box-shadow:inset 0 0 0 1px #777}
 @media print{#page-ink-canvas,.page-annotation-dock{display:none!important}}
 
 /* Keep all annotation tools reachable on smaller phones. */
 body.image-modal-open .page-annotation-dock, body.equation-modal-open .page-annotation-dock{display:none!important}
 @media(max-width:560px){
-  .page-annotation-tools{gap:2px;padding:3px 3px;max-height:calc(100dvh - 12px)}
-  .page-annotation-tools button{width:31px;height:31px;flex:0 0 31px;font-size:17px;border-radius:9px}
-  .page-annotation-tools .ink-dot{width:19px;height:19px}
-  .page-ink-separator{margin:1px 0}
+  .page-annotation-tools{max-width:calc(100vw - 76px)}
+  .page-annotation-toolbar-row{max-width:calc(100vw - 76px);gap:3px;padding:5px}
+  .page-annotation-tools button{width:36px;height:36px;flex-basis:36px;font-size:19px;border-radius:9px}
+  .page-annotation-tools button svg{width:20px;height:20px}
+  .page-annotation-tools .page-ink-separator{height:25px;margin:0 1px}
+  .page-ink-settings{padding:12px;bottom:calc(50% + 36px)}
+  .page-annotation-toolbar-row{max-height:calc(100dvh - 76px)}
   .page-annotation-fab,.page-annotation-dock{width:50px;height:50px}
 }
 

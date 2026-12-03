@@ -50,7 +50,7 @@ const defaults = {
   padStrokes: {},
   annotations: {},
   pageInk: {},
-  pageInkUI: {color:'#df442d', size:3, tool:'pen', position:null},
+  pageInkUI: {color:'#df442d', size:3, tool:'pen', eraserMode:'pixel', position:null},
   desktopSidebarHidden: false
 };
 let state = { ...defaults };
@@ -783,10 +783,11 @@ function renderSourceLinks(targetId, item) {
 // Whole-page annotations overlay the existing content without catching pointer events.
 // Drawing starts only outside interactive controls. Once drawing begins, pointer capture
 // keeps a stroke from clicking any buttons it passes across.
-const pageInkRuntime = {active:false, pointerId:null, stroke:null, ready:false, redo:new Map(), isDraggingDock:false, renderFrame:null, renderedPoints:0};
+const pageInkRuntime = {active:false, settingsOpen:false, pointerId:null, stroke:null, ready:false, redo:new Map(), isDraggingDock:false, renderFrame:null, renderedPoints:0};
 const pageInkKey = () => state.paper === 'p2' ? `p2:${state.qid}` : state.paper === 'p4' ? `p4:${state.tid}:${state.p4part || ''}` : `p6:${state.p6id}:${state.p6part || ''}`;
 const pageInkList = () => state.pageInk[pageInkKey()] || [];
 const pageInkUI = () => state.pageInkUI;
+const newPageInkStrokeId = () => `ink-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 const pageInkPageSize = () => ({width:Math.max(window.innerWidth,document.documentElement.scrollWidth,document.body.scrollWidth),height:Math.max(window.innerHeight,document.documentElement.scrollHeight,document.body.scrollHeight)});
 function pageInkPosition(e) {
   const w=pageInkPageSize().width;
@@ -808,6 +809,41 @@ function drawPageInkStroke(ctx,c,stroke,from=0){
   if(from===0&&points.length===1)ctx.lineTo(first[0]*c.width+0.15,first[1]*dpr+0.15);
   ctx.stroke();ctx.restore();
 }
+function visiblePageInkStrokes(){
+  const visible=[];
+  for(const stroke of pageInkList()){
+    if(stroke.tool==='object-eraser'){
+      const erasedIds=new Set(stroke.erasedIds||[]);
+      for(let i=visible.length-1;i>=0;i--)if(erasedIds.has(visible[i].id))visible.splice(i,1);
+      continue;
+    }
+    if(!stroke.id)stroke.id=newPageInkStrokeId();
+    visible.push(stroke);
+  }
+  return visible;
+}
+function objectEraseAt(point,action){
+  const pageWidth=pageInkPageSize().width;
+  const erasedIds=new Set(action.erasedIds);
+  let changed=false;
+  const distanceToSegment=(a,b)=>{
+    const ax=a[0]*pageWidth,ay=a[1],bx=b[0]*pageWidth,by=b[1];
+    const px=point[0]*pageWidth,py=point[1];
+    const dx=bx-ax,dy=by-ay,lengthSquared=dx*dx+dy*dy;
+    const t=lengthSquared?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/lengthSquared)):0;
+    return Math.hypot(px-(ax+t*dx),py-(ay+t*dy));
+  };
+  for(const stroke of visiblePageInkStrokes()){
+    if(stroke.tool==='eraser'||stroke.tool==='object-eraser'||erasedIds.has(stroke.id))continue;
+    const points=stroke.pts||[];
+    const radius=Math.max(10,(Number(action.size)||3)*3+(Number(stroke.size)||3)/2);
+    const touched=points.length===1
+      ? distanceToSegment(points[0],points[0])<=radius
+      : points.some((pointOnStroke,index)=>index>0&&distanceToSegment(points[index-1],pointOnStroke)<=radius);
+    if(touched){action.erasedIds.push(stroke.id);erasedIds.add(stroke.id);changed=true;}
+  }
+  if(changed)refreshPageInkCanvas();
+}
 function refreshPageInkCanvas(){
   const c=$('page-ink-canvas'); if(!c) return;
   const {width,height}=pageInkPageSize();
@@ -818,13 +854,14 @@ function refreshPageInkCanvas(){
   if(c.height!==pixelHeight)c.height=pixelHeight;
   const ctx=c.getContext('2d');if(!ctx)return;
   ctx.clearRect(0,0,c.width,c.height);
-  for(const stroke of pageInkList())drawPageInkStroke(ctx,c,stroke);
+  for(const stroke of visiblePageInkStrokes())drawPageInkStroke(ctx,c,stroke);
   pageInkRuntime.renderedPoints=pageInkRuntime.stroke?.pts.length||0;
 }
 function renderPageInkStroke(){
   pageInkRuntime.renderFrame=null;
   const stroke=pageInkRuntime.stroke,from=pageInkRuntime.renderedPoints;
   if(!stroke||from>=stroke.pts.length)return;
+  if(stroke.tool==='object-eraser'){refreshPageInkCanvas();return;}
   const c=$('page-ink-canvas'),ctx=c?.getContext('2d');if(!c||!ctx)return;
   drawPageInkStroke(ctx,c,stroke,from);
   pageInkRuntime.renderedPoints=stroke.pts.length;
@@ -848,15 +885,49 @@ function placeInkDock() {
   if(!pos)pos={x:view.width-84,y:Math.min(view.height-88,Math.max(100,view.height*0.64))};
   pos=clampDock(pos.x,pos.y);
   dock.style.left=pos.x+'px';dock.style.top=pos.y+'px';
-  const leftSide=pos.x<view.width/2;
+  const dockWidth=dock.offsetWidth||54,dockHeight=dock.offsetHeight||54;
+  const leftDistance=pos.x,rightDistance=view.width-pos.x-dockWidth;
+  const topDistance=pos.y,bottomDistance=view.height-pos.y-dockHeight;
+  const horizontal=Math.min(topDistance,bottomDistance)<=Math.min(leftDistance,rightDistance);
+  const leftSide=pos.x<view.width/2,upperSide=pos.y<view.height/2;
   dock.classList.toggle('dock-left',leftSide);
-  dock.classList.toggle('dock-upper',false);
+  dock.classList.toggle('dock-upper',horizontal&&upperSide);
+  dock.classList.toggle('dock-lower',horizontal&&!upperSide);
+  dock.classList.toggle('dock-horizontal',horizontal);
+  dock.classList.toggle('dock-vertical',!horizontal);
   const tools=$('page-annotation-tools');
   if(tools&&!tools.hidden){
-    const panelHeight=Math.min(tools.scrollHeight||720,view.height-16);
-    const desiredY=Math.max(8,Math.min(pos.y-panelHeight/2,view.height-panelHeight-8));
-    tools.style.top=(desiredY-pos.y)+'px';tools.style.bottom='auto';
-    tools.style.left=leftSide?'60px':'auto';tools.style.right=leftSide?'auto':'60px';
+    const row=tools.firstElementChild;
+    const rowRect=row.getBoundingClientRect();
+    const toolbarWidth=rowRect.width,toolbarHeight=rowRect.height;
+    let toolbarX,toolbarY;
+    if(horizontal){
+      toolbarX=Math.max(8,Math.min(pos.x+dockWidth/2-toolbarWidth/2,view.width-toolbarWidth-8));
+      toolbarY=upperSide?pos.y+dockHeight+8:pos.y-toolbarHeight-8;
+      toolbarY=Math.max(8,Math.min(toolbarY,view.height-toolbarHeight-8));
+      tools.style.left=(toolbarX-pos.x)+'px';tools.style.right='auto';
+      tools.style.top=(toolbarY-pos.y)+'px';tools.style.bottom='auto';
+    }else{
+      toolbarX=leftSide?pos.x+dockWidth+8:pos.x-toolbarWidth-8;
+      toolbarX=Math.max(8,Math.min(toolbarX,view.width-toolbarWidth-8));
+      toolbarY=Math.max(8,Math.min(pos.y+dockHeight/2-toolbarHeight/2,view.height-toolbarHeight-8));
+      tools.style.left=(toolbarX-pos.x)+'px';tools.style.right='auto';
+      tools.style.top=(toolbarY-pos.y)+'px';tools.style.bottom='auto';
+    }
+    tools.style.transform='none';
+    const settings=$('page-ink-settings');
+    if(!settings.hidden){
+      const settingsRect=settings.getBoundingClientRect();
+      const settingsWidth=settingsRect.width,settingsHeight=settingsRect.height;
+      const settingsX=horizontal
+        ? Math.max(8,Math.min(pos.x+dockWidth/2-settingsWidth/2,view.width-settingsWidth-8))
+        : Math.max(8,Math.min(leftSide?toolbarX+toolbarWidth+8:toolbarX-settingsWidth-8,view.width-settingsWidth-8));
+      const settingsY=horizontal
+        ? (upperSide?pos.y-settingsHeight-8:pos.y+dockHeight+8)
+        : pos.y+dockHeight/2-settingsHeight/2;
+      settings.style.left=settingsX+'px';settings.style.top=Math.max(8,Math.min(settingsY,view.height-settingsHeight-8))+'px';
+      settings.style.right='auto';settings.style.bottom='auto';settings.style.transform='none';
+    }
   }
 }
 function syncInkUI(){
@@ -864,17 +935,29 @@ function syncInkUI(){
   dock.classList.toggle('expanded',pageInkRuntime.active);
   $('page-annotation-fab').setAttribute('aria-expanded',String(pageInkRuntime.active));
   $('page-annotation-tools').hidden=!pageInkRuntime.active;
+  $('page-ink-settings').hidden=!pageInkRuntime.active||!pageInkRuntime.settingsOpen;
   const tool=pageInkUI().tool;
   document.body.classList.toggle('page-ink-armed',pageInkRuntime.active&&tool!=='hand');
   document.body.classList.toggle('page-ink-panning',pageInkRuntime.active&&tool==='hand');
   document.body.classList.toggle('page-ink-eraser',pageInkRuntime.active&&tool==='eraser');
-  for(const b of document.querySelectorAll('#page-annotation-tools [data-ink-tool]')){
+  for(const b of document.querySelectorAll('#page-annotation-dock [data-ink-tool]')){
     const on=b.dataset.inkTool===tool;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));
   }
-  for(const b of document.querySelectorAll('#page-annotation-tools [data-ink-color]')){
+  for(const b of document.querySelectorAll('#page-annotation-dock [data-ink-color]')){
     const on=b.dataset.inkColor===pageInkUI().color;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));
   }
-  $('page-ink-size-output').textContent=String(pageInkUI().size);
+  for(const b of document.querySelectorAll('#page-annotation-dock [data-ink-size]')){
+    b.classList.toggle('selected',Number(b.dataset.inkSize)===pageInkUI().size);
+  }
+  for(const b of document.querySelectorAll('#page-annotation-dock [data-eraser-mode]')){
+    const on=b.dataset.eraserMode===(pageInkUI().eraserMode||'pixel');
+    b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));
+  }
+  const settingsButton=document.querySelector('#page-annotation-tools [data-ink-action="settings"]');
+  settingsButton.setAttribute('aria-expanded',String(pageInkRuntime.settingsOpen));
+  settingsButton.classList.toggle('selected',pageInkRuntime.settingsOpen);
+  $('page-annotation-tools').style.setProperty('--page-ink-color',pageInkUI().color);
+  document.querySelector('.page-ink-current-color').style.background=pageInkUI().color;
   placeInkDock();
 }
 function undoPageInk(){
@@ -937,16 +1020,19 @@ function setupPageAnnotations(){
     }
   });
   fab.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();delete fab.dataset.ignoreNextClick;});
-  for(const button of document.querySelectorAll('#page-annotation-tools button')){
+  for(const button of document.querySelectorAll('#page-annotation-tools button,#page-ink-settings button')){
     button.addEventListener('click',e=>{
       const b=e.currentTarget,tool=b.dataset.inkTool,color=b.dataset.inkColor,action=b.dataset.inkAction;
-      if(tool){pageInkUI().tool=tool;save();syncInkUI();return;}
+      if(tool){pageInkUI().tool=tool;if(tool==='eraser')pageInkRuntime.settingsOpen=true;save();syncInkUI();return;}
       if(color){pageInkUI().color=color;pageInkUI().tool='pen';save();syncInkUI();return;}
+      if(b.dataset.inkSize){pageInkUI().size=Number(b.dataset.inkSize);save();syncInkUI();return;}
+      if(b.dataset.eraserMode){pageInkUI().eraserMode=b.dataset.eraserMode;pageInkUI().tool='eraser';pageInkRuntime.settingsOpen=false;save();syncInkUI();return;}
+      if(action==='settings'){pageInkRuntime.settingsOpen=!pageInkRuntime.settingsOpen;syncInkUI();return;}
       if(action==='smaller'||action==='larger')pageInkUI().size=Math.max(1,Math.min(10,pageInkUI().size+(action==='larger'?1:-1)));
       else if(action==='undo')undoPageInk();
       else if(action==='redo')redoPageInk();
       else if(action==='clear')clearPageInk();
-      else if(action==='close')pageInkRuntime.active=false;
+      else if(action==='close'){pageInkRuntime.active=false;pageInkRuntime.settingsOpen=false;}
       save();syncInkUI();
     });
   }
@@ -958,19 +1044,24 @@ function setupPageAnnotations(){
     e.preventDefault();e.stopPropagation();
     pageInkRuntime.pointerId=e.pointerId;
     pageInkRuntime.blockClick=true;
-    const stroke={tool:pageInkUI().tool,color:pageInkUI().color,size:pageInkUI().size,pts:[pageInkPosition(e)]};
+    const objectEraser=pageInkUI().tool==='eraser'&&pageInkUI().eraserMode==='object';
+    const stroke={id:newPageInkStrokeId(),tool:objectEraser?'object-eraser':pageInkUI().tool,color:pageInkUI().color,size:pageInkUI().size,pts:[pageInkPosition(e)]};
+    if(objectEraser)stroke.erasedIds=[];
     pageInkRuntime.stroke=stroke;
     pageInkRuntime.renderedPoints=0;
     const key=pageInkKey();(state.pageInk[key]||=[]).push(stroke);pageInkRuntime.redo.delete(key);
     try{document.documentElement.setPointerCapture(e.pointerId);}catch(_){}
-    schedulePageInkStrokeRender();
+    if(objectEraser){refreshPageInkCanvas();objectEraseAt(stroke.pts[0],stroke);}
+    else schedulePageInkStrokeRender();
   },true);
   document.addEventListener('pointermove',e=>{
     if(pageInkRuntime.pointerId!==e.pointerId || !pageInkRuntime.stroke)return;
     e.preventDefault();e.stopPropagation();
     const point=pageInkPosition(e),prev=pageInkRuntime.stroke.pts.at(-1);
     if(Math.hypot(point[0]-prev[0],(point[1]-prev[1])/pageInkPageSize().width)<.001)return;
-    pageInkRuntime.stroke.pts.push(point);schedulePageInkStrokeRender();
+    pageInkRuntime.stroke.pts.push(point);
+    if(pageInkRuntime.stroke.tool==='object-eraser')objectEraseAt(point,pageInkRuntime.stroke);
+    else schedulePageInkStrokeRender();
   },true);
   function finishPageStroke(e){
     if(pageInkRuntime.pointerId!==e.pointerId)return;

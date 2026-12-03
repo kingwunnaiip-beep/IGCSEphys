@@ -168,24 +168,48 @@
 <div id="page-annotation-dock" class="page-annotation-dock" aria-label="Movable page annotation controls">
   <button type="button" id="page-annotation-fab" class="page-annotation-fab" aria-label="Toggle whole-page annotation; drag to move" aria-expanded="false" title="Draw on this page · Drag to move"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4"/><path d="M4 20h4l11-11a2.83 2.83 0 0 0-4-4L4 16v4Z"/></svg></button>
   <div id="page-annotation-tools" class="page-annotation-tools" role="toolbar" aria-label="Page annotation tools" hidden>
-    <button type="button" data-ink-tool="pen" title="Pen · draw on the page" aria-label="Pen" aria-pressed="true">✎</button>
-    <button type="button" data-ink-tool="highlighter" title="Highlighter" aria-label="Highlighter" aria-pressed="false">▰</button>
-    <button type="button" data-ink-tool="eraser" title="Eraser" aria-label="Eraser" aria-pressed="false">⌫</button>
-    <button type="button" data-ink-tool="hand" title="Scroll page without drawing" aria-label="Scroll mode" aria-pressed="false">✋</button>
+    <div class="page-annotation-toolbar-row">
+    <button type="button" data-ink-tool="hand" title="Move · scroll without drawing" aria-label="Move or scroll" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3m15-3-3-3m3 3-3 3"/></svg></button>
+    <button type="button" data-ink-tool="pen" title="Pen" aria-label="Pen" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"/><path d="m14.5 6.5 3 3"/></svg></button>
+    <button type="button" data-ink-tool="highlighter" title="Highlighter" aria-label="Highlighter" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 8-8 5 5-8 8H4v-5Z"/><path d="m14 6 2-2 5 5-2 2M4 23h16"/></svg></button>
+    <button type="button" data-ink-tool="eraser" title="Eraser · choose pixel or object" aria-label="Eraser" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 21-5-5a2 2 0 0 1 0-3l9-9a2 2 0 0 1 3 0l8 8a2 2 0 0 1 0 3l-6 6H7Z"/><path d="m7 21 9-9"/></svg></button>
+    <button type="button" data-ink-action="settings" title="Drawing options" aria-label="Drawing options" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.7Z"/></svg></button>
+    <span class="page-ink-current-color" aria-hidden="true"></span>
     <div class="page-ink-separator" aria-hidden="true"></div>
-    <button type="button" data-ink-color="#df442d" title="Red" aria-label="Red" aria-pressed="true"><span class="ink-dot" style="background:#df442d"></span></button>
-    <button type="button" data-ink-color="#1b6bcb" title="Blue" aria-label="Blue" aria-pressed="false"><span class="ink-dot" style="background:#1b6bcb"></span></button>
-    <button type="button" data-ink-color="#216444" title="Green" aria-label="Green" aria-pressed="false"><span class="ink-dot" style="background:#216444"></span></button>
-    <button type="button" data-ink-color="#242a2a" title="Black" aria-label="Black" aria-pressed="false"><span class="ink-dot" style="background:#242a2a"></span></button>
+    <button type="button" data-ink-action="undo" title="Undo last stroke" aria-label="Undo"><span class="ink-contrast-glyph" aria-hidden="true">↶</span></button>
+    <button type="button" data-ink-action="redo" title="Redo stroke" aria-label="Redo"><span class="ink-contrast-glyph" aria-hidden="true">↷</span></button>
+    <button type="button" data-ink-action="clear" title="Clear drawings on this question" aria-label="Clear drawings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v7m4-7v7M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button>
     <div class="page-ink-separator" aria-hidden="true"></div>
-    <button type="button" data-ink-action="smaller" title="Thinner line" aria-label="Thinner line">−</button>
-    <output id="page-ink-size-output" aria-label="Stroke size">3</output>
-    <button type="button" data-ink-action="larger" title="Thicker line" aria-label="Thicker line">+</button>
-    <div class="page-ink-separator" aria-hidden="true"></div>
-    <button type="button" data-ink-action="undo" title="Undo last stroke" aria-label="Undo">↶</button>
-    <button type="button" data-ink-action="redo" title="Redo stroke" aria-label="Redo">↷</button>
-    <button type="button" data-ink-action="clear" title="Clear drawings on this question" aria-label="Clear drawings">♻</button>
-    <button type="button" data-ink-action="close" title="Close annotation tools" aria-label="Close annotation tools">×</button>
+    <button type="button" data-ink-action="close" title="Close annotation tools" aria-label="Close annotation tools" class="page-ink-close"><span class="ink-contrast-glyph" aria-hidden="true">×</span></button>
+    </div>
+  </div>
+  <div id="page-ink-settings" class="page-ink-settings" role="group" aria-label="Drawing options" hidden>
+    <strong>Draw</strong>
+    <div class="page-ink-settings-tools">
+      <button type="button" data-ink-tool="pen" aria-label="Pen" aria-pressed="true" title="Pen"><span class="ink-contrast-glyph" aria-hidden="true">✎</span></button>
+      <button type="button" data-ink-tool="highlighter" aria-label="Highlighter" aria-pressed="false" title="Highlighter"><span class="ink-contrast-glyph" aria-hidden="true">▰</span></button>
+    </div>
+    <strong>Eraser</strong>
+    <div class="page-ink-eraser-modes" role="group" aria-label="Eraser type">
+      <button type="button" data-eraser-mode="pixel" aria-label="Pixel eraser" aria-pressed="true" title="Erase ink only beneath the cursor">Pixel</button>
+      <button type="button" data-eraser-mode="object" aria-label="Object eraser" aria-pressed="false" title="Erase an entire pen or highlighter stroke when touched">Object</button>
+    </div>
+    <strong>Line width</strong>
+    <div class="page-ink-widths">
+      <button type="button" data-ink-size="1" aria-label="Thin line" title="Thin line"><span style="height:2px"></span></button>
+      <button type="button" data-ink-size="3" aria-label="Medium line" title="Medium line"><span style="height:4px"></span></button>
+      <button type="button" data-ink-size="5" aria-label="Thick line" title="Thick line"><span style="height:7px"></span></button>
+      <button type="button" data-ink-size="8" aria-label="Extra thick line" title="Extra thick line"><span style="height:10px"></span></button>
+    </div>
+    <strong>Colour</strong>
+    <div class="page-ink-colors">
+      <button type="button" data-ink-color="#df442d" aria-label="Red" aria-pressed="true"><span class="ink-dot" style="background:#df442d"></span></button>
+      <button type="button" data-ink-color="#1b6bcb" aria-label="Blue" aria-pressed="false"><span class="ink-dot" style="background:#1b6bcb"></span></button>
+      <button type="button" data-ink-color="#216444" aria-label="Green" aria-pressed="false"><span class="ink-dot" style="background:#216444"></span></button>
+      <button type="button" data-ink-color="#f28c00" aria-label="Orange" aria-pressed="false"><span class="ink-dot" style="background:#f28c00"></span></button>
+      <button type="button" data-ink-color="#ffffff" aria-label="White" aria-pressed="false"><span class="ink-dot ink-dot-light" style="background:#ffffff"></span></button>
+      <button type="button" data-ink-color="#242a2a" aria-label="Black" aria-pressed="false"><span class="ink-dot" style="background:#242a2a"></span></button>
+    </div>
   </div>
 </div>
 <div class="teacher-badge" aria-label="Dr King Wunna"><span class="teacher-online-dot" aria-hidden="true"></span><strong>Dr King Wunna</strong></div>
