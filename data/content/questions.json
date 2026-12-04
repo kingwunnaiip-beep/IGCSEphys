@@ -16141,7 +16141,7 @@
   "chapter": 13,
   "topic": "Light",
   "section": "Reflection · refraction · lenses",
-  "question": "The speed of light in a vacuum is 3.0  108 The speed of light in glass is 2.2  108 A light ray in a vacuum enters glass with an angle…",
+  "question": "The speed of light in a vacuum is 3.0 × 10⁸ m/s. The speed of light in glass is 2.2 × 10⁸ m/s. A light ray in a vacuum enters glass with an angle of incidence of 40°. What is the angle of refraction within the glass?",
   "options": [
    "Choice A",
    "Choice B",
@@ -16150,7 +16150,7 @@
   ],
   "correct": 0,
   "discounted": false,
-  "explanation": "In reflection, angle of incidence equals angle of reflection (from the normal). Refraction changes speed and wavelength, not frequency.",
+  "explanation": "Using Snell’s law, sin r = (vglass / vvacuum) sin 40° = (2.2 / 3.0) sin 40°, so the angle of refraction is approximately 28° (A).",
   "sourceImage": "assets/w2523/q20.webp",
   "sourcePage": 7,
   "sourcePaper": "0625/23/O/N/25",

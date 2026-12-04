@@ -111,6 +111,7 @@ select{padding:12px 14px;appearance:auto}
 .question-progress{height:4px;background:#ebefea;border-radius:999px;overflow:hidden;margin:4px 0 18px}
 #question-progress-fill,#theory-progress-fill{height:100%;background:linear-gradient(90deg,#4f8364,#93b187);width:0%}
 .study-card h2{margin:0 0 14px;font-size:43px;line-height:1.15;letter-spacing:-.04em}
+#question-text{max-width:72ch;font-size:calc(clamp(1.25rem,1.8vw,1.8rem) * var(--quiz-scale));line-height:1.4;letter-spacing:-.02em;font-weight:700}
 .question-instruction{margin:0 0 14px;color:#687b72;font-size:15px}
 .question-visual{margin:10px 0 18px}
 .paper-scan{margin:0;padding:12px;background:#f8fbf8;border:1px solid #dde7da;border-radius:18px}
