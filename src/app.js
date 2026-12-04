@@ -777,13 +777,13 @@ const pageInkList = () => state.pageInk[pageInkKey()] || [];
 const pageInkUI = () => state.pageInkUI;
 const newPageInkStrokeId = () => `ink-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 const pageInkPageSize = () => ({width:Math.max(window.innerWidth,document.documentElement.scrollWidth,document.body.scrollWidth),height:Math.max(window.innerHeight,document.documentElement.scrollHeight,document.body.scrollHeight)});
-function pageInkPosition(e) {
-  const w=pageInkPageSize().width;
-  return [Math.max(0,Math.min(1,(e.clientX+window.scrollX)/w)),Math.max(0,e.clientY+window.scrollY)];
+function pageInkPosition(e,pageWidth=pageInkPageSize().width) {
+  return [Math.max(0,Math.min(1,(e.clientX+window.scrollX)/pageWidth)),Math.max(0,e.clientY+window.scrollY)];
 }
 function drawPageInkStroke(ctx,c,stroke,from=0){
   const dpr=Math.min(window.devicePixelRatio||1,1.6),points=stroke.pts;
   if(!points?.length||from>=points.length)return;
+  const pageWidth=Number(stroke.pageWidth)||c.width/dpr;
   ctx.save();
   ctx.lineCap='round';ctx.lineJoin='round';
   ctx.globalCompositeOperation=stroke.tool==='eraser'?'destination-out':'source-over';
@@ -792,9 +792,9 @@ function drawPageInkStroke(ctx,c,stroke,from=0){
   ctx.lineWidth=(stroke.size||3)*dpr*(stroke.tool==='highlighter'?5:stroke.tool==='eraser'?9:1);
   ctx.beginPath();
   const start=from===0?0:from-1,first=points[start];
-  ctx.moveTo(first[0]*c.width,first[1]*dpr);
-  for(let i=from===0?1:from;i<points.length;i++)ctx.lineTo(points[i][0]*c.width,points[i][1]*dpr);
-  if(from===0&&points.length===1)ctx.lineTo(first[0]*c.width+0.15,first[1]*dpr+0.15);
+  ctx.moveTo(first[0]*pageWidth*dpr,first[1]*dpr);
+  for(let i=from===0?1:from;i<points.length;i++)ctx.lineTo(points[i][0]*pageWidth*dpr,points[i][1]*dpr);
+  if(from===0&&points.length===1)ctx.lineTo(first[0]*pageWidth*dpr+0.15,first[1]*dpr+0.15);
   ctx.stroke();ctx.restore();
 }
 function visiblePageInkStrokes(){
@@ -805,17 +805,18 @@ function visiblePageInkStrokes(){
       for(let i=visible.length-1;i>=0;i--)if(erasedIds.has(visible[i].id))visible.splice(i,1);
       continue;
     }
+    if(!Number(stroke.pageWidth))stroke.pageWidth=pageInkPageSize().width;
     if(!stroke.id)stroke.id=newPageInkStrokeId();
     visible.push(stroke);
   }
   return visible;
 }
 function objectEraseAt(point,action){
-  const pageWidth=pageInkPageSize().width;
+  const pageWidth=Number(action.pageWidth)||pageInkPageSize().width;
   const erasedIds=new Set(action.erasedIds);
   let changed=false;
-  const distanceToSegment=(a,b)=>{
-    const ax=a[0]*pageWidth,ay=a[1],bx=b[0]*pageWidth,by=b[1];
+  const distanceToSegment=(a,b,strokeWidth=pageWidth)=>{
+    const ax=a[0]*strokeWidth,ay=a[1],bx=b[0]*strokeWidth,by=b[1];
     const px=point[0]*pageWidth,py=point[1];
     const dx=bx-ax,dy=by-ay,lengthSquared=dx*dx+dy*dy;
     const t=lengthSquared?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/lengthSquared)):0;
@@ -825,9 +826,10 @@ function objectEraseAt(point,action){
     if(stroke.tool==='eraser'||stroke.tool==='object-eraser'||erasedIds.has(stroke.id))continue;
     const points=stroke.pts||[];
     const radius=Math.max(10,(Number(action.size)||3)*3+(Number(stroke.size)||3)/2);
+    const strokeWidth=Number(stroke.pageWidth)||pageWidth;
     const touched=points.length===1
-      ? distanceToSegment(points[0],points[0])<=radius
-      : points.some((pointOnStroke,index)=>index>0&&distanceToSegment(points[index-1],pointOnStroke)<=radius);
+      ? distanceToSegment(points[0],points[0],strokeWidth)<=radius
+      : points.some((pointOnStroke,index)=>index>0&&distanceToSegment(points[index-1],pointOnStroke,strokeWidth)<=radius);
     if(touched){action.erasedIds.push(stroke.id);erasedIds.add(stroke.id);changed=true;}
   }
   if(changed)refreshPageInkCanvas();
@@ -1049,7 +1051,8 @@ function setupPageAnnotations(){
     pageInkRuntime.pointerId=e.pointerId;
     pageInkRuntime.blockClick=true;
     const objectEraser=pageInkUI().tool==='eraser'&&pageInkUI().eraserMode==='object';
-    const stroke={id:newPageInkStrokeId(),tool:objectEraser?'object-eraser':pageInkUI().tool,color:pageInkUI().color,size:pageInkUI().size,pts:[pageInkPosition(e)]};
+    const pageWidth=pageInkPageSize().width;
+    const stroke={id:newPageInkStrokeId(),tool:objectEraser?'object-eraser':pageInkUI().tool,color:pageInkUI().color,size:pageInkUI().size,pageWidth,pts:[pageInkPosition(e,pageWidth)]};
     if(objectEraser)stroke.erasedIds=[];
     pageInkRuntime.stroke=stroke;
     pageInkRuntime.renderedPoints=0;
@@ -1061,10 +1064,11 @@ function setupPageAnnotations(){
   document.addEventListener('pointermove',e=>{
     if(pageInkRuntime.pointerId!==e.pointerId || !pageInkRuntime.stroke)return;
     e.preventDefault();e.stopPropagation();
-    const point=pageInkPosition(e),prev=pageInkRuntime.stroke.pts.at(-1);
+    const stroke=pageInkRuntime.stroke;
+    const point=pageInkPosition(e,stroke.pageWidth),prev=stroke.pts.at(-1);
     if(Math.hypot(point[0]-prev[0],(point[1]-prev[1])/pageInkPageSize().width)<.001)return;
-    pageInkRuntime.stroke.pts.push(point);
-    if(pageInkRuntime.stroke.tool==='object-eraser')objectEraseAt(point,pageInkRuntime.stroke);
+    stroke.pts.push(point);
+    if(stroke.tool==='object-eraser')objectEraseAt(point,stroke);
     else schedulePageInkStrokeRender();
   },true);
   function finishPageStroke(e){
@@ -1096,15 +1100,210 @@ function openFormulas() { $('equation-modal').hidden = false; document.body.clas
 function closeFormulas() { $('equation-modal').hidden = true; document.body.classList.remove('equation-modal-open'); document.body.style.overflow = ''; }
 
 const formulas = [
-  ['Motion & forces', [['Speed', 'v = d / t'], ['Acceleration', 'a = (v − u) / t'], ['Resultant force', 'F = ma'], ['Weight', 'W = mg'], ['Momentum', 'p = mv'], ['Moment', 'M = F × perpendicular distance']]],
-  ['Energy & work', [['Kinetic energy', 'Eₖ = ½mv²'], ['Gravitational potential energy', 'ΔEₚ = mgΔh'], ['Work done', 'W = Fd'], ['Power', 'P = E / t'], ['Efficiency', 'useful ÷ total × 100%']]],
-  ['Matter & thermal', [['Density', 'ρ = m / V'], ['Pressure', 'p = F / A'], ['Specific heat capacity', 'Q = mcΔT'], ['Specific latent heat', 'E = mL']]],
-  ['Waves', [['Wave speed', 'v = fλ'], ['Period', 'T = 1 / f'], ['Frequency', 'f = 1 / T']]],
-  ['Electricity', [['Current', 'I = Q / t'], ['Potential difference', 'V = E / Q'], ['Resistance', 'R = V / I'], ['Power', 'P = VI = I²R'], ['Electrical energy', 'E = VIt']]],
-  ['Circuits & induction', [['Series resistance', 'R = R₁ + R₂ + …'], ['Parallel resistance', '1/R = 1/R₁ + 1/R₂ + …'], ['Ideal transformer', 'Vₚ / Vₛ = Nₚ / Nₛ']]]
+  ['Chapter 1 — Making measurements', [
+    ['Density', 'ρ = \\frac{m}{V}'], ['Mass', 'm = ρV'], ['Volume', 'V = \\frac{m}{ρ}'],
+    ['Volume of a cuboid', 'V = length × width × height'],
+    ['Volume by displacement', 'Vobject = Vfinal − Vinitial'],
+    ['Average measurement', 'mean = \\frac{sum of measurements}{number of measurements}'],
+    ['Period of oscillation', 'T = \\frac{total time}{number of oscillations}']
+  ]],
+  ['Chapter 2 — Describing motion', [
+    ['Speed', 'v = \\frac{s}{t}'], ['Distance', 's = vt'], ['Time', 't = \\frac{s}{v}'],
+    ['Average speed', '\\frac{total distance}{total time}'],
+    ['Acceleration', 'a = \\frac{v − u}{t}'], ['Final velocity', 'v = u + at'],
+    ['Speed from graph', 'gradient of a distance–time graph'],
+    ['Acceleration from graph', 'gradient of a speed–time graph'],
+    ['Distance from graph', 'area under a speed–time graph']
+  ]],
+  ['Chapter 3 — Forces and motion', [
+    ['Weight', 'W = mg'], ['Gravitational field strength', 'g = \\frac{W}{m}'],
+    ['Resultant force (S)', 'F = ma'], ['Momentum (S)', 'p = mv'],
+    ['Change in momentum (S)', 'Δp = m(v − u)'],
+    ['Impulse (S)', 'J = FΔt = Δp'],
+    ['Rate of change of momentum (S)', 'F = \\frac{Δp}{Δt}'],
+    ['Conservation of momentum (S)', 'm₁u₁ + m₂u₂ = m₁v₁ + m₂v₂'],
+    ['Perpendicular vector resultant (S)', 'R = √(A² + B²)'],
+    ['Gravitational field strength on Earth', 'g ≈ 9.8 N kg⁻¹ (use 10 N kg⁻¹ if instructed)']
+  ]],
+  ['Chapter 4 — Turning effects', [
+    ['Moment of force', 'M = Fd (d is perpendicular distance from pivot)'],
+    ['Principle of moments', 'F₁d₁ = F₂d₂'],
+    ['Rotational equilibrium', 'ΣMclockwise = ΣManticlockwise'],
+    ['Translational equilibrium', 'ΣF = 0']
+  ]],
+  ['Chapter 5 — Forces and matter', [
+    ['Extension', 'x = l − l₀'],
+    ['Hooke’s law (S)', 'F = kx'], ['Spring constant (S)', 'k = \\frac{F}{x}'],
+    ['Pressure', 'p = \\frac{F}{A}'], ['Force', 'F = pA'],
+    ['Pressure difference in a liquid (S)', 'Δp = ρgΔh']
+  ]],
+  ['Chapter 6 — Energy stores and transfers', [
+    ['Kinetic energy (S)', 'Eₖ = ½mv²'],
+    ['Gravitational potential energy (S)', 'ΔEₚ = mgΔh (Eₚ = mgh)'],
+    ['Conservation of energy', 'Einput = Euseful + Ewasted'],
+    ['Efficiency (fraction)', 'η = \\frac{Euseful}{Einput}'],
+    ['Percentage energy efficiency', 'η = \\frac{Euseful}{Einput} × 100%'],
+    ['Percentage power efficiency', 'η = \\frac{Puseful}{Pinput} × 100%']
+  ]],
+  ['Chapter 7 — Energy resources', [
+    ['Numerical formulas', 'No new major formulas; efficiency equations are in Chapter 6.']
+  ]],
+  ['Chapter 8 — Work and power', [
+    ['Work done and energy transferred', 'W = Fd = ΔE (d is along the force)'],
+    ['Power', 'P = \\frac{W}{t} = \\frac{ΔE}{t}'],
+    ['Energy transferred', 'E = Pt'],
+    ['Watt', '1 W = 1 J s⁻¹']
+  ]],
+  ['Chapter 9 — The kinetic particle model of matter', [
+    ['Celsius to kelvin', 'T(K) = θ(°C) + 273'],
+    ['Kelvin to Celsius', 'θ(°C) = T(K) − 273'],
+    ['Boyle’s law (S)', 'pV = constant (fixed mass, constant temperature)'],
+    ['Pressure–volume relationship (S)', 'p₁V₁ = p₂V₂']
+  ]],
+  ['Chapter 10 — Thermal properties of matter', [
+    ['Specific heat capacity (S)', 'c = \\frac{ΔE}{mΔθ}'],
+    ['Thermal energy transferred (S)', 'ΔE = mcΔθ'],
+    ['Temperature change', 'Δθ = θ₂ − θ₁']
+  ]],
+  ['Chapter 11 — Thermal energy transfers', [
+    ['Numerical formulas', 'No new major numerical formulas.']
+  ]],
+  ['Chapter 12 — Sound', [
+    ['Speed of sound', 'v = \\frac{d}{t}'],
+    ['Distance to a reflector from an echo', 'd = \\frac{vt}{2}'],
+    ['Speed using frequency', 'v = fλ'], ['Frequency', 'f = \\frac{1}{T}'],
+    ['Speed of sound in air', 'approximately 330–340 m s⁻¹'],
+    ['Human hearing range', 'approximately 20 Hz to 20 000 Hz'],
+    ['Ultrasound', 'frequency above 20 000 Hz']
+  ]],
+  ['Chapter 13 — Light', [
+    ['Law of reflection', 'angle of incidence = angle of reflection'],
+    ['Refractive index (S)', 'n = \\frac{sin i}{sin r}'],
+    ['Refractive index using speed', 'n = \\frac{c}{v}'],
+    ['Critical angle (S)', 'n = \\frac{1}{sin c}'],
+    ['Critical angle (S)', 'c = sin⁻¹(\\frac{1}{n})'],
+    ['Magnification', '\\frac{image height}{object height}']
+  ]],
+  ['Chapter 14 — Properties of waves', [
+    ['Wave speed', 'v = fλ'], ['Frequency', 'f = \\frac{v}{λ}'],
+    ['Wavelength', 'λ = \\frac{v}{f}'], ['Frequency using period', 'f = \\frac{1}{T}'],
+    ['Period', 'T = \\frac{1}{f}'], ['Frequency using number of waves', 'f = \\frac{number of waves}{time}']
+  ]],
+  ['Chapter 15 — The electromagnetic spectrum', [
+    ['Electromagnetic wave speed', 'c = fλ'],
+    ['Frequency', 'f = \\frac{c}{λ}'], ['Wavelength', 'λ = \\frac{c}{f}'],
+    ['Distance travelled', 'd = ct'], ['Speed in a vacuum', 'c = 3.0 × 10⁸ m s⁻¹']
+  ]],
+  ['Chapter 16 — Magnetism', [
+    ['Numerical formulas', 'No new major numerical formulas.']
+  ]],
+  ['Chapter 17 — Static electricity', [
+    ['Numerical formulas', 'No new major numerical formulas.']
+  ]],
+  ['Chapter 18 — Electrical quantities', [
+    ['Electric current', 'I = \\frac{Q}{t}'], ['Electric charge', 'Q = It'],
+    ['Potential difference', 'V = \\frac{W}{Q}'],
+    ['Electromotive force', 'ε = \\frac{E}{Q}'],
+    ['Resistance and Ohm’s law', 'R = \\frac{V}{I}; V = IR; I = \\frac{V}{R}'],
+    ['Electrical power', 'P = IV = I²R = \\frac{V²}{R}'],
+    ['Electrical energy', 'E = IVt = Pt = QV'],
+    ['Electricity cost', 'energy used (kWh) × cost per kWh'],
+    ['Electrical energy consumption', 'energy (kWh) = power (kW) × time (h)'],
+    ['Resistance of a wire', 'R ∝ length; R ∝ \\frac{1}{area} (same material and temperature)'],
+    ['Current symbol and unit', 'I; ampere (A)'],
+    ['Potential difference symbol and unit', 'V; volt (V)'],
+    ['Resistance symbol and unit', 'R; ohm (Ω)'],
+    ['Charge symbol and unit', 'Q; coulomb (C)'],
+    ['Power symbol and unit', 'P; watt (W)'],
+    ['Energy symbol and unit', 'E; joule (J)'],
+    ['Time symbol and unit', 't; second (s)'],
+    ['Kilowatt-hour conversion', '1 kWh = 3.6 × 10⁶ J']
+  ]],
+  ['Chapter 19 — Electrical circuits', [
+    ['Series resistance', 'Rₜ = R₁ + R₂ + R₃ + …'],
+    ['Series current', 'Iₜ = I₁ = I₂ = I₃'],
+    ['Series potential difference', 'Vₜ = V₁ + V₂ + V₃'],
+    ['Parallel resistance', '\\frac{1}{Rₜ} = \\frac{1}{R₁} + \\frac{1}{R₂} + \\frac{1}{R₃} + …'],
+    ['Parallel current', 'Iₜ = I₁ + I₂ + I₃'],
+    ['Parallel potential difference', 'Vₜ = V₁ = V₂ = V₃'],
+    ['Two resistors in parallel', 'Rₜ = \\frac{R₁R₂}{R₁ + R₂}'],
+    ['N identical resistors in parallel', 'Rₜ = \\frac{R}{N}'],
+    ['Potential divider (S)', '\\frac{R₁}{R₂} = \\frac{V₁}{V₂}'],
+    ['Potential divider output (S)', 'Vout = Vin × \\frac{R₂}{R₁ + R₂} (output across R₂)']
+  ]],
+  ['Chapter 20 — Electromagnetic forces', [
+    ['Numerical formulas', 'No new major numerical formulas.']
+  ]],
+  ['Chapter 21 — Electromagnetic induction', [
+    ['Transformer equation', '\\frac{Vₚ}{Vₛ} = \\frac{Nₚ}{Nₛ}'],
+    ['Ideal transformer power (S)', 'VₚIₚ = VₛIₛ'],
+    ['Current ratio (S)', '\\frac{Iₚ}{Iₛ} = \\frac{Nₛ}{Nₚ}'],
+    ['Power loss in cables (S)', 'P = I²R'],
+    ['Transformer efficiency', 'η = \\frac{VₛIₛ}{VₚIₚ} × 100%']
+  ]],
+  ['Chapter 22 — The nuclear atom', [
+    ['Nucleon number', 'A = Z + N'],
+    ['Neutron number', 'N = A − Z'],
+    ['Proton number', 'Z = A − N'],
+    ['Electrons in a neutral atom', 'number of electrons = number of protons = Z'],
+    ['Nuclide notation', 'write A above and Z below, before the element symbol']
+  ]],
+  ['Chapter 23 — Radioactivity', [
+    ['Corrected count rate', 'measured count rate − background count rate'],
+    ['Activity', 'A = \\frac{number of decays}{time} (1 Bq = 1 decay per second)'],
+    ['Number of half-lives', 'n = \\frac{elapsed time}{half-life}'],
+    ['Remaining nuclei', 'N = N₀(½)ⁿ'],
+    ['Remaining activity', 'A = A₀(½)ⁿ'],
+    ['Half-life', 'T½ = \\frac{elapsed time}{number of half-lives}'],
+    ['Alpha decay', 'X(A, Z) → Y(A − 4, Z − 2) + ⁴₂He'],
+    ['Beta-minus decay', 'X(A, Z) → Y(A, Z + 1) + ⁰₋₁e'],
+    ['Gamma decay', 'X*(A, Z) → X(A, Z) + γ']
+  ]],
+  ['Chapter 24 — Earth and the Solar System', [
+    ['Circumference of a circular orbit', 'C = 2πr'],
+    ['Average orbital speed', 'v = \\frac{distance}{time} = \\frac{2πr}{T}'],
+    ['Orbital period', 'T = \\frac{2πr}{v}'],
+    ['Orbital radius', 'r = \\frac{vT}{2π}'],
+    ['Light travel time', 't = \\frac{d}{c}']
+  ]],
+  ['Chapter 25 — Stars and the Universe', [
+    ['Distance travelled by light', 'd = ct'],
+    ['Hubble’s constant (S)', 'H₀ = \\frac{v}{d}'],
+    ['Recession speed (S)', 'v = H₀d'],
+    ['Distance of a galaxy (S)', 'd = \\frac{v}{H₀}'],
+    ['Estimated age of the Universe (S)', 't ≈ \\frac{1}{H₀}'],
+    ['Light-year', '1 ly ≈ 9.46 × 10¹⁵ m'],
+    ['Hubble constant', 'H₀ ≈ 2.2 × 10⁻¹⁸ s⁻¹']
+  ]],
+  ['Useful unit conversions', [
+    ['Length', '1 km = 1000 m; 1 cm = 0.01 m; 1 mm = 10⁻³ m'],
+    ['Small lengths', '1 μm = 10⁻⁶ m; 1 nm = 10⁻⁹ m'],
+    ['Area and volume', '1 cm² = 10⁻⁴ m²; 1 cm³ = 10⁻⁶ m³; 1 L = 10⁻³ m³'],
+    ['Mass and density', '1 g = 10⁻³ kg; 1 g cm⁻³ = 1000 kg m⁻³'],
+    ['Time and speed', '1 h = 3600 s; 1 m s⁻¹ = 3.6 km h⁻¹'],
+    ['Energy', '1 kJ = 1000 J; 1 MJ = 10⁶ J'],
+    ['Power', '1 kW = 1000 W; 1 MW = 10⁶ W'],
+    ['Pressure', '1 Pa = 1 N m⁻²'],
+    ['Current', '1 mA = 10⁻³ A'],
+    ['Frequency', '1 kHz = 10³ Hz; 1 MHz = 10⁶ Hz; 1 GHz = 10⁹ Hz']
+  ]]
 ];
+const formulaFractionPattern=/\\frac\{([^{}]+)\}\{([^{}]+)\}/g;
+function formatFormula(eq){
+  let html='',lastIndex=0;
+  for(const match of eq.matchAll(formulaFractionPattern)){
+    html+=escapeHTML(eq.slice(lastIndex,match.index));
+    const numerator=escapeHTML(match[1]),denominator=escapeHTML(match[2]);
+    html+=`<span class="formula-fraction" role="math" aria-label="${numerator} over ${denominator}"><span>${numerator}</span><span>${denominator}</span></span>`;
+    lastIndex=match.index+match[0].length;
+  }
+  return html+escapeHTML(eq.slice(lastIndex));
+}
 function fillFormulas() {
-  $('formula-groups').innerHTML = formulas.map(([title, eqs]) => `<section class="formula-group"><h3>${escapeHTML(title)}</h3>${eqs.map(([name, eq]) => `<p><span>${escapeHTML(name)}</span><strong>${escapeHTML(eq)}</strong></p>`).join('')}</section>`).join('');
+  $('formula-groups').innerHTML = formulas.map(([title, eqs]) => {
+    const diagram=formulaDiagramFor(title);
+    return `<section class="formula-group"><h3>${escapeHTML(title)}</h3>${eqs.map(([name, eq]) => `<p><span>${escapeHTML(name)}</span><strong>${formatFormula(eq)}</strong></p>`).join('')}${diagram?`<div class="formula-diagrams">${diagram}</div>`:''}</section>`;
+  }).join('');
 }
 
 const svgBase = (inner, caption) => `<figure><svg viewBox="0 0 640 250" role="img" aria-label="${escapeHTML(caption)}" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="640" height="250" rx="12" fill="#f7fbfc"/>${inner}</svg><figcaption>${escapeHTML(caption)} · Schematic only.</figcaption></figure>`;
@@ -1121,6 +1320,43 @@ function visualFor(key) {
   if (key === 'magnetic-field') return svgBase('<rect x="140" y="95" width="80" height="70" rx="10" fill="#df6b52"/><rect x="220" y="95" width="80" height="70" rx="10" fill="#4b78d1"/><path d="M110 90 C100 55 340 55 330 90" fill="none" stroke="#6c8294" stroke-width="3"/><path d="M108 170 C100 205 340 205 332 170" fill="none" stroke="#6c8294" stroke-width="3"/><path d="M112 112 C145 72 296 72 328 112" fill="none" stroke="#6c8294" stroke-width="3"/><path d="M112 148 C145 188 296 188 328 148" fill="none" stroke="#6c8294" stroke-width="3"/>' + svgText(170, 137, 'N', 28, '#fff') + svgText(248, 137, 'S', 28, '#fff') + svgText(350, 116, 'field lines'), 'Magnetic field lines from N to S');
   if (key === 'orbit') return svgBase('<circle cx="320" cy="125" r="34" fill="#f6b63c"/><ellipse cx="320" cy="125" rx="185" ry="70" fill="none" stroke="#8fa8b7" stroke-width="3"/><circle cx="484" cy="124" r="13" fill="#4d89d6"/>' + svgText(305, 131, 'Sun', 20) + svgText(466, 154, 'planet') + svgText(160, 57, 'Orbital path'), 'Simplified orbit around the Sun');
   return svgBase(axis + '<path d="M82 201 L410 54 L552 54" fill="none" stroke="#0b85a6" stroke-width="5" stroke-linecap="round"/>' + svgText(15, 23, 'Physics concept') + svgText(490, 226, 'Progress'), 'Generic concept sketch');
+}
+
+function formulaDiagramFor(title){
+  if(title==='Chapter 2 — Describing motion')return visualFor('distance-graph')+visualFor('speed-graph');
+  if(title==='Chapter 3 — Forces and motion'){
+    const vectors='<path d="M170 190 H455 M170 190 V50" stroke="#66808d" stroke-width="3"/><path d="M170 190 H420 M410 183 L422 190 410 197" stroke="#1683a0" stroke-width="5"/><path d="M420 190 V72 M413 82 420 70 427 82" stroke="#d08a28" stroke-width="5"/><path d="M170 190 L420 72 M405 76 422 70 417 87" stroke="#3074ba" stroke-width="5"/>'+svgText(290,216,'A')+svgText(433,142,'B')+svgText(300,112,'R');
+    return svgBase(vectors,'Perpendicular vectors A and B combine to give resultant R');
+  }
+  if(title==='Chapter 4 — Turning effects'){
+    const lever='<path d="M80 120 H560" stroke="#315873" stroke-width="9" stroke-linecap="round"/><path d="M320 125 L270 205 H370 Z" fill="#d9e8e8" stroke="#315873" stroke-width="3"/><path d="M160 35 V105 M152 93 160 108 168 93 M480 35 V105 M472 93 480 108 488 93" stroke="#d06b45" stroke-width="4"/><path d="M160 155 V175 M320 155 V175 M480 155 V175 M160 166 H320 M320 166 H480" stroke="#a9802b" stroke-width="2"/>'+svgText(145,27,'F₁')+svgText(465,27,'F₂')+svgText(225,158,'d₁')+svgText(385,158,'d₂')+svgText(298,224,'pivot');
+    return svgBase(lever,'Lever showing force distances measured from a pivot');
+  }
+  if(title==='Chapter 5 — Forces and matter'){
+    const pressure='<rect x="215" y="67" width="210" height="90" rx="8" fill="#dcecef" stroke="#315873" stroke-width="3"/><path d="M270 25 V58 M262 46 270 61 278 46 M320 25 V58 M312 46 320 61 328 46 M370 25 V58 M362 46 370 61 378 46" stroke="#d06b45" stroke-width="4"/><path d="M165 174 H475 M190 182 V199 M450 182 V199" stroke="#315873" stroke-width="3"/>'+svgText(300,121,'F')+svgText(298,224,'contact area A')+svgText(285,43,'force on surface');
+    return svgBase(pressure,'Pressure is force distributed over a contact area');
+  }
+  if(title==='Chapter 6 — Energy stores and transfers'){
+    const energy='<rect x="35" y="85" width="170" height="75" rx="12" fill="#e6f0e2" stroke="#71947b" stroke-width="3"/><rect x="395" y="42" width="195" height="65" rx="12" fill="#e2eff7" stroke="#4d82a6" stroke-width="3"/><rect x="395" y="142" width="195" height="65" rx="12" fill="#f8ebdf" stroke="#c28c54" stroke-width="3"/><path d="M205 122 H350 M338 113 352 122 338 131 M350 122 V74 H385 M350 122 V174 H385 M374 65 388 74 374 83 M374 165 388 174 374 183" fill="none" stroke="#536f79" stroke-width="4"/>'+svgText(60,119,'Input energy')+svgText(427,80,'Useful output')+svgText(435,181,'Wasted energy');
+    return svgBase(energy,'Input energy is transferred into useful and wasted outputs');
+  }
+  if(title==='Chapter 9 — The kinetic particle model of matter'){
+    const graph='<path d="M95 205 H555 M95 205 V35" stroke="#557083" stroke-width="3"/><path d="M89 44 95 30 101 44 M548 199 562 205 548 211" stroke="#35556c" stroke-width="2" fill="none"/><path d="M125 54 C180 78 214 121 275 151 S414 189 520 198" fill="none" stroke="#0b85a6" stroke-width="5"/>'+svgText(52,25,'Pressure p')+svgText(501,231,'Volume V')+svgText(300,86,'pV = constant');
+    return svgBase(graph,'Boyle’s law: pressure decreases as volume increases at constant temperature');
+  }
+  if(title==='Chapter 13 — Light')return visualFor('reflection');
+  if(title==='Chapter 14 — Properties of waves')return visualFor('wave');
+  if(title==='Chapter 19 — Electrical circuits'){
+    const circuits='<path d="M35 55 H95 M155 55 H225 V190 H35 V55 M335 55 H565 V190 H335 V55 M335 115 H565" fill="none" stroke="#315873" stroke-width="4"/><rect x="95" y="42" width="60" height="26" rx="3" fill="#fff" stroke="#315873" stroke-width="3"/><rect x="400" y="42" width="90" height="26" rx="3" fill="#fff" stroke="#315873" stroke-width="3"/><rect x="400" y="102" width="90" height="26" rx="3" fill="#fff" stroke="#315873" stroke-width="3"/><path d="M95 184 V169 M95 201 V184 M110 174 V195" stroke="#315873" stroke-width="3"/><path d="M395 184 V169 M395 201 V184 M410 174 V195" stroke="#315873" stroke-width="3"/>'+svgText(95,29,'Series')+svgText(405,29,'Parallel')+svgText(112,60,'R₁')+svgText(425,60,'R₁')+svgText(425,120,'R₂');
+    return svgBase(circuits,'Series and parallel resistor circuit arrangements');
+  }
+  if(title==='Chapter 21 — Electromagnetic induction'){
+    const transformer='<rect x="215" y="35" width="210" height="180" rx="8" fill="none" stroke="#72838a" stroke-width="8"/><rect x="270" y="67" width="100" height="116" fill="#dce8e7" stroke="#72838a" stroke-width="3"/><path d="M130 75 C95 75 95 95 130 95 S165 115 130 115 S95 135 130 135 S165 155 130 155 S95 175 130 175 M510 95 C475 95 475 115 510 115 S545 135 510 135 S475 155 510 155" fill="none" stroke="#24859b" stroke-width="5"/>'+svgText(48,55,'Primary')+svgText(442,75,'Secondary')+svgText(65,207,'Np, Vp, Ip')+svgText(440,207,'Ns, Vs, Is')+svgText(285,128,'Iron core');
+    return svgBase(transformer,'Transformer with primary and secondary coils around an iron core');
+  }
+  if(title==='Chapter 23 — Radioactivity')return visualFor('half-life');
+  if(title==='Chapter 24 — Earth and the Solar System')return visualFor('orbit');
+  return '';
 }
 
 function toast(msg) {
