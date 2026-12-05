@@ -417,6 +417,12 @@ body.page-ink-panning .study-card,body.page-ink-panning .content-area{cursor:gra
 body.page-ink-armed .content-area .paper-image-open{cursor:crosshair}
 body.page-ink-eraser .content-area .paper-image-open{cursor:cell}
 body.page-ink-panning .content-area .paper-image-open{cursor:grab}
+body.page-ink-pen .study-card,body.page-ink-pen .content-area,
+body.page-ink-pen .content-area .paper-image-open{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='m4 28 5-1 17-17a3 3 0 0 0-4-4L5 23z' fill='%23df442d' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='m4 28 5-1 17-17a3 3 0 0 0-4-4L5 23z' fill='none' stroke='%23242a2a' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='m19 8 5 5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") 4 28,crosshair}
+body.page-ink-highlighter .study-card,body.page-ink-highlighter .content-area,
+body.page-ink-highlighter .content-area .paper-image-open{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='m4 23 14-14 8 8-14 14H4z' fill='%23f4cf4f' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='m4 23 14-14 8 8-14 14H4z' fill='none' stroke='%23242a2a' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='m8 27 14-14' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") 4 28,crosshair}
+body.page-ink-eraser .study-card,body.page-ink-eraser .content-area,
+body.page-ink-eraser .content-area .paper-image-open{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='m7 25-3-3a3 3 0 0 1 0-4L17 5a3 3 0 0 1 4 0l7 7a3 3 0 0 1 0 4l-9 9H7Z' fill='%23f6f6f6' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='m7 25-3-3a3 3 0 0 1 0-4L17 5a3 3 0 0 1 4 0l7 7a3 3 0 0 1 0 4l-9 9H7Z' fill='none' stroke='%23242a2a' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='m8 25 12-12' fill='none' stroke='%23242a2a' stroke-width='1.5'/%3E%3C/svg%3E") 16 16,cell}
 /* Remove image-specific annotators and preview ink. */
 .picture-annotate,.inline-annotation-toolbar,.annotation-preview-canvas{display:none!important}
 .page-annotation-dock{position:fixed;z-index:1450;width:54px;height:54px;touch-action:none;user-select:none}

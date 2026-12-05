@@ -945,6 +945,8 @@ function syncInkUI(){
   const tool=pageInkUI().tool;
   document.body.classList.toggle('page-ink-armed',pageInkRuntime.active&&tool!=='hand');
   document.body.classList.toggle('page-ink-panning',pageInkRuntime.active&&tool==='hand');
+  document.body.classList.toggle('page-ink-pen',pageInkRuntime.active&&tool==='pen');
+  document.body.classList.toggle('page-ink-highlighter',pageInkRuntime.active&&tool==='highlighter');
   document.body.classList.toggle('page-ink-eraser',pageInkRuntime.active&&tool==='eraser');
   for(const b of document.querySelectorAll('#page-annotation-dock [data-ink-tool]')){
     const on=b.dataset.inkTool===tool;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));
