@@ -245,13 +245,6 @@ function updateChapters() {
   $('p4-bank-select').value = state.p4bank;
   $('p6-bank-select').value = state.p6bank;
   $('search-input').value = state.search;
-  syncPaperSearchInputs();
-}
-
-function syncPaperSearchInputs() {
-  ['p2-paper-search', 'p4-paper-search', 'p6-paper-search', 'search-input'].forEach(id => {
-    if ($(id)) $(id).value = state.search;
-  });
 }
 
 function switchPaper(paper) {
@@ -259,7 +252,6 @@ function switchPaper(paper) {
   state.mode = 'all';
   state.chapter = 'all';
   state.search = '';
-  syncPaperSearchInputs();
   seconds = timerTotalSeconds();
   if (timerInterval) {
     clearInterval(timerInterval);
@@ -271,7 +263,7 @@ function switchPaper(paper) {
 }
 
 function render() {
-  syncPaperSearchInputs();
+  $('search-input').value = state.search;
   const p2 = state.paper === 'p2';
   const p4 = state.paper === 'p4';
   const p6 = state.paper === 'p6';
@@ -333,7 +325,6 @@ function render() {
     $('filter-count').textContent = `${visibleQs().length} questions`;
     $('completed-indicator').textContent = `${countChecked()}/${bankQuestions().length}`;
     $('completed-progress').style.width = `${100 * countChecked() / Math.max(bankQuestions().length, 1)}%`;
-    $('toolbar-status').textContent = `${countCorrect()} correct of ${countChecked()} checked`;
     renderNav(...activeItem());
     const [items, q] = activeItem();
     if (!q) return renderEmpty('No matching questions found.');
@@ -349,7 +340,6 @@ function render() {
     $('filter-count').textContent = `${visibleQs().length} questions · ${theoryPartCount()} matching subquestions`;
     $('completed-indicator').textContent = `${theoryCompleted()}/${theoryPartCount()}`;
     $('completed-progress').style.width = `${100 * theoryCompleted() / Math.max(theoryPartCount(), 1)}%`;
-    $('toolbar-status').textContent = `${chosenPaper} · ${structured.length} questions · ${maximumMarks} marks`;
     renderNav(...activeItem());
     const [items, t] = activeItem();
     if (!t) return renderEmpty('No matching exercises found.');
@@ -358,7 +348,6 @@ function render() {
     $('filter-count').textContent = 'Paper 6';
     $('completed-indicator').textContent = 'Soon';
     $('completed-progress').style.width = '0%';
-    $('toolbar-status').textContent = 'Alternative to Practical is coming soon';
     $('question-nav').innerHTML = '<p class="nav-empty">Paper 6 practical content will be added in the next version.</p>';
   }
   if (state.paper !== 'p4' && state.paper !== 'p6') $('theory-exam-banner').hidden = true;
@@ -462,7 +451,6 @@ function renderEmpty(msg) {
   if (state.paper === 'p2') {
     $('question-text').textContent = msg;
     $('question-flag').hidden=true;
-    $('p2-source-links').innerHTML = '';
     $('question-visual').hidden = true;
     $('answer-list').innerHTML = '';
     $('answer-feedback').hidden = true;
@@ -470,7 +458,6 @@ function renderEmpty(msg) {
   } else if (state.paper === 'p4' || state.paper === 'p6') {
     $('theory-title').textContent = msg;
     $('theory-flag').hidden=true;
-    $('p4-source-links').innerHTML = '';
     $('theory-context').textContent = 'Change your filters to see exercises.';
     $('theory-parts').innerHTML = '';
   }
@@ -507,6 +494,12 @@ function trimQuestionScanMargins(img) {
   right=Math.min(width-1,right+padding);bottom=Math.min(height-1,bottom+padding);
   const cropWidth=right-left+1,cropHeight=bottom-top+1;
   if(cropWidth>=width*.92&&cropHeight>=height*.92)return false;
+  return applyPaperScanCrop(figure,left,top,right,bottom,width,height);
+}
+
+function applyPaperScanCrop(figure,left,top,right,bottom,width,height) {
+  const cropWidth=right-left+1,cropHeight=bottom-top+1;
+  if(cropWidth>=width*.92&&cropHeight>=height*.92)return false;
   const position=(start,cropSize,fullSize)=>fullSize>cropSize
     ? `${Math.max(0,Math.min(100,start/(fullSize-cropSize)*100)).toFixed(2)}%`
     : '50%';
@@ -516,16 +509,77 @@ function trimQuestionScanMargins(img) {
   return true;
 }
 
+function trimSubpartScreenshot(img) {
+  if(!img.isConnected||!img.naturalWidth||!img.naturalHeight)return false;
+  const figure=img.closest('.paper-scan');
+  if(!figure||figure.classList.contains('paper-scan-cropped'))return false;
+  const width=img.naturalWidth,height=img.naturalHeight;
+  if(height<400)return false;
+  const canvas=document.createElement('canvas');
+  canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  if(!ctx)return false;
+  ctx.drawImage(img,0,0);
+  const pixels=ctx.getImageData(0,0,width,height).data;
+  const rowThreshold=Math.max(3,Math.floor(width*.002));
+  const activeRows=[];
+  for(let y=0;y<height;y++){
+    let count=0,left=width,right=-1;
+    for(let x=0;x<width;x++){
+      const i=(y*width+x)*4;
+      if(pixels[i]<245||pixels[i+1]<245||pixels[i+2]<245){
+        count++;left=Math.min(left,x);right=x;
+      }
+    }
+    if(count>=rowThreshold)activeRows.push({y,left,right});
+  }
+  const minimumGap=Math.max(64,Math.floor(height*.15));
+  let largestGap=minimumGap-1,gapAfter=-1;
+  for(let i=1;i<activeRows.length;i++){
+    const gap=activeRows[i].y-activeRows[i-1].y-1;
+    if(gap>largestGap){largestGap=gap;gapAfter=i-1;}
+  }
+  if(gapAfter<0)return false;
+  const firstPartRows=activeRows.slice(0,gapAfter+1);
+  let left=width,right=-1;
+  for(const row of firstPartRows){
+    left=Math.min(left,row.left);right=Math.max(right,row.right);
+  }
+  const top=firstPartRows[0].y;
+  const bottom=firstPartRows[firstPartRows.length-1].y;
+  const padding=Math.max(10,Math.round(Math.min(right-left+1,bottom-top+1)*.02));
+  return applyPaperScanCrop(
+    figure,
+    Math.max(0,left-padding),
+    Math.max(0,top-padding),
+    Math.min(width-1,right+padding),
+    Math.min(height-1,bottom+padding),
+    width,
+    height
+  );
+}
+
 function renderMCQ(items, q) {
   const idx = items.indexOf(q);
   const r = state.responses[q.id] || {};
   $('question-position').textContent = state.bank === 'all' ? `Quiz Q${questionNumber.get(q.id)} of ${questions.length} · Paper Q${q.originalNumber}` : `Quiz Q${q.originalNumber || idx+1} of ${items.length}`;
-  $('question-chapter').textContent = `${q.sourcePaper || 'Past paper'} · Chapter ${q.chapter}`;
+  $('question-chapter').textContent = `Chapter ${q.chapter}`;
   $('question-skill').textContent = (q.skill || 'Concept').toUpperCase();
   $('question-progress-fill').style.width = `${100 * (idx + 1) / Math.max(items.length, 1)}%`;
-  $('question-text').textContent = q.question;
+  const heading = $('question-text');
+  const paperCode = q.sourcePaper || q.set;
+  const originalScanHeading = `${paperCode} · Question ${q.originalNumber} (original scan)`;
+  if (q.question === originalScanHeading) {
+    const sourceLink = createQuestionPaperLink(q, paperCode, 'question-paper-code-link');
+    if (sourceLink) {
+      heading.replaceChildren(sourceLink, document.createTextNode(q.question.slice(paperCode.length)));
+    } else {
+      heading.textContent = q.question;
+    }
+  } else {
+    heading.textContent = q.question;
+  }
   syncQuestionFlag('question-flag',q.id);
-  renderSourceLinks('p2-source-links', q);
 
   let diagram = '';
   if (q.sourceImage) {
@@ -536,12 +590,22 @@ function renderMCQ(items, q) {
     const previewCropStyle = hasPreviewCrop
       ? ` style="--preview-aspect-ratio:${aspectRatio};--preview-position:${position}"`
       : '';
-    diagram = `<figure class="paper-scan image-annotatable${hasPreviewCrop ? ' paper-scan-cropped' : ''}"${previewCropStyle}><div class="paper-image-open" data-annotation-key="p2:${escapeHTML(q.id)}"><img src="${escapeHTML(q.sourceImage)}" alt="Question ${q.originalNumber}, original Cambridge examination wording, answer choices and diagrams, page ${q.sourcePage}"></div><figcaption>${escapeHTML(q.sourcePaper)} · page ${q.sourcePage} · Question ${q.originalNumber}</figcaption></figure>`;
+    diagram = `<figure class="paper-scan image-annotatable${hasPreviewCrop ? ' paper-scan-cropped' : ''}"${previewCropStyle}><div class="paper-image-open" data-annotation-key="p2:${escapeHTML(q.id)}"><img src="${escapeHTML(q.sourceImage)}" alt="Question ${q.originalNumber}, original Cambridge examination wording, answer choices and diagrams, page ${q.sourcePage}"></div><figcaption class="paper-source-caption"></figcaption></figure>`;
   } else if (q.visual) {
     diagram = visualFor(q.visual);
   }
   $('question-visual').hidden = !diagram;
   $('question-visual').innerHTML = diagram;
+  const sourceCaption = $('question-visual').querySelector('.paper-source-caption');
+  if (sourceCaption) {
+    if (q.question !== originalScanHeading) {
+      const sourceLink = createQuestionPaperLink(q, paperCode, 'paper-source-link');
+      if (sourceLink) sourceCaption.append(sourceLink);
+      else sourceCaption.append(document.createTextNode(paperCode));
+      sourceCaption.append(document.createTextNode(' · '));
+    }
+    sourceCaption.append(document.createTextNode(`page ${docPage(q)} · Question ${q.originalNumber}`));
+  }
   const scanImage=$('question-visual').querySelector('.paper-scan:not(.paper-scan-cropped) img');
   if(scanImage){
     const trimPreview=()=>{
@@ -590,6 +654,7 @@ function renderMCQ(items, q) {
     feedback.hidden = false;
     feedback.className = 'feedback';
     feedback.innerHTML = '<div class="feedback-header">✓ Question withdrawn by Cambridge</div><p>The published mark scheme lists this question as <strong>Question Discounted</strong>. One mark is credited automatically; no answer selection is required.</p>';
+    appendAnswerSourceLinks(feedback, q);
     return;
   }
   if (r.checked) {
@@ -612,6 +677,7 @@ function renderMCQ(items, q) {
         ${explanationDiagramHTML(q)}
         <p class="explain-note">${correct ? 'Well done — review the explanation to lock in the idea.' : 'Review the reasoning, then try the next question.'}</p>
       </div>`;
+    appendAnswerSourceLinks(feedback, q);
   } else {
     feedback.hidden = true;
     feedback.innerHTML = '';
@@ -691,12 +757,11 @@ function renderTheory(items, t) {
   const isLast=matchIndex===matched.length-1;
   const isFirst=matchIndex===0;
   $('theory-position').textContent=structuredBank()==='all' ? `${state.paper === 'p6' ? 'Paper 6' : 'Paper 4'} · ${matchIndex+1} of ${matched.length} · ${label}` : `Subquestion ${matchIndex+1} of ${matched.length} · ${label}`;
-  $('theory-chapter').textContent=`${t.sourcePaper} · Chapter ${chapterOfPart(t,part)}`;
+  $('theory-chapter').textContent=`Chapter ${chapterOfPart(t,part)}`;
   $('theory-marks').textContent=`${part.marks} mark${part.marks===1?'':'s'}`;
   $('theory-title').textContent=label;
   syncQuestionFlag('theory-flag',t.id);
   $('theory-context').hidden = true;
-  renderSourceLinks('p4-source-links', t);
   $('theory-progress-fill').style.width = `${100 * (matchIndex+1) / Math.max(matched.length,1)}%`;
   const subNav = $('theory-part-nav');
   subNav.innerHTML = '';
@@ -737,7 +802,7 @@ function renderTheory(items, t) {
       <div class="paper-image-open" data-annotation-key="${state.paper}:${escapeHTML(t.id)}:${escapeHTML(part.label)}:qp">
         <img src="${escapeHTML(imgSrc)}" alt="Only the original Cambridge question ${escapeHTML(label)} and any relevant shared setup" loading="eager">
       </div>
-      <figcaption>${escapeHTML(t.sourcePaper)} · ${escapeHTML(label)} · Use the floating pencil to annotate this page</figcaption>
+      <figcaption class="paper-source-caption"></figcaption>
       
     </figure>` : `<div class="part-flow-heading">1. Question ${escapeHTML(label)}</div><p>${escapeHTML(rawPrompt)}</p>`;
   node.innerHTML = `${screenshot}
@@ -754,6 +819,21 @@ function renderTheory(items, t) {
       <div class="subpart-mark-row"></div>
     </div>`;
   target.appendChild(node);
+  const subpartImage=node.querySelector('.subpart-original img');
+  if(state.paper==='p6'&&subpartImage){
+    const trim=()=>{
+      if(trimSubpartScreenshot(subpartImage))requestAnimationFrame(refreshPageInkCanvas);
+    };
+    if(subpartImage.complete)trim();
+    else subpartImage.addEventListener('load',trim,{once:true});
+  }
+  const theorySourceCaption = node.querySelector('.paper-source-caption');
+  if (theorySourceCaption) {
+    const sourceLink = createQuestionPaperLink(t, t.sourcePaper || t.set, 'paper-source-link');
+    if (sourceLink) theorySourceCaption.append(sourceLink);
+    theorySourceCaption.append(document.createTextNode(` · page ${docPage(t)} · ${label} · Use the floating pencil to annotate this page`));
+  }
+  appendAnswerSourceLinks(node.querySelector('.subpart-feedback'), t);
   const answerField=node.querySelector('#theory-current-answer');
   if(answerField)answerField.addEventListener('input',e=>{
     const current = state.theoryAnswers[key] || {};
@@ -783,7 +863,7 @@ function renderTheory(items, t) {
         </figure>`;
 
     } else {
-      shot.innerHTML = `<p class="subpart-ms-unavailable">Official MS screenshot is not bundled for this subquestion. The written guidance above is provided for practice; use the Original MS link to check the published scheme where available.</p>`;
+      shot.innerHTML = `<p class="subpart-ms-unavailable">Official MS screenshot is not bundled for this subquestion. Use the original mark-scheme PDF link below.</p>`;
     }
     const markNode = node.querySelector('.subpart-mark-row');
     if (isNumber) {
@@ -821,21 +901,19 @@ function checkNumber(text, target) {
 
 const exactSourcePages = window.PHYSICS_SOURCE_PAGES || {};
 const pdfBlobCache = new Map();
-function docPage(item, type) {
-  if (type === 'qp') {
-    if (state.paper === 'p2') return Number(item.sourcePage) || 1;
-    if (state.paper === 'p6') return Number(item.parts.find(p=>p.label===structuredPart())?.sourcePage) || Number(exactSourcePages[item.set]?.[String(item.originalNumber)]?.qp) || 1;
-    return Number(exactSourcePages[item.set]?.[String(item.originalNumber)]?.qp) || 1;
-  }
-  if (state.paper === 'p2') return Number(item.originalNumber) <= 28 ? 2 : 3;
-  if (state.paper === 'p6') return Number(item.parts.find(p=>p.label===structuredPart())?.markSchemePage) || null;
-  const page = exactSourcePages[item.set]?.[String(item.originalNumber)]?.ms;
-  return Number(page) || null; // Do not invent an unverified mark-scheme page.
+function docPage(item) {
+  if (state.paper === 'p2') return Number(item.sourcePage) || 1;
+  if (state.paper === 'p6') return Number(item.parts.find(p=>p.label===structuredPart())?.sourcePage) || Number(exactSourcePages[item.set]?.[String(item.originalNumber)]?.qp) || 1;
+  return Number(exactSourcePages[item.set]?.[String(item.originalNumber)]?.qp) || 1;
+}
+function markSchemePage(item) {
+  const page = Number(exactSourcePages[item.set]?.[String(item.originalNumber)]?.ms);
+  return Number.isInteger(page) && page > 0 ? page : null;
 }
 function openPdfAtPage(source, page, filename) {
   if (!source) return;
   if (window.PHYSICS_COMPACT_PDF_MODE && source.startsWith('assets/')) {
-    toast('Original PDF is in the editable ZIP. All question and mark-scheme images work offline here.');
+    toast('Original PDF is in the editable ZIP. Question images work offline here.');
     return;
   }
   // The editable build opens a normal PDF URL with #page=N.
@@ -856,28 +934,55 @@ function openPdfAtPage(source, page, filename) {
   const pageFragment = Number.isInteger(Number(page)) && Number(page)>0 ? '#page='+Number(page) : '';
   const tab = window.open(url.replace(/#.*$/, '') + pageFragment, '_blank');
   if (tab) { try { tab.opener = null; } catch(e) {} }
-  else toast('Allow pop-ups to open the original PDF at its question page.');
+  else toast('Allow pop-ups to open the PDF at its linked page.');
 }
-function renderSourceLinks(targetId, item) {
-  const box = $(targetId);
+function createSourceDocumentLink(item, type, label, className) {
   const source = sources[item?.set];
-  if (!source) { box.innerHTML=''; return; }
-  const qpPage = docPage(item,'qp');
-  const msPage = docPage(item,'ms');
-  box.innerHTML = '<button type="button" class="source-link source-qp"></button><button type="button" class="source-link source-ms"></button>';
-  const qp = box.querySelector('.source-qp'), ms = box.querySelector('.source-ms');
-  qp.textContent = window.PHYSICS_COMPACT_PDF_MODE && source.qp?.startsWith('assets/') ? 'Original QP · PDF in ZIP' : `Original QP · page ${qpPage} ↗`;
-  ms.textContent = window.PHYSICS_COMPACT_PDF_MODE && source.ms?.startsWith('assets/') ? 'Original MS · PDF in ZIP' : msPage ? `Original MS · page ${msPage} ↗` : 'Original MS · PDF ↗';
-  qp.title = `Open question ${item.originalNumber} in its original question paper, page ${qpPage}`;
-  ms.title = msPage ? `Open the original mark scheme at page ${msPage} for question ${item.originalNumber}` : 'Open external published mark scheme; per-question page could not be verified';
-  qp.addEventListener('click',()=>openPdfAtPage(source.qp,qpPage,source.qpFilename));
-  ms.addEventListener('click',()=>openPdfAtPage(source.ms,msPage,source.msFilename));
-  if (/^https?:/i.test(source.ms)) {
-    const span=document.createElement('span');
-    span.className='source-online-note';
-    span.textContent=msPage ? 'Online MS · needs internet' : 'External MS · page not verified';
-    box.appendChild(span);
+  const sourceUrl = source?.[type];
+  if (!sourceUrl) return null;
+  const page = type === 'qp' ? docPage(item) : markSchemePage(item);
+  const link=document.createElement('a');
+  link.className=className;
+  link.textContent=label;
+  link.title=`Open ${type === 'qp' ? 'question paper' : 'mark scheme'} for ${item.sourcePaper || item.set}, question ${item.originalNumber}${page ? `, page ${page}` : ''}`;
+  if(sourceUrl.startsWith('data:')||(window.PHYSICS_COMPACT_PDF_MODE&&sourceUrl.startsWith('assets/'))){
+    link.href='#';
+    link.addEventListener('click',event=>{
+      event.preventDefault();
+      openPdfAtPage(sourceUrl,page,source[`${type}Filename`]);
+    });
+  }else{
+    link.href=`${sourceUrl.replace(/#.*$/,'')}${page ? `#page=${page}` : ''}`;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
   }
+  return link;
+}
+
+function createQuestionPaperLink(item, label, className) {
+  return createSourceDocumentLink(item, 'qp', label, className);
+}
+
+function createMarkSchemeLink(item, label, className) {
+  return createSourceDocumentLink(item, 'ms', label, className);
+}
+
+function appendAnswerSourceLinks(container, item) {
+  if (!container) return;
+  const questionPage = docPage(item);
+  const schemePage = markSchemePage(item);
+  const links = [
+    createQuestionPaperLink(item, `Open original question · page ${questionPage}`, 'feedback-question-link'),
+    createMarkSchemeLink(item, `Open original mark scheme${schemePage ? ` · page ${schemePage}` : ''}`, 'feedback-mark-scheme-link')
+  ].filter(Boolean);
+  if (!links.length) return;
+  const wrapper = document.createElement('p');
+  wrapper.className = 'feedback-source-link';
+  links.forEach((link, index) => {
+    if (index) wrapper.append(document.createTextNode(' · '));
+    wrapper.append(link);
+  });
+  container.append(wrapper);
 }
 
 // Whole-page annotations overlay the existing content without catching pointer events.
@@ -1607,22 +1712,6 @@ function initEvents() {
  $('bank-select').addEventListener('change', e => { state.bank = e.target.value; state.chapter = 'all'; state.search = ''; const first = bankQuestions()[0]; if (first) state.qid = first.id; save(); updateChapters(); render(); });
   $('topic-select').addEventListener('change', e => { state.chapter = e.target.value; save(); render(); });
   $('search-input').addEventListener('input', e => { state.search = e.target.value; save(); render(); });
-  ['p2-paper-search', 'p4-paper-search', 'p6-paper-search'].forEach(id => {
-    $(id).addEventListener('input', e => {
-      state.search = e.target.value;
-      syncPaperSearchInputs();
-      save();
-      render();
-    });
-  });
-  document.querySelectorAll('[data-clear-paper-search]').forEach(button => {
-    button.addEventListener('click', () => {
-      state.search = '';
-      syncPaperSearchInputs();
-      save();
-      render();
-    });
-  });
   $('clear-filters').addEventListener('click', () => { state.chapter = 'all'; state.search = ''; state.mode = 'all'; updateChapters(); save(); render(); });
   [['nav-all', 'all'], ['nav-unanswered', 'unanswered'], ['nav-review', 'wrong']].forEach(([id, val]) => $(id).addEventListener('click', () => { state.mode = val; save(); render(); }));
   $('question-flag').addEventListener('click',()=>toggleQuestionFlag(state.qid));

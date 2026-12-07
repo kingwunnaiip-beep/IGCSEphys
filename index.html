@@ -42,35 +42,9 @@
         <button type="button" class="icon-button sidebar-collapse" id="sidebar-toggle" aria-label="Close practice library">✕</button>
       </div>
 
-      <div class="sidebar-group" id="p2-bank-wrap">
-        <label class="field-label" for="bank-select">Past paper</label>
-        <select id="bank-select">
-          <option value="all">Loading past papers…</option>
-        </select>
-      </div>
-
-      <div class="sidebar-group" id="theory-paper-label" hidden>
-        <label class="field-label" for="p4-bank-select">Paper 4 past paper</label>
-        <select id="p4-bank-select">
-          <option value="all">Loading past papers…</option>
-        </select>
-      </div>
-
-      <div class="sidebar-group" id="p6-paper-label" hidden>
-        <label class="field-label" for="p6-bank-select">Paper 6 past paper</label>
-        <select id="p6-bank-select">
-          <option value="all">Loading past papers…</option>
-        </select>
-      </div>
-
-      <div class="sidebar-group" id="bank-select-wrap">
-        <label class="field-label" for="topic-select">Chapter filter</label>
-        <select id="topic-select"><option value="all">All 25 chapters</option></select>
-      </div>
-
-      <div class="sidebar-group">
-        <label class="field-label" for="search-input">Search</label>
-        <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search topic or keyword…" autocomplete="off"></div>
+      <div class="sidebar-group sidebar-timer">
+        <span class="field-label">Session timer</span>
+        <div class="sidebar-timer-controls"><button class="subtle-btn" id="timer-toggle" type="button">◷ Timer</button><span class="timer-display" id="timer-display" hidden>45:00</span></div>
       </div>
 
       <div class="filter-heading"><span id="filter-count">1560 questions</span><button id="clear-filters" type="button" class="link-button">Reset</button></div>
@@ -99,19 +73,40 @@
 
     <div class="content-area">
       <div class="content-toolbar">
-        <div class="toolbar-note"><span class="signal-dot"></span><span id="toolbar-status">Ready to practise</span></div>
-        <div class="session-tools"><button class="subtle-btn" id="timer-toggle" type="button">◷ Timer</button><span class="timer-display" id="timer-display" hidden>45:00</span></div>
+        <div class="toolbar-filters">
+          <div class="toolbar-paper-selects">
+            <div class="sidebar-group" id="p2-bank-wrap">
+              <label class="field-label sr-only" for="bank-select">Past paper</label>
+              <select id="bank-select"><option value="all">Loading past papers…</option></select>
+            </div>
+            <div class="sidebar-group" id="theory-paper-label" hidden>
+              <label class="field-label" for="p4-bank-select">Paper 4 past paper</label>
+              <select id="p4-bank-select"><option value="all">Loading past papers…</option></select>
+            </div>
+            <div class="sidebar-group" id="p6-paper-label" hidden>
+              <label class="field-label" for="p6-bank-select">Paper 6 past paper</label>
+              <select id="p6-bank-select"><option value="all">Loading past papers…</option></select>
+            </div>
+          </div>
+          <div class="sidebar-group toolbar-filter-group" id="bank-select-wrap">
+            <label class="field-label" for="topic-select">Chapter filter</label>
+            <select id="topic-select"><option value="all">All 25 chapters</option></select>
+          </div>
+          <div class="sidebar-group toolbar-filter-group toolbar-keyword">
+            <label class="field-label" for="search-input">Search keywords</label>
+            <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search topic or keyword…" autocomplete="off"></div>
+          </div>
+        </div>
       </div>
 
       <section id="p2-panel" class="study-card" aria-labelledby="question-text">
-        <div id="exam-banner" class="exam-banner"><div><strong id="exam-banner-title">MAY / JUNE 2026 · PAPER 21</strong><span>40 MCQs · 45 minutes · original question figures</span></div><div class="exam-banner-score">Score <strong id="exam-banner-score">0 / 40</strong></div></div>
-        <div class="paper-search-bar" role="search">
-          <label for="p2-paper-search">Search Paper 2</label>
-          <div class="paper-search-input"><span aria-hidden="true">⌕</span><input id="p2-paper-search" type="search" placeholder="Search questions, topics or keywords…" autocomplete="off"><button type="button" data-clear-paper-search aria-label="Clear Paper 2 search" title="Clear search">×</button></div>
+        <div class="question-card-header">
+          <div class="question-card-header-top">
+            <div id="exam-banner" class="exam-banner"><div><strong id="exam-banner-title">MAY / JUNE 2026 · PAPER 21</strong><span>40 MCQs · 45 minutes · original question figures</span></div><div class="exam-banner-score">Score <strong id="exam-banner-score">0 / 40</strong></div></div>
+            <div class="question-topline"><span class="label-blue" id="question-position">Quiz Q1</span><span class="chapter-name" id="question-chapter"></span><span class="skill-tag" id="question-skill">Concept</span></div>
+            <div class="question-progress"><div id="question-progress-fill"></div></div>
+          </div>
         </div>
-        <div class="question-topline"><span class="label-blue" id="question-position">Quiz Q1</span><span class="chapter-name" id="question-chapter"></span><span class="skill-tag" id="question-skill">Concept</span></div>
-        <div class="question-progress"><div id="question-progress-fill"></div></div>
-        <div id="p2-source-links" class="source-links" aria-label="Original examination documents"></div>
         <div class="question-heading-row"><h2 id="question-text" tabindex="-1">Loading question…</h2><button id="question-flag" class="question-flag-button" type="button" aria-label="Flag question" aria-pressed="false" title="Flag question">☆</button></div>
         <div id="question-visual" class="question-visual" hidden></div>
         <p class="question-instruction">Choose the one best answer.</p>
@@ -120,17 +115,16 @@
       </section>
 
       <section id="p4-panel" class="study-card" aria-labelledby="theory-title" hidden>
-        <div id="theory-exam-banner" class="exam-banner" hidden>
-          <div><strong id="theory-exam-banner-title">MAY / JUNE 2026 · PAPER 41</strong><span id="theory-exam-banner-description">10 structured questions · 80 marks · 1 h 15 min</span></div>
-          <div class="exam-banner-score">Self-marked score<strong id="theory-exam-score">0 / 80</strong></div>
+        <div class="question-card-header">
+          <div class="question-card-header-top">
+            <div id="theory-exam-banner" class="exam-banner" hidden>
+              <div><strong id="theory-exam-banner-title">MAY / JUNE 2026 · PAPER 41</strong><span id="theory-exam-banner-description">10 structured questions · 80 marks · 1 h 15 min</span></div>
+              <div class="exam-banner-score">Self-marked score<strong id="theory-exam-score">0 / 80</strong></div>
+            </div>
+            <div class="question-topline"><span class="label-blue" id="theory-position">PAPER 4 QUESTION</span><span class="chapter-name" id="theory-chapter"></span><span class="skill-tag" id="theory-marks"></span></div>
+            <div class="question-progress"><div id="theory-progress-fill"></div></div>
+          </div>
         </div>
-        <div class="paper-search-bar" role="search">
-          <label for="p4-paper-search">Search Paper 4</label>
-          <div class="paper-search-input"><span aria-hidden="true">⌕</span><input id="p4-paper-search" type="search" placeholder="Search questions, topics or keywords…" autocomplete="off"><button type="button" data-clear-paper-search aria-label="Clear Paper 4 search" title="Clear search">×</button></div>
-        </div>
-        <div class="question-topline"><span class="label-blue" id="theory-position">PAPER 4 QUESTION</span><span class="chapter-name" id="theory-chapter"></span><span class="skill-tag" id="theory-marks"></span></div>
-        <div class="question-progress"><div id="theory-progress-fill"></div></div>
-        <div id="p4-source-links" class="source-links" aria-label="Original examination documents"></div>
         <div class="question-heading-row"><h2 id="theory-title" tabindex="-1"></h2><button id="theory-flag" class="question-flag-button" type="button" aria-label="Flag question" aria-pressed="false" title="Flag question">☆</button></div><p id="theory-context" class="theory-context" hidden></p><nav id="theory-part-nav" class="theory-part-nav" aria-label="Choose Paper 4 subquestion"></nav><div id="theory-question-visual" class="theory-figures" hidden></div>
         
         <div id="theory-parts" class="theory-parts"></div><div id="theory-mark-scheme-figures" class="theory-mark-scheme" hidden></div><div class="question-actions"><button id="theory-next" class="secondary-button" type="button">Next subquestion →</button><button id="theory-prev" class="text-button" type="button">← Previous</button></div><div id="theory-total" class="theory-total" aria-live="polite"></div>
@@ -138,10 +132,6 @@
 
       <section id="p6-panel" class="study-card coming-card" hidden>
         <div class="question-topline"><span class="label-blue">PAPER 6</span><span class="chapter-name">Alternative to Practical</span></div>
-        <div class="paper-search-bar" role="search">
-          <label for="p6-paper-search">Search Paper 6</label>
-          <div class="paper-search-input"><span aria-hidden="true">⌕</span><input id="p6-paper-search" type="search" placeholder="Search practical questions…" autocomplete="off"><button type="button" data-clear-paper-search aria-label="Clear Paper 6 search" title="Clear search">×</button></div>
-        </div>
         <h2>Paper 6 is coming soon.</h2>
         <p>This layout is already prepared for practical-paper support. The next upgrade can add experiment design, apparatus questions, graph plotting, and practical skills.</p>
       </section>

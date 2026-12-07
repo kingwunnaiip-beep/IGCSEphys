@@ -123,7 +123,7 @@ The source question paper images are Cambridge International examination materia
 ## UI update — 18 November 2026
 
 - **Dr King Wunna badge** fixed to the lower-right corner, with a gently pulsing green indicator. The indicator is decorative; it does not report presence or connectivity.
-- **Original QP and MS links** appear alongside each selected past-paper question, including All Papers mode. All 29 original question-paper PDFs and ten of the eleven Paper 4 mark schemes are bundled locally. The remaining published mark schemes are linked to online paper archives, so they require an internet connection. The standalone HTML embeds the bundled PDFs in its own download links; its file size is therefore larger.
+- **Past-paper code links** appear in original-scan headings and open the question-paper PDF at the question page. Answer feedback links to the original question and, when available, the mark-scheme PDF at its mapped page. All 29 original question-paper PDFs and ten of the eleven Paper 4 mark schemes are bundled locally; the standalone HTML embeds the bundled PDFs, so its file size is larger.
 - **Image annotation**: click the small pencil icon on a question or mark-scheme picture. In the image viewer use pen, eraser, undo or clear. Annotations are stored separately for each picture and persisted as compact vector strokes in the browser's `localStorage`.
 - **Paper 2 → All papers**: global navigator numbers run **1–720**. Each individual Paper 2 exam retains its **1–40** navigation. The withdrawn May/June 2024 Paper 21 Q14 remains credited automatically.
 - **Paper 4 → All papers**: a new dropdown option includes **114 questions / 880 marks** across all eleven exams. Each individual exam retains its original question numbering.
@@ -135,7 +135,7 @@ The source question paper images are Cambridge International examination materia
 
 ### PDF deep links and topic reference images
 
-Original QP links open at the exact PDF page for the selected question. Bundled Paper 4 MS links open on the first mark-scheme page containing that question. Paper 2 external MS links use the original 3-page answer-key pagination (questions 1–28 on page 2, 29–40 on page 3). May/June 2026 Paper 41 MS is an external link where a per-question page was not verified. Embedded PDF data is converted to a Blob URL when clicked in the standalone build.
+Past-paper code links in original-scan headings open the original question-paper PDF at the exact page for the selected question. Answer feedback links to the original question and available mark-scheme PDFs. Embedded PDF data is converted to a Blob URL when clicked in the standalone build.
 
 Wikimedia Commons topic reference images are linked live; when offline or blocked, the original exam question image is displayed instead of a generic placeholder.
 
@@ -182,4 +182,4 @@ All seven 2023 Paper 2 answer keys are cross-checked against published Cambridge
 
 The uploaded ZIP did **not** contain nine mark-scheme PDFs: `0625_s23_ms_{21,22,23}.pdf`, `0625_w23_ms_{21,22,23,41,42,43}.pdf`. For the six Paper 2 variants, verified published answer letters and external MS links are provided. For the three October/November 2023 Paper 4 variants, the website provides external links, and no official screenshot is invented.
 
-Paper 4 subpart crops and mark allocations from 2023 are automated and must receive teacher review. Some shared question setup can be on a different printed page; open the Original QP link when the image alone is insufficient. Four Paper 4 mark schemes are locally available, and cropped MS rows are bundled for those papers. All handwritten answers remain self-marked.
+Paper 4 subpart crops and mark allocations from 2023 are automated and must receive teacher review. Some shared question setup can be on a different printed page; open the linked past-paper code when the image alone is insufficient. Four Paper 4 mark schemes are locally available, and cropped MS rows are bundled for those papers. All handwritten answers remain self-marked.
