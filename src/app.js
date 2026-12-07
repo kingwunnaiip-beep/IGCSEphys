@@ -42,6 +42,8 @@ const defaults = {
   search: '',
   mode: 'all',
   responses: {},
+  skippedQuestions: {},
+  flaggedQuestions: {},
   theoryAnswers: {},
   size: 1,
   sound: true,
@@ -56,7 +58,7 @@ const defaults = {
 let state = { ...defaults };
 try {
   const parsed = JSON.parse(localStorage.getItem(STORE) || '{}');
-  state = { ...state, ...parsed, responses: parsed.responses || {}, theoryAnswers: parsed.theoryAnswers || {}, padStrokes: parsed.padStrokes || {}, annotations: parsed.annotations || {}, pageInk: parsed.pageInk || {}, pageInkUI: {...defaults.pageInkUI, ...(parsed.pageInkUI || {})} };
+  state = { ...state, ...parsed, responses: parsed.responses || {}, skippedQuestions: parsed.skippedQuestions || {}, flaggedQuestions: parsed.flaggedQuestions || {}, theoryAnswers: parsed.theoryAnswers || {}, padStrokes: parsed.padStrokes || {}, annotations: parsed.annotations || {}, pageInk: parsed.pageInk || {}, pageInkUI: {...defaults.pageInkUI, ...(parsed.pageInkUI || {})} };
 } catch (e) {}
 if (!['all', ...new Set(questions.map(q => q.set))].includes(state.bank)) state.bank = 'all';
 if (!['p2','p4','p6'].includes(state.paper)) state.paper = 'p2';
@@ -372,33 +374,78 @@ function renderNav(items, current) {
     return;
   }
   items.forEach((item, i) => {
+    const entry=document.createElement('div');
+    entry.className='question-nav-item';
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = String(state.paper === 'p2'
+    b.className='question-nav-question';
+    const number = String(state.paper === 'p2'
       ? (state.bank === 'all' ? questionNumber.get(item.id) : item.originalNumber || i + 1)
       : (structuredBank() === 'all' ? (state.paper === 'p6' ? paper6Number.get(item.id) : theoryNumber.get(item.id)) : item.originalNumber || i + 1));
-    b.title = `${state.paper === 'p2' ? item.sourcePaper : item.sourcePaper} · Question ${item.originalNumber || i + 1}`;
+    const numberLabel=document.createElement('span');
+    numberLabel.className='question-nav-number';
+    numberLabel.textContent=number;
+    b.appendChild(numberLabel);
+    b.title = `${item.sourcePaper} · Question ${item.originalNumber || i + 1}`;
     if (item.id === current?.id) {
       b.classList.add('current');
       b.setAttribute('aria-current', 'step');
     }
     if (state.paper === 'p2') {
       const r = state.responses[item.id];
-      if (item.discounted) b.classList.add('correct');
-      else if (r?.checked) b.classList.add(r.selected === item.correct ? 'correct' : 'wrong');
+      if (item.discounted || r?.checked) {
+        const correct=item.discounted||r.selected===item.correct;
+        const status=document.createElement('span');
+        status.className='question-nav-status';
+        status.setAttribute('aria-hidden','true');
+        status.textContent=correct?'✓':'×';
+        b.classList.add(correct?'correct':'wrong');
+        b.appendChild(status);
+        b.title+=correct?' · Correct':' · Incorrect';
+      }else if(state.skippedQuestions[item.id]){
+        b.classList.add('skipped');
+        b.title+=' · Skipped';
+      }
     } else if (item.parts?.some(p => state.theoryAnswers[`${item.id}:${p.label}`]?.shown)) {
       b.classList.add('correct');
     }
     b.addEventListener('click', () => {
-      if (state.paper === 'p2') state.qid = item.id;
+      if (state.paper === 'p2') {
+        if(state.qid!==item.id)markQuestionSkipped(state.qid);
+        state.qid = item.id;
+      }
       else { setStructuredId(item.id); setStructuredPart(visibleTheoryParts().find(({t})=>t.id===item.id)?.p.label ?? item.parts?.[0]?.label); }
       save();
       render();
       closeSidebarOverlay();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-    nav.appendChild(b);
+    entry.appendChild(b);
+    if(state.paper==='p2'){
+      const flag=document.createElement('button');
+      const flagged=!!state.flaggedQuestions[item.id];
+      flag.type='button';
+      flag.className=`question-nav-flag${flagged?' flagged':''}`;
+      flag.textContent=flagged?'★':'☆';
+      flag.setAttribute('aria-label',`${flagged?'Unflag':'Flag'} question ${item.originalNumber||i+1}`);
+      flag.setAttribute('aria-pressed',String(flagged));
+      flag.title=flagged?'Unflag question':'Flag question';
+      flag.addEventListener('click',()=>{
+        if(state.flaggedQuestions[item.id])delete state.flaggedQuestions[item.id];
+        else state.flaggedQuestions[item.id]=true;
+        save();render();
+      });
+      entry.appendChild(flag);
+    }
+    nav.appendChild(entry);
   });
+}
+
+function markQuestionSkipped(id){
+  if(!id)return;
+  const item=qById(id);
+  if(!item||item.discounted||state.responses[id]?.checked)return;
+  state.skippedQuestions[id]=true;
 }
 
 function renderEmpty(msg) {
@@ -506,6 +553,7 @@ function renderMCQ(items, q) {
     }
     label.innerHTML = `<input type="radio" name="mcq-answer" value="${i}" aria-label="Option ${answerLetters[i]}" ${r.selected === i ? 'checked' : ''} ${r.checked ? 'disabled' : ''}><span class="choice-letter">${answerLetters[i]}${q.sourceImage ? '.' : ''}</span>${q.sourceImage ? '' : `<span class="choice-text">${escapeHTML(text)}</span>`}${r.checked && i === q.correct ? '<span class="choice-icon" aria-label="Correct">✓</span>' : r.checked && i === r.selected ? '<span class="choice-icon" aria-label="Incorrect">×</span>' : ''}`;
     label.querySelector('input').addEventListener('change', () => {
+      delete state.skippedQuestions[q.id];
       state.responses[q.id] = { selected: i, checked: false };
       save();
       renderMCQ(items, q);
@@ -584,6 +632,7 @@ function changePosition(delta) {
     const [items, item] = activeItem();
     const next=items[items.indexOf(item)+delta];
     if (!next) return;
+    if(state.paper==='p2'&&item.id!==next.id)markQuestionSkipped(item.id);
     state.qid=next.id;
   }
   save();render();
@@ -1561,7 +1610,7 @@ function initEvents() {
   });
   $('clear-filters').addEventListener('click', () => { state.chapter = 'all'; state.search = ''; state.mode = 'all'; updateChapters(); save(); render(); });
   [['nav-all', 'all'], ['nav-unanswered', 'unanswered'], ['nav-review', 'wrong']].forEach(([id, val]) => $(id).addEventListener('click', () => { state.mode = val; save(); render(); }));
-  $('mcq-form').addEventListener('submit', e => { e.preventDefault(); const q = qById(state.qid); const r = state.responses[q?.id]; if (!q || !r || r.checked || typeof r.selected !== 'number') return; const correct=r.selected === q.correct; r.checked = true; save(); playSound(correct); render(); showMCQResult(correct); });
+  $('mcq-form').addEventListener('submit', e => { e.preventDefault(); const q = qById(state.qid); const r = state.responses[q?.id]; if (!q || !r || r.checked || typeof r.selected !== 'number') return; const correct=r.selected === q.correct; r.checked = true; delete state.skippedQuestions[q.id]; save(); playSound(correct); render(); showMCQResult(correct); });
   $('next-question').addEventListener('click', () => changePosition(1));
   $('previous-question').addEventListener('click', () => changePosition(-1));
   $('theory-next').addEventListener('click', () => changePosition(1));
@@ -1581,7 +1630,7 @@ function initEvents() {
       if(!confirm('Restore this Physics progress backup? The current local answers and annotations will be replaced.'))return;
       const incoming=loaded.state;
       state={...defaults,...incoming,
-        responses:incoming.responses||{},theoryAnswers:incoming.theoryAnswers||{},
+        responses:incoming.responses||{},skippedQuestions:incoming.skippedQuestions||{},flaggedQuestions:incoming.flaggedQuestions||{},theoryAnswers:incoming.theoryAnswers||{},
         padStrokes:incoming.padStrokes||{},annotations:incoming.annotations||{},
         pageInk:incoming.pageInk||{},pageInkUI:{...defaults.pageInkUI,...(incoming.pageInkUI||{})}};
       if (!['p2','p4','p6'].includes(state.paper)) state.paper='p2';
@@ -1673,15 +1722,17 @@ function exportProgress(){
 }
 function resetProgress(all=false){
   const selection=state.paper==='p2'?(state.bank==='all'?'all Paper 2 papers':$('bank-select').selectedOptions[0]?.textContent):state.paper==='p4'?(state.p4bank==='all'?'all Paper 4 papers':$('p4-bank-select').selectedOptions[0]?.textContent):state.paper==='p6'?(state.p6bank==='all'?'all Paper 6 papers':$('p6-bank-select').selectedOptions[0]?.textContent):'current selection';
-  const msg=all?'Delete ALL saved Physics answers, scores, scratchpad drawings and image annotations on this device? This cannot be undone.':'Reset saved answers, scores and annotations for '+selection+'? This cannot be undone.';
+  const msg=all?'Delete ALL saved Physics answers, scores, flags, scratchpad drawings and image annotations on this device? This cannot be undone.':'Reset saved answers, scores, flags and annotations for '+selection+'? This cannot be undone.';
   if(!confirm(msg))return;
   if(all){
-    state.responses={};state.theoryAnswers={};state.padStrokes={};state.annotations={};state.pageInk={};pageInkRuntime.redo.clear();
+    state.responses={};state.skippedQuestions={};state.flaggedQuestions={};state.theoryAnswers={};state.padStrokes={};state.annotations={};state.pageInk={};pageInkRuntime.redo.clear();
   }else{
     const selected=state.paper==='p2'?bankQuestions():state.paper==='p4'||state.paper==='p6'?theoryQuestions():[];
     for (const item of selected){
       if(state.paper==='p2'){
         delete state.responses[item.id];
+        delete state.skippedQuestions[item.id];
+        delete state.flaggedQuestions[item.id];
         delete state.annotations[`p2:${item.id}`];
         delete state.pageInk[`p2:${item.id}`];
       }else{
