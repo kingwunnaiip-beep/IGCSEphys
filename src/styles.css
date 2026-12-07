@@ -429,14 +429,14 @@ body.page-ink-eraser .content-area .paper-image-open{cursor:url("data:image/svg+
 .page-annotation-fab{width:54px;height:54px;display:grid;place-items:center;border:1px solid rgba(164,194,169,.74);border-radius:50%;background:rgba(255,255,255,.91);color:#20543b;box-shadow:0 9px 30px rgba(21,57,39,.22);backdrop-filter:blur(12px);touch-action:none;cursor:grab;outline-offset:4px}
 .page-annotation-fab svg{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #17201c)}
 .page-annotation-fab:active{cursor:grabbing}
-.page-annotation-dock.expanded .page-annotation-fab{background:rgba(46,105,79,.93);color:white}
+.page-annotation-dock.expanded .page-annotation-fab{display:none}
 .page-annotation-tools{position:absolute;width:max-content;max-width:calc(100vw - 88px);overflow:visible}
 .page-annotation-tools[hidden]{display:none!important}
-.page-annotation-toolbar-row{display:flex;flex-direction:row;align-items:center;width:max-content;max-width:calc(100vw - 88px);gap:5px;padding:7px;border:1px solid rgba(69,71,75,.25);border-radius:15px;background:rgba(32,33,36,.1);color:#26352e;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(0,0,0,.12);overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}
+.page-annotation-toolbar-row{display:flex;flex-direction:row;align-items:center;width:max-content;max-width:calc(100vw - 88px);gap:5px;padding:7px;border:1px solid rgba(69,71,75,.25);border-radius:15px;background:rgba(32,33,36,.1);color:#26352e;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(0,0,0,.12);overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain;cursor:grab}
+.page-annotation-toolbar-row:active{cursor:grabbing}
 .page-annotation-toolbar-row::-webkit-scrollbar{display:none}
 .page-annotation-dock.dock-vertical .page-annotation-toolbar-row{flex-direction:column;max-height:calc(100dvh - 88px);overflow-x:hidden;overflow-y:auto}
 .page-annotation-dock.dock-horizontal .page-annotation-toolbar-row{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden}
-.page-annotation-dock.dock-horizontal.expanded .page-annotation-fab{display:none}
 .page-annotation-tools button{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid transparent;border-radius:11px;background:transparent;color:#26352e;font-size:22px;font-weight:700;padding:0;cursor:pointer}
 .page-annotation-tools button:hover{background:rgba(30,40,36,.12)}
 .page-annotation-tools button.selected,.page-annotation-tools button[aria-expanded="true"]{background:#347fce;color:#fff}
