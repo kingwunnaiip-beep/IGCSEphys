@@ -409,6 +409,14 @@ function renderNav(items, current) {
     } else if (item.parts?.some(p => state.theoryAnswers[`${item.id}:${p.label}`]?.shown)) {
       b.classList.add('correct');
     }
+    if (state.flaggedQuestions[item.id]) {
+      const flag = document.createElement('span');
+      flag.className = 'question-nav-flag';
+      flag.setAttribute('aria-hidden', 'true');
+      flag.textContent = '★';
+      b.appendChild(flag);
+      b.title += ' · Flagged';
+    }
     b.addEventListener('click', () => {
       if (state.paper === 'p2') {
         if(state.qid!==item.id)markQuestionSkipped(state.qid);
@@ -421,24 +429,26 @@ function renderNav(items, current) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     entry.appendChild(b);
-    if(state.paper==='p2'){
-      const flag=document.createElement('button');
-      const flagged=!!state.flaggedQuestions[item.id];
-      flag.type='button';
-      flag.className=`question-nav-flag${flagged?' flagged':''}`;
-      flag.textContent=flagged?'★':'☆';
-      flag.setAttribute('aria-label',`${flagged?'Unflag':'Flag'} question ${item.originalNumber||i+1}`);
-      flag.setAttribute('aria-pressed',String(flagged));
-      flag.title=flagged?'Unflag question':'Flag question';
-      flag.addEventListener('click',()=>{
-        if(state.flaggedQuestions[item.id])delete state.flaggedQuestions[item.id];
-        else state.flaggedQuestions[item.id]=true;
-        save();render();
-      });
-      entry.appendChild(flag);
-    }
     nav.appendChild(entry);
   });
+}
+
+function syncQuestionFlag(buttonId,id){
+  const button=$(buttonId);
+  if(!button)return;
+  const flagged=!!state.flaggedQuestions[id];
+  button.hidden=false;
+  button.textContent=flagged?'★':'☆';
+  button.classList.toggle('flagged',flagged);
+  button.setAttribute('aria-pressed',String(flagged));
+  button.setAttribute('aria-label',`${flagged?'Unflag':'Flag'} question`);
+  button.title=flagged?'Unflag question':'Flag question';
+}
+
+function toggleQuestionFlag(id){
+  if(state.flaggedQuestions[id])delete state.flaggedQuestions[id];
+  else state.flaggedQuestions[id]=true;
+  save();render();
 }
 
 function markQuestionSkipped(id){
@@ -451,6 +461,7 @@ function markQuestionSkipped(id){
 function renderEmpty(msg) {
   if (state.paper === 'p2') {
     $('question-text').textContent = msg;
+    $('question-flag').hidden=true;
     $('p2-source-links').innerHTML = '';
     $('question-visual').hidden = true;
     $('answer-list').innerHTML = '';
@@ -458,6 +469,7 @@ function renderEmpty(msg) {
     $('check-answer').disabled = true;
   } else if (state.paper === 'p4' || state.paper === 'p6') {
     $('theory-title').textContent = msg;
+    $('theory-flag').hidden=true;
     $('p4-source-links').innerHTML = '';
     $('theory-context').textContent = 'Change your filters to see exercises.';
     $('theory-parts').innerHTML = '';
@@ -512,6 +524,7 @@ function renderMCQ(items, q) {
   $('question-skill').textContent = (q.skill || 'Concept').toUpperCase();
   $('question-progress-fill').style.width = `${100 * (idx + 1) / Math.max(items.length, 1)}%`;
   $('question-text').textContent = q.question;
+  syncQuestionFlag('question-flag',q.id);
   renderSourceLinks('p2-source-links', q);
 
   let diagram = '';
@@ -681,6 +694,7 @@ function renderTheory(items, t) {
   $('theory-chapter').textContent=`${t.sourcePaper} · Chapter ${chapterOfPart(t,part)}`;
   $('theory-marks').textContent=`${part.marks} mark${part.marks===1?'':'s'}`;
   $('theory-title').textContent=label;
+  syncQuestionFlag('theory-flag',t.id);
   $('theory-context').hidden = true;
   renderSourceLinks('p4-source-links', t);
   $('theory-progress-fill').style.width = `${100 * (matchIndex+1) / Math.max(matched.length,1)}%`;
@@ -1611,6 +1625,8 @@ function initEvents() {
   });
   $('clear-filters').addEventListener('click', () => { state.chapter = 'all'; state.search = ''; state.mode = 'all'; updateChapters(); save(); render(); });
   [['nav-all', 'all'], ['nav-unanswered', 'unanswered'], ['nav-review', 'wrong']].forEach(([id, val]) => $(id).addEventListener('click', () => { state.mode = val; save(); render(); }));
+  $('question-flag').addEventListener('click',()=>toggleQuestionFlag(state.qid));
+  $('theory-flag').addEventListener('click',()=>toggleQuestionFlag(state.tid));
   $('mcq-form').addEventListener('submit', e => { e.preventDefault(); const q = qById(state.qid); const r = state.responses[q?.id]; if (!q || !r || r.checked || typeof r.selected !== 'number') return; const correct=r.selected === q.correct; r.checked = true; delete state.skippedQuestions[q.id]; save(); playSound(correct); render(); showMCQResult(correct); });
   $('next-question').addEventListener('click', () => changePosition(1));
   $('previous-question').addEventListener('click', () => changePosition(-1));
@@ -1737,6 +1753,7 @@ function resetProgress(all=false){
         delete state.annotations[`p2:${item.id}`];
         delete state.pageInk[`p2:${item.id}`];
       }else{
+        delete state.flaggedQuestions[item.id];
         for (const part of item.parts){delete state.theoryAnswers[`${item.id}:${part.label}`];delete state.pageInk[`${state.paper}:${item.id}:${part.label}`];}
         for (const key of Object.keys(state.annotations))if(key.startsWith(`${state.paper}:${item.id}:`))delete state.annotations[key];
       }
