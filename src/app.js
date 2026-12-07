@@ -557,6 +557,7 @@ function renderMCQ(items, q) {
       state.responses[q.id] = { selected: i, checked: false };
       save();
       renderMCQ(items, q);
+      renderNav(visibleQs(),q);
     });
     choices.appendChild(label);
   });

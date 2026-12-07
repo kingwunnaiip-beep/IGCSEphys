@@ -69,10 +69,17 @@ select{padding:12px 14px;appearance:auto}
 .size-setting output{min-width:52px;text-align:center;color:#60766d;font-size:13px}
 .sound-toggle{padding:12px 14px;text-align:center}
 .question-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
-.question-nav button{border:1px solid #d7e4d8;background:#fff;border-radius:11px;min-height:40px;color:#395e4b;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.02)}
-.question-nav button.current{background:#2f6c59;color:#fff;border-color:#2f6c59}
-.question-nav button.correct{background:#e3f2e3;border-color:#add0b2;color:#296246}
-.question-nav button.wrong{background:#fff0ef;border-color:#e6c4c0;color:#9a5b57}
+.question-nav-item{position:relative;min-width:0}
+.question-nav-question{width:100%;border:1px solid #d7e4d8;background:#fff;border-radius:11px;min-height:40px;padding:6px;color:#395e4b;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.02);position:relative}
+.question-nav-question.current{outline:2px solid #2f6c59;outline-offset:1px}
+.question-nav-question.correct{background:#e3f2e3;border-color:#add0b2;color:#296246}
+.question-nav-question.wrong{background:#fff0ef;border-color:#e6c4c0;color:#9a5b57}
+.question-nav-question.skipped{background:#fff3bf;border-color:#e5c85a;color:#725817}
+.question-nav-status{position:absolute;right:3px;bottom:1px;font-size:12px;line-height:1;font-weight:900}
+.question-nav .question-nav-flag{position:absolute;z-index:2;top:-5px;right:-5px;width:19px;height:19px;min-height:19px;padding:0;border:0;border-radius:50%;background:#fff;color:#84938a;font-size:15px;line-height:18px;box-shadow:0 1px 4px rgba(30,55,40,.18)}
+.question-nav .question-nav-flag:hover{background:#e8f3ff;color:#176bc1}
+.question-nav .question-nav-flag.flagged{color:#176bc1}
+.question-nav button:focus-visible{outline:2px solid #83b9ff;outline-offset:2px}
 .nav-empty{grid-column:1/-1;color:#7c8f83;font-size:13px;margin:0}
 .sidebar-bottom{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:800}
