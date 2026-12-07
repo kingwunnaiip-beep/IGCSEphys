@@ -995,7 +995,7 @@ function isPageInteractiveTarget(target){
 function setupPageAnnotations(){
   if(pageInkRuntime.ready)return;pageInkRuntime.ready=true;
   const fab=$('page-annotation-fab'),dock=$('page-annotation-dock');
-  let drag=null,wasDrag=false;
+  let drag=null,wasDrag=false,previousHeldCursor='';
   fab.addEventListener('pointerdown',e=>{
     if(e.pointerType==='mouse'&&e.button!==0)return;
     e.preventDefault(); e.stopPropagation();
@@ -1051,6 +1051,8 @@ function setupPageAnnotations(){
     if(e.pointerType==='touch'&&!e.isPrimary)return;
     e.preventDefault();e.stopPropagation();
     pageInkRuntime.pointerId=e.pointerId;
+    previousHeldCursor=document.documentElement.style.cursor;
+    document.documentElement.style.cursor=getComputedStyle(document.querySelector('.study-card')).cursor;
     pageInkRuntime.blockClick=true;
     const objectEraser=pageInkUI().tool==='eraser'&&pageInkUI().eraserMode==='object';
     const pageWidth=pageInkPageSize().width;
@@ -1079,6 +1081,7 @@ function setupPageAnnotations(){
     try{document.documentElement.releasePointerCapture(e.pointerId);}catch(_){}
     flushPageInkStrokeRender();
     pageInkRuntime.pointerId=null;pageInkRuntime.stroke=null;
+    document.documentElement.style.cursor=previousHeldCursor;
     save();
     // Prevent a release over an interactive control from synthesizing a click.
     setTimeout(()=>{pageInkRuntime.blockClick=false;},80);
